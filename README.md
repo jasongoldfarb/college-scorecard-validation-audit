@@ -1,0 +1,68 @@
+# AutoML Scorecard Audit
+
+A reproducible audit of College Scorecard institution scope, Carnegie Basic
+classification coverage, and missing-value markers. The raw data archive is
+kept local and is not committed to Git.
+
+## Inputs
+
+Place these source files in `data/raw/`:
+
+- `College_Scorecard_Raw_Data_11022026.zip`
+- `CollegeScorecardDataDictionary.xlsx`
+- `InstitutionDataDocumentation.pdf` (reference documentation)
+
+The pipeline uses three annual institution files from the archive:
+
+- `MERGED2025_26_PP.csv` for current operating status and predominant degree
+- `MERGED2024_25_PP.csv` for undergraduate enrollment and variable missingness
+- `MERGED2023_24_PP.csv` for Carnegie Basic classification (`CCBASIC`)
+
+This follows the data dictionary's “Most Recent Institution Cohort Map.” These
+fields are not all sourced from the same academic year.
+
+## Environment
+
+Python 3.10 or newer is required. With [uv](https://docs.astral.sh/uv/), create
+the local environment and install the project, tests, and EDA dependencies:
+
+```bash
+uv venv --python 3.10 --managed-python .venv
+uv pip install --python .venv/bin/python -e '.[test,eda]'
+source .venv/bin/activate
+```
+
+The `.venv/` directory is ignored by Git. In VS Code, select `.venv` as the
+Python interpreter and notebook kernel.
+
+## Run
+
+```bash
+python -m pytest
+scorecard-audit \
+  --archive data/raw/College_Scorecard_Raw_Data_11022026.zip \
+  --dictionary data/raw/CollegeScorecardDataDictionary.xlsx \
+  --output-dir data/processed
+```
+
+The pipeline writes:
+
+- `scorecard_scope_waterfall.csv`
+- `scorecard_ccbasic_profile.csv`
+- `scorecard_privacy_suppressed_missingness.csv`
+
+Missingness is counted separately for blank, `NA`, `NULL`, `PS`, and literal
+`PrivacySuppressed` cells. The project does not treat `PS` as the same string
+as `PrivacySuppressed`.
+
+The scope includes currently operating institutions with `PREDDEG` in `{1, 2,
+3}` and positive `UGDS`. Carnegie classification coverage is reported
+separately; institutions without a matching `CCBASIC` record are not removed
+from the population used for missingness.
+
+## Post series
+
+This repository also supports a public post series about auditing an AutoML
+screening model. The [post series index](docs/posts/README.md) explains the
+sequence, links to local drafts, and distinguishes published posts from work
+that still depends on analysis.
