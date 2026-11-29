@@ -1,0 +1,8 @@
+stage,count,excluded_since_prior_stage,rule_or_source
+raw_institution_rows_2025_26,6272,,Unique UNITID rows
+currently_operating,6196,76,CURROPER=1 in 2025-26
+predominant_degree_1_to_3,5487,709,"PREDDEG in {1, 2, 3} in 2025-26"
+matched_2024_25_enrollment,5417,70,UNITID match to 2024-25 enrollment file
+reported_2024_25_enrollment,5415,2,UGDS is not a missing-value marker
+positive_undergraduate_enrollment,5408,7,UGDS > 0; final audit population
+matched_2023_24_CCBASIC,5370,,CCBASIC source year per Most Recent Institution Cohort Map; profile coverage only

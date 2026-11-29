@@ -15,13 +15,31 @@ MISSING_MARKERS = frozenset({"", "NA", "NULL", "PS", "PrivacySuppressed"})
 STUDENT_RATE_FIELDS = {
     "PPTUG_EF": "Part-time",
     "UG25ABV": "Age 25+",
-    "PCTPELL": "Pell grant",
+    "PCTPELL": "Pell grant (all undergrads)",
+    "PCTPELL_DCS": "Pell grant (degree-seeking)",
+    "PCTFLOAN": "Federal loan (all undergrads)",
+    "PCTFLOAN_DCS": "Federal loan (degree-seeking)",
     "UGDS_HISP": "Hispanic",
     "UGDS_BLACK": "Black",
     "UGDS_WHITE": "White",
     "UGDS_ASIAN": "Asian",
+    "UGDS_2MOR": "Two or more races",
+    "UGDS_AIAN": "American Indian / Alaska Native",
+    "UGDS_NHPI": "Native Hawaiian / Pacific Islander",
+    "UGDS_NRA": "Non-resident alien",
+    "UGDS_UNKN": "Race/ethnicity unknown",
     "UGDS_WOMEN": "Women",
-    "PCTFLOAN": "Federal loan",
+}
+
+STUDENT_COUNT_FIELDS = {
+    "UGDS": "Total undergraduates (degree-seeking)",
+    "UGNONDS": "Non-degree-seeking undergraduates",
+    "D150_4": "FTFT 6-year completion cohort",
+}
+
+INSTITUTION_FLAG_FIELDS = {
+    "OPENADMP": ("Open admissions", "1"),
+    "DISTANCEONLY": ("Distance-only", "1"),
 }
 
 SOURCE_COLUMN = "Merged file Drawn From (MergedXXXX_YY_PP.csv)"
@@ -162,10 +180,15 @@ def join_cohort_fields(
     audit_rows: list[dict[str, object]] = []
     for release, release_fields in fields_by_release.items():
         if release == anchor_release:
-            absent = sorted(set(release_fields) - set(joined.columns))
+            absent = [field for field in release_fields if field not in joined.columns]
             if absent:
-                raise ValueError(
-                    f"Anchor frame is missing {release} fields: {absent}"
+                extra = read_scorecard_columns(archive_path, release, absent)
+                joined = joined.merge(
+                    extra,
+                    on="UNITID",
+                    how="left",
+                    validate="one_to_one",
+                    sort=False,
                 )
             source = joined[["UNITID", *release_fields]].copy()
         else:
@@ -401,11 +424,21 @@ def summarize_student_population(
     group: str,
     provenance: pd.DataFrame,
     rate_fields: Mapping[str, str] = STUDENT_RATE_FIELDS,
+    count_fields: Mapping[str, str] | None = None,
+    flag_fields: Mapping[str, tuple[str, str]] | None = None,
 ) -> list[dict[str, object]]:
     """Summarize institution-level and UGDS-weighted population measures."""
-    required = {"UGDS", "ADM_RATE", *rate_fields}
-    missing = required - set(frame.columns)
-    missing_numeric = {f"{field}_numeric" for field in required} - set(frame.columns)
+    active_count_fields = (
+        {"UGDS": "Total undergraduates"}
+        if count_fields is None
+        else dict(count_fields)
+    )
+    active_flag_fields = {} if flag_fields is None else dict(flag_fields)
+
+    numeric_required = {"UGDS", "ADM_RATE", *active_count_fields, *rate_fields}
+    raw_required = numeric_required | set(active_flag_fields)
+    missing = raw_required - set(frame.columns)
+    missing_numeric = {f"{field}_numeric" for field in numeric_required} - set(frame.columns)
     if missing or missing_numeric:
         raise ValueError(
             "Student-population frame is missing columns: "
@@ -414,13 +447,14 @@ def summarize_student_population(
     if not {"field", "source_release", "source_cohort"}.issubset(provenance.columns):
         raise ValueError("Provenance must include field, source_release, and source_cohort")
     source_by_field = provenance.set_index("field").to_dict(orient="index")
-    absent_provenance = sorted(required - set(source_by_field))
+    absent_provenance = sorted(raw_required - set(source_by_field))
     if absent_provenance:
         raise ValueError(f"Provenance is missing fields: {absent_provenance}")
 
     group_size = len(frame)
     ugds = frame["UGDS_numeric"]
     reported_ugds = ugds.dropna()
+    total_reported_ugds = int(round(float(reported_ugds.sum())))
 
     def metadata(field: str) -> dict[str, str]:
         source = source_by_field[field]
@@ -438,38 +472,44 @@ def summarize_student_population(
     def unjoined_count(field: str) -> int:
         return int((~joined_mask(field)).sum())
 
-    rows: list[dict[str, object]] = [
-        {
-            "group": group,
-            "attribute": "Total undergraduates",
-            "column": "UGDS",
-            **metadata("UGDS"),
-            "measure_unit": "students",
-            "n_institutions": group_size,
-            "n_non_null": int(reported_ugds.count()),
-            "n_missing": int(group_size - reported_ugds.count()),
-            "n_unjoined": unjoined_count("UGDS"),
-            "n_source_missing": int(
-                group_size - reported_ugds.count() - unjoined_count("UGDS")
-            ),
-            "inst_median": (
-                round(float(reported_ugds.median()), 1) if len(reported_ugds) else None
-            ),
-            "inst_iqr_low": (
-                round(float(reported_ugds.quantile(0.25)), 1) if len(reported_ugds) else None
-            ),
-            "inst_iqr_high": (
-                round(float(reported_ugds.quantile(0.75)), 1) if len(reported_ugds) else None
-            ),
-            "inst_mean": (
-                round(float(reported_ugds.mean()), 1) if len(reported_ugds) else None
-            ),
-            "enrollment_weighted_mean_percent": None,
-            "n_enrollment_weighted": None,
-            "weighted_ugds": None,
-            "total_reported_ugds": int(round(float(reported_ugds.sum()))),
-        }
-    ]
+    rows: list[dict[str, object]] = []
+    for field, label in active_count_fields.items():
+        values = frame[f"{field}_numeric"]
+        reported = values.dropna()
+        field_unjoined = unjoined_count(field)
+        rows.append(
+            {
+                "group": group,
+                "attribute": label,
+                "column": field,
+                **metadata(field),
+                "measure_unit": "students",
+                "n_institutions": group_size,
+                "n_non_null": int(reported.count()),
+                "n_missing": int(group_size - reported.count()),
+                "n_unjoined": field_unjoined,
+                "n_source_missing": int(
+                    group_size - reported.count() - field_unjoined
+                ),
+                "inst_median": (
+                    round(float(reported.median()), 1) if len(reported) else None
+                ),
+                "inst_iqr_low": (
+                    round(float(reported.quantile(0.25)), 1) if len(reported) else None
+                ),
+                "inst_iqr_high": (
+                    round(float(reported.quantile(0.75)), 1) if len(reported) else None
+                ),
+                "inst_mean": (
+                    round(float(reported.mean()), 1) if len(reported) else None
+                ),
+                "enrollment_weighted_mean_percent": None,
+                "n_enrollment_weighted": None,
+                "weighted_ugds": None,
+                "total_reported_value": int(round(float(reported.sum()))) if len(reported) else 0,
+                "total_reported_ugds": total_reported_ugds,
+            }
+        )
 
     for field, label in rate_fields.items():
         values = frame[f"{field}_numeric"]
@@ -516,7 +556,52 @@ def summarize_student_population(
                 ),
                 "n_enrollment_weighted": int(weighted_mask.sum()),
                 "weighted_ugds": int(round(float(weights.sum()))) if len(weights) else 0,
-                "total_reported_ugds": int(round(float(reported_ugds.sum()))),
+                "total_reported_value": None,
+                "total_reported_ugds": total_reported_ugds,
+            }
+        )
+
+    for field, (label, positive_code) in active_flag_fields.items():
+        raw = frame[field].astype("string").str.strip()
+        field_joined = joined_mask(field)
+        reported_mask = field_joined & raw.notna() & ~raw.isin(MISSING_MARKERS)
+        positive = reported_mask & raw.eq(positive_code)
+        weighted_mask = reported_mask & ugds.notna() & ugds.gt(0)
+        weights = ugds.loc[weighted_mask]
+        weighted_mean = (
+            round(float((positive.loc[weighted_mask] * weights).sum() / weights.sum() * 100), 1)
+            if len(weights)
+            else None
+        )
+        field_unjoined = unjoined_count(field)
+        reported_count = int(reported_mask.sum())
+        rows.append(
+            {
+                "group": group,
+                "attribute": label,
+                "column": field,
+                **metadata(field),
+                "measure_unit": "percent",
+                "n_institutions": group_size,
+                "n_non_null": reported_count,
+                "n_missing": int(group_size - reported_count),
+                "n_unjoined": field_unjoined,
+                "n_source_missing": int(group_size - reported_count - field_unjoined),
+                "inst_median": None,
+                "inst_iqr_low": None,
+                "inst_iqr_high": None,
+                "inst_mean": (
+                    round(float(positive.sum() / reported_count * 100), 1)
+                    if reported_count
+                    else None
+                ),
+                "enrollment_weighted_mean_percent": (
+                    float(weighted_mean) if weighted_mean is not None else None
+                ),
+                "n_enrollment_weighted": int(weighted_mask.sum()),
+                "weighted_ugds": int(round(float(weights.sum()))) if len(weights) else 0,
+                "total_reported_value": int(positive.sum()),
+                "total_reported_ugds": total_reported_ugds,
             }
         )
 
@@ -559,7 +644,8 @@ def summarize_student_population(
             ),
             "n_enrollment_weighted": int(weighted_mask.sum()),
             "weighted_ugds": int(round(float(weights.sum()))) if len(weights) else 0,
-            "total_reported_ugds": int(round(float(reported_ugds.sum()))),
+            "total_reported_value": None,
+            "total_reported_ugds": total_reported_ugds,
         }
     )
     return rows

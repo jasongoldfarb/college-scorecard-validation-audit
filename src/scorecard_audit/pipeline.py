@@ -179,8 +179,9 @@ def run_audit(archive_path: Path, dictionary_path: Path, output_dir: Path) -> No
                     continue
                 selected_ids.add(uid)
                 for index, value in enumerate(row):
-                    if value in missing_by_marker:
-                        missing_by_marker[value][index] += 1
+                    cleaned = value.strip()
+                    if cleaned in missing_by_marker:
+                        missing_by_marker[cleaned][index] += 1
 
         ccbasic_counts: Counter[str] = Counter()
         ccbasic_joined_ids: set[str] = set()
