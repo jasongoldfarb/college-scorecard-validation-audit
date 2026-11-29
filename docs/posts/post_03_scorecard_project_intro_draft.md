@@ -1,53 +1,41 @@
-# Part 3: Before asking what AutoML misses, who is in the comparison?
+I tell new associates the same thing every time: read the data dictionary before you write any modeling code. This week, I took my own advice.
 
-**Status:** EDA-backed working draft for the week of 12/7. Descriptive findings
-only; no model has been trained.
+Earlier this week I shared a simulation showing how an admissions model can look strong on headline accuracy while quietly missing qualified students. The same risk shows up at the institution level, before you ever train a model.
 
-Can an AutoML model look good overall and still miss some kinds of colleges
-more often? That’s the question behind this College Scorecard project. Before
-fitting a model, I wanted to see who is represented in the comparison.
+That's why Part 3 of my public College Scorecard AutoML audit has no models in it yet. It's also personal: my oldest is a freshman, and Scorecard is where families like mine will start comparing colleges.
 
-In the 2025–26 Scorecard release, my core group is operating main campuses
-classified as predominantly bachelor’s institutions. Of 1,760 with that
-classification, 1,658 report the six-year completion measure I’m using. Their
-median rate is 55.3%.
+If you're just joining: I'm auditing an AutoML model built on College Scorecard data, in public, one step at a time, to see whether the "best" model works equally well for every kind of institution.
 
-I’m profiling Community College Baccalaureate institutions separately, not
-folding them into that core group. Under the boundary I’m using, 245 of 261
-institutions report the measure, and their median is 38.1%. The groups also
-have different control mixes among those reporting the measure: 65.1% of the
-core group is private nonprofit, while 55.5% of the CCB boundary group is
-public.
+Three things made me stop and say "wait, why is that?"
 
-One important caveat: this release’s `C150_4` is for the Fall 2019 or
-2019–20 cohort. These are descriptive institution-level differences, not
-evidence that ownership or group membership causes an outcome. The measure
-also does not represent every student pathway.
+1. The "community colleges" weren't all community colleges.
 
-So before asking whether a model misses some institutions more often, I need
-to be clear about who the model is meant to compare. What changes when we
-change the scope or examine institutions with different characteristics?
-That’s what the next posts will work through. I haven’t trained a model yet.
+My first-draft filter ran fine. Then I sat back and wondered why some of the schools I'd excluded were private. These are associate-predominant schools that also award bachelor's degrees, and they're a different population: 245 campuses with a median completion rate of 38.1%, vs. 55.3% for the 1,658 core four-year colleges. Only 136 are public community colleges. The other 109 are private, yet they enroll roughly one in nine of the group's students. And the public ones look nothing like the core: 56% part-time vs. 14%, and 97% open admissions vs. 9%.
 
-![Institution control mix and reported C150_4 completion rates for the core four-year and CCB boundary groups](../../figures/part3_scope_eda.png)
+2. One denominator choice flipped the Pell story.
 
-Part 3 of a 7-part public audit series. Next: I’ll revisit one assumption about
-reusable cleaning pipelines before moving into the Scorecard analysis.
+Count all undergraduates, and those 136 public community colleges look less Pell-heavy than core four-year schools (32.6% vs. 36.5%). Count only degree-seeking students, and it reverses (42.9% vs. 38.5%). Same schools, same release. The culprit is about 350,000 non-degree-seeking students, many of them dual-enrollment high schoolers, sitting in the denominator (see the second image).
 
-## First-comment links
+3. "Most Recent" is a trap.
 
-- Project repository: [add public repository URL]
-- College Scorecard data and dictionary: [verify official source URL]
-- Colab notebook: [add after the notebook is available]
+I almost missed this until I opened the Cohort Map tab. The completion rate tracks students who entered in fall 2019. The "most recent" enrollment, Pell, and part-time columns come from fall 2023 through 2024-25. Training on those features to predict that outcome would leak years of post-enrollment change into the audit. Same family of lesson as my thesis: a clean-looking snapshot can hide very different moments in time.
 
-## Pre-publication checks
+So I hit pause. No models yet. Next, I'm pulling 2019-20 baseline features from the historical release so the inputs come before the outcome.
 
-- Confirm the chosen completion-rate field and cohort against the current data
-  dictionary; keep the 2019–20 cohort caveat visible.
-- Reconcile the current local audit pipeline's population with the settled
-  modeling scope before citing any counts.
-- Confirm each chart number against the executed EDA notebook and include the
-  image with the post.
-- Replace or remove every link placeholder.
-- Keep this framed as descriptive EDA until the audit and modeling results
-  exist.
+One guardrail: every number here is an institution-level aggregate, not a claim about individual students.
+
+Before I lock the target definition, I'd love your take. For a screening model that flags "low completion" institutions, would you use a relative bottom quartile (which moves with each cohort) or a fixed 50% completion floor, and why?
+
+Part 3 of 6 in "Better for Whom?" Next up: aligning 2019-20 baseline features and testing how moving the cutoff changes who gets flagged.
+
+#DataScience #ModelValidation #MachineLearning #HigherEd #AutoML
+
+---
+
+**First comment (paste on its own after publishing):**
+
+> Series so far: Part 1 [link], Part 2 [link]
+>
+> Repo and notebook: [link]
+>
+> College Scorecard data and data dictionary: [link]
