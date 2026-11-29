@@ -17,6 +17,7 @@ from scorecard_audit.eda import (
     pairwise_spearman,
     parse_numeric_column,
     quantile_group_masks,
+    read_cohort_map,
     read_scorecard_columns,
     summarize_feature_quality,
     summarize_outcomes,
@@ -114,6 +115,76 @@ def test_join_cohort_fields_uses_mapped_release_and_audits_unmatched_ids(
     assert audit.loc[0, "unmatched_anchor_rows"] == 1
     assert audit.loc[0, "unmatched_source_rows"] == 1
     assert len(joined) == len(anchor)
+
+
+def test_join_cohort_fields_loads_missing_anchor_release_column_from_archive(
+    tmp_path: Path,
+) -> None:
+    archive_path = tmp_path / "scorecard.zip"
+    with zipfile.ZipFile(archive_path, "w") as archive:
+        _write_csv(
+            archive,
+            "MERGED2024_25_PP.csv",
+            ["UNITID", "UGDS"],
+            [["100", "500"], ["200", "700"]],
+        )
+        _write_csv(
+            archive,
+            "MERGED2025_26_PP.csv",
+            ["UNITID", "CONTROL"],
+            [["100", "1"], ["200", "2"]],
+        )
+    anchor = pd.DataFrame({"UNITID": ["100", "200"]})
+    cohort_map = pd.DataFrame(
+        {
+            "variable": ["UGDS", "CONTROL"],
+            SOURCE_COLUMN: ["2024_25", "2025_26"],
+            COHORT_COLUMN: ["Fall 2024", "AY2024-25"],
+        }
+    )
+
+    joined, provenance, audit = join_cohort_fields(
+        archive_path,
+        anchor,
+        cohort_map,
+        ["UGDS", "CONTROL"],
+        anchor_release="2025_26",
+    )
+
+    assert joined["CONTROL"].tolist() == ["1", "2"]
+    assert joined["UGDS"].tolist() == ["500", "700"]
+    control_source = provenance.loc[provenance["field"].eq("CONTROL")].iloc[0]
+    assert control_source["source_release"] == "2025_26"
+    anchor_audit = audit.loc[audit["source_release"].eq("2025_26")].iloc[0]
+    assert anchor_audit["matched_rows"] == 2
+    assert len(joined) == len(anchor)
+
+
+def test_read_cohort_map_rejects_missing_columns_and_duplicate_variables(
+    tmp_path: Path,
+) -> None:
+    missing_path = tmp_path / "missing_columns.xlsx"
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "Most_Recent_Inst_Cohort_Map"
+    sheet.append(["variable", SOURCE_COLUMN, "cohort"])
+    sheet.append(["UGDS", "2024_25", "Fall 2024"])
+    workbook.save(missing_path)
+
+    with pytest.raises(ValueError, match="missing required columns"):
+        read_cohort_map(missing_path)
+
+    duplicate_path = tmp_path / "duplicate_variables.xlsx"
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "Most_Recent_Inst_Cohort_Map"
+    sheet.append(["variable", SOURCE_COLUMN, COHORT_COLUMN])
+    sheet.append(["UGDS", "2024_25", "Fall 2024"])
+    sheet.append(["UGDS", "2025_26", "Fall 2025"])
+    workbook.save(duplicate_path)
+
+    with pytest.raises(ValueError, match="duplicate variables"):
+        read_cohort_map(duplicate_path)
 
 
 def test_parse_numeric_column_distinguishes_markers_and_rejects_invalid_values() -> None:
@@ -239,6 +310,63 @@ def test_student_population_summary_and_feature_quality_weighting() -> None:
     assert admission["enrollment_weighted_mean_percent"] == 25.0
     assert quality.loc[0, "n_missing"] == 0
     assert quality.loc[0, "source_cohort"] == "AcadYr 2024-25"
+
+
+def test_student_population_summary_counts_and_institution_flags() -> None:
+    frame = pd.DataFrame(
+        {
+            "UGDS": ["100", "300"],
+            "UGDS_numeric": [100.0, 300.0],
+            "ADM_RATE": ["", ""],
+            "ADM_RATE_numeric": [float("nan"), float("nan")],
+            "UGNONDS": ["10", "30"],
+            "UGNONDS_numeric": [10.0, 30.0],
+            "D150_4": ["50", "150"],
+            "D150_4_numeric": [50.0, 150.0],
+            "OPENADMP": ["1", "0"],
+            "DISTANCEONLY": ["0", "1"],
+        }
+    )
+    provenance = _provenance(
+        {
+            "UGDS": ("2024_25", "Fall 2024"),
+            "ADM_RATE": ("2024_25", "Fall 2024"),
+            "UGNONDS": ("2024_25", "Fall 2024"),
+            "D150_4": ("2025_26", "Fall 2019"),
+            "OPENADMP": ("2025_26", "AY2024-25"),
+            "DISTANCEONLY": ("2025_26", "AY2024-25"),
+        }
+    )
+
+    summaries = summarize_student_population(
+        frame,
+        "Public CCBs",
+        provenance,
+        rate_fields={},
+        count_fields={
+            "UGDS": "Total undergraduates",
+            "UGNONDS": "Non-degree-seeking undergraduates",
+            "D150_4": "FTFT completion cohort",
+        },
+        flag_fields={
+            "OPENADMP": ("Open admissions", "1"),
+            "DISTANCEONLY": ("Distance-only", "1"),
+        },
+    )
+    by_field = {row["column"]: row for row in summaries}
+
+    assert by_field["UGDS"]["total_reported_value"] == 400
+    assert by_field["UGDS"]["inst_mean"] == 200.0
+    assert by_field["UGNONDS"]["total_reported_value"] == 40
+    assert by_field["UGNONDS"]["inst_mean"] == 20.0
+    assert by_field["D150_4"]["total_reported_value"] == 200
+    assert by_field["D150_4"]["inst_mean"] == 100.0
+    assert by_field["OPENADMP"]["total_reported_value"] == 1
+    assert by_field["OPENADMP"]["inst_mean"] == 50.0
+    assert by_field["OPENADMP"]["enrollment_weighted_mean_percent"] == 25.0
+    assert by_field["DISTANCEONLY"]["total_reported_value"] == 1
+    assert by_field["DISTANCEONLY"]["inst_mean"] == 50.0
+    assert by_field["DISTANCEONLY"]["enrollment_weighted_mean_percent"] == 75.0
 
 
 def test_unjoined_admission_rate_is_not_counted_as_unreported() -> None:

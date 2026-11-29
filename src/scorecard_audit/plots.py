@@ -28,17 +28,19 @@ ASSOCIATE_BOUNDARY_COLOR = "#E69F00"
 POPULATION_COLORS = {
     CORE_GROUP: CORE_COLOR,
     ALL_SECTOR_GROUP: ASSOCIATE_BOUNDARY_COLOR,
+    PUBLIC_CCB_GROUP: ASSOCIATE_BOUNDARY_COLOR,
 }
 
 POPULATION_PLOT_LABELS = {
     CORE_GROUP: "Core four-year",
     ALL_SECTOR_GROUP: "Associate-predominant group (all sectors)",
+    PUBLIC_CCB_GROUP: "Bachelor's-granting community colleges",
 }
 
 SHORT_GROUP_LABELS = {
     CORE_GROUP: "Core four-year",
     ALL_SECTOR_GROUP: "All-sector assoc./bach.",
-    PUBLIC_CCB_GROUP: "Public CCBs",
+    PUBLIC_CCB_GROUP: "Bachelor's-granting community colleges",
     "Private nonprofit associate-predominant, bachelor's+": "Private NP assoc./bach.",
     "Private for-profit associate-predominant, bachelor's+": "Private FP assoc./bach.",
 }
@@ -358,7 +360,15 @@ def plot_scope_eda(
     group_order = [CORE_GROUP, ALL_SECTOR_GROUP]
     outcome_plot_summary = outcome_summary.loc[
         outcome_summary["population"].isin(group_order)
-    ]
+    ].copy()
+    outcome_plot_summary["population"] = pd.Categorical(
+        outcome_plot_summary["population"],
+        categories=group_order,
+        ordered=True,
+    )
+    outcome_plot_summary = outcome_plot_summary.sort_values(
+        "population"
+    ).reset_index(drop=True)
     control_order = [control_labels[code] for code in ("1", "2", "3")]
 
     fig, (mix_ax, outcome_ax) = plt.subplots(
@@ -462,9 +472,14 @@ def plot_student_population(
     control_labels: Mapping[str, str],
     plot_attributes: Sequence[str] = DEFAULT_PLOT_ATTRIBUTES,
     output_path: Path | None = None,
+    comparison_group: str = ALL_SECTOR_GROUP,
 ) -> plt.Figure:
     """Plot enrollment sector mix and curated student-population attributes."""
-    population_plot_groups = [CORE_GROUP, ALL_SECTOR_GROUP]
+    if comparison_group not in {ALL_SECTOR_GROUP, PUBLIC_CCB_GROUP}:
+        raise ValueError(
+            "comparison_group must be ALL_SECTOR_GROUP or PUBLIC_CCB_GROUP"
+        )
+    population_plot_groups = [CORE_GROUP, comparison_group]
     control_order = [control_labels[code] for code in ("1", "2", "3")]
     control_share_rows = []
     for group in population_plot_groups:
@@ -600,7 +615,7 @@ def plot_feature_missingness(
         "Core with reported C150_4": "Core outcome reported",
         f"{ALL_SECTOR_GROUP} eligible": "All-sector eligible",
         f"{ALL_SECTOR_GROUP} with reported C150_4": "All-sector outcome reported",
-        PUBLIC_CCB_GROUP: "Public CCBs (reported C150_4)",
+        PUBLIC_CCB_GROUP: "Bachelor's-granting community colleges",
         "Core eligible: Private nonprofit": "Core: private nonprofit",
         "Core eligible: Private for-profit": "Core: private for-profit",
         "Core eligible: Public": "Core: public",

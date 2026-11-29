@@ -47,7 +47,7 @@ def _make_inputs(tmp_path: Path, duplicate_current: bool = False) -> tuple[Path,
             "MERGED2024_25_PP.csv",
             ["UNITID", "UGDS", "OUTCOME", "BLANK_FIELD"],
             [
-                ["1", "5", "PS", ""],
+                ["1", "5", " PS ", ""],
                 ["2", "15", "NA", ""],
                 ["6", "NA", "4", ""],
                 ["7", "0", "5", ""],
