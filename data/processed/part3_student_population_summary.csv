@@ -1,0 +1,34 @@
+group,attribute,column,source_release,source_cohort,measure_unit,n_institutions,n_non_null,n_missing,n_unjoined,n_source_missing,inst_median,inst_iqr_low,inst_iqr_high,inst_mean,enrollment_weighted_mean_percent,n_enrollment_weighted,weighted_ugds,total_reported_ugds
+Core four-year,Total undergraduates,UGDS,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",students,1658,1657,1,1,0,1868.0,840.0,5144.0,5099.8,,,,8450345
+Core four-year,Part-time,PPTUG_EF,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,1658,1657,1,1,0,6.7,2.0,15.2,11.5,14.0,1657.0,8450345.0,8450345
+Core four-year,Age 25+,UG25ABV,2023_24,"Fall 2023, reported in IPEDS DCY2023-24",percent,1658,1616,42,1,41,9.8,4.0,19.8,16.2,17.6,1616.0,8436175.0,8450345
+Core four-year,Pell grant,PCTPELL,2025_26,"AcadYr 2024-25, reported in IPEDS DCY2025-26",percent,1658,1656,2,0,2,37.5,26.6,48.4,39.1,36.5,1656.0,8446231.0,8450345
+Core four-year,Hispanic,UGDS_HISP,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,1658,1657,1,1,0,10.5,5.8,18.5,15.9,19.0,1657.0,8450345.0,8450345
+Core four-year,Black,UGDS_BLACK,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,1658,1657,1,1,0,7.8,4.0,15.6,13.7,11.8,1657.0,8450345.0,8450345
+Core four-year,White,UGDS_WHITE,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,1658,1657,1,1,0,56.0,36.6,70.5,51.9,48.1,1657.0,8450345.0,8450345
+Core four-year,Asian,UGDS_ASIAN,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,1658,1657,1,1,0,2.3,1.1,5.1,4.7,8.2,1657.0,8450345.0,8450345
+Core four-year,Women,UGDS_WOMEN,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,1658,1657,1,1,0,55.9,49.3,62.2,54.1,56.0,1657.0,8450345.0,8450345
+Core four-year,Federal loan,PCTFLOAN,2025_26,"AcadYr 2024-25, reported in IPEDS DCY2025-26",percent,1658,1656,2,0,2,43.5,29.1,58.5,42.9,37.2,1656.0,8446231.0,8450345
+Core four-year,Admission rate not reported,ADM_RATE missing indicator,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,1658,1657,1,1,194,,,,11.7,8.6,1657.0,8450345.0,8450345
+CCB boundary,Total undergraduates,UGDS,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",students,245,244,1,1,0,1470.5,452.0,4559.8,4244.4,,,,1035623
+CCB boundary,Part-time,PPTUG_EF,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,245,244,1,1,0,40.6,12.7,56.4,36.0,52.1,244.0,1035623.0,1035623
+CCB boundary,Age 25+,UG25ABV,2023_24,"Fall 2023, reported in IPEDS DCY2023-24",percent,245,230,15,2,13,31.6,21.4,55.8,38.0,30.5,230.0,1033431.0,1035623
+CCB boundary,Pell grant,PCTPELL,2025_26,"AcadYr 2024-25, reported in IPEDS DCY2025-26",percent,245,245,0,0,0,39.3,30.4,56.6,43.9,35.3,244.0,1035623.0,1035623
+CCB boundary,Hispanic,UGDS_HISP,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,245,244,1,1,0,15.0,4.0,31.6,22.2,34.0,244.0,1035623.0,1035623
+CCB boundary,Black,UGDS_BLACK,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,245,244,1,1,0,7.1,1.8,17.4,13.2,14.1,244.0,1035623.0,1035623
+CCB boundary,White,UGDS_WHITE,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,245,244,1,1,0,39.8,16.3,59.1,40.8,33.7,244.0,1035623.0,1035623
+CCB boundary,Asian,UGDS_ASIAN,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,245,244,1,1,0,1.5,0.4,4.2,4.0,5.0,244.0,1035623.0,1035623
+CCB boundary,Women,UGDS_WOMEN,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,245,244,1,1,0,60.9,55.1,69.9,57.9,60.0,244.0,1035623.0,1035623
+CCB boundary,Federal loan,PCTFLOAN,2025_26,"AcadYr 2024-25, reported in IPEDS DCY2025-26",percent,245,245,0,0,0,12.9,2.6,54.7,25.9,16.1,244.0,1035623.0,1035623
+CCB boundary,Admission rate not reported,ADM_RATE missing indicator,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,245,244,1,1,177,,,,72.5,91.2,244.0,1035623.0,1035623
+Public CCB subset,Total undergraduates,UGDS,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",students,136,136,0,0,0,3795.5,1481.8,7743.0,6739.2,,,,916527
+Public CCB subset,Part-time,PPTUG_EF,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,136,136,0,0,0,47.6,34.5,61.2,47.4,56.0,136.0,916527.0,916527
+Public CCB subset,Age 25+,UG25ABV,2023_24,"Fall 2023, reported in IPEDS DCY2023-24",percent,136,136,0,0,0,27.8,19.7,35.0,29.6,27.3,136.0,916527.0,916527
+Public CCB subset,Pell grant,PCTPELL,2025_26,"AcadYr 2024-25, reported in IPEDS DCY2025-26",percent,136,136,0,0,0,34.8,26.4,41.7,36.3,32.6,136.0,916527.0,916527
+Public CCB subset,Hispanic,UGDS_HISP,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,136,136,0,0,0,19.2,9.8,36.3,25.3,35.2,136.0,916527.0,916527
+Public CCB subset,Black,UGDS_BLACK,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,136,136,0,0,0,5.6,1.9,13.5,10.2,12.8,136.0,916527.0,916527
+Public CCB subset,White,UGDS_WHITE,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,136,136,0,0,0,35.8,18.1,55.3,37.8,34.0,136.0,916527.0,916527
+Public CCB subset,Asian,UGDS_ASIAN,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,136,136,0,0,0,1.8,0.9,4.4,4.0,5.1,136.0,916527.0,916527
+Public CCB subset,Women,UGDS_WOMEN,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,136,136,0,0,0,60.2,56.9,65.0,60.6,59.2,136.0,916527.0,916527
+Public CCB subset,Federal loan,PCTFLOAN,2025_26,"AcadYr 2024-25, reported in IPEDS DCY2025-26",percent,136,136,0,0,0,8.2,2.7,16.3,11.8,10.4,136.0,916527.0,916527
+Public CCB subset,Admission rate not reported,ADM_RATE missing indicator,2024_25,"Fall 2024, reported in IPEDS DCY2024-25",percent,136,136,0,0,126,,,,92.6,97.1,136.0,916527.0,916527

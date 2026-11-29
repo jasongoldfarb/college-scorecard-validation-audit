@@ -60,6 +60,26 @@ The scope includes currently operating institutions with `PREDDEG` in `{1, 2,
 separately; institutions without a matching `CCBASIC` record are not removed
 from the population used for missingness.
 
+## Part 3 EDA notebook
+
+Run `notebooks/scorecard_eda.ipynb` with the `.venv` kernel after installing
+the `eda` extra. Reusable release-aware loading, `UNITID` join checks,
+marker-safe parsing, scope masks, and descriptive summaries live in
+`src/scorecard_audit/eda.py`; plots and interpretation stay in the notebook.
+
+The notebook writes focused provenance, source-join, feature-quality,
+student-population, outcome-strata, and evidence-ledger tables under
+`data/processed/`, plus scope, missingness, population-comparison, and
+relationship figures under `figures/`. Missing source joins are counted
+separately from missing values within a matched release.
+
+The notebook's completion outcome is for the Fall 2019 / AY2019-20 cohort,
+while many student-population characteristics are measured in 2023–25. Those
+later values are descriptive context, not valid baseline predictors for the
+historical outcome without corresponding historical measurements.
+Institution-level correlations and enrollment-weighted summaries are
+descriptive and do not establish student-level or causal effects.
+
 ## Post series
 
 This repository also supports a public post series about auditing an AutoML

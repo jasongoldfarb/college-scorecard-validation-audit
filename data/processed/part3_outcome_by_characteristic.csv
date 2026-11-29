@@ -1,0 +1,7 @@
+population,measure,eligible_n,reported_n,missing_n,q25_percent,median_percent,q75_percent,missing_blank_n,missing_NA_n,missing_NULL_n,missing_PS_n,missing_privacy_suppressed_n
+Core: Public,C150_4,545,523,22,42.94,52.23,64.575,0,22,0,0,0
+Core: Private nonprofit,C150_4,1149,1079,70,44.115,57.91,70.88,0,70,0,0,0
+Core: Private for-profit,C150_4,66,56,10,33.33,43.605000000000004,60.4,0,10,0,0,0
+Enrollment size Q1,C150_4,585,496,89,33.33,48.35,60.0475,0,89,0,0,0
+Enrollment size Q2,C150_4,584,580,4,44.915,57.205,69.03250000000001,0,4,0,0,0
+Enrollment size Q3,C150_4,585,581,4,48.85,60.35,74.66000000000001,0,4,0,0,0
