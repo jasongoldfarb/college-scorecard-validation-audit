@@ -95,4 +95,5 @@ descriptive context, not valid baseline predictors for that outcome.
 
 ## Post series
 
-See the [post series index](docs/posts/README.md).
+See the [master plan](docs/automl-scorecard-master-plan.md) and the
+[post series index](docs/posts/README.md).
