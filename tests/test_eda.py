@@ -140,6 +140,7 @@ def test_population_masks_waterfall_and_outcome_coverage() -> None:
             "MAIN": ["1", "1", "1", "1", "0"],
             "PREDDEG_numeric": [3, 3, 2, 2, 3],
             "HIGHDEG_numeric": [4, 4, 3, 2, 4],
+            "CONTROL": ["1", "2", "1", "2", "3"],
             "C150_4": ["0.6", "PS", "0.3", "0.4", "0.8"],
             "C150_4_numeric": [0.6, float("nan"), 0.3, 0.4, 0.8],
             "C150_4_POOLED": ["0.55", "NA", "0.35", "0.4", "0.8"],
@@ -148,14 +149,17 @@ def test_population_masks_waterfall_and_outcome_coverage() -> None:
     )
     masks = build_population_masks(frame)
     waterfall = summarize_scope_waterfall(frame, masks)
-    core, ccb = masks["Core four-year"], masks["CCB boundary"]
+    core = masks["Core four-year"]
+    associate_boundary = masks[
+        "Associate-predominant, bachelor's+ institutions (all sectors)"
+    ]
     outcome = summarize_outcomes(frame, masks, ["C150_4", "C150_4_POOLED"])
 
     assert waterfall["count"].tolist() == [5, 5, 4, 2, 1]
     assert int(core[0].sum()) == 2
     assert int(core[1].sum()) == 1
-    assert int(ccb[0].sum()) == 1
-    assert int(ccb[1].sum()) == 1
+    assert int(associate_boundary[0].sum()) == 1
+    assert int(associate_boundary[1].sum()) == 1
     core_c150 = outcome.loc[
         outcome["population"].eq("Core four-year")
         & outcome["measure"].eq("C150_4")
@@ -163,6 +167,35 @@ def test_population_masks_waterfall_and_outcome_coverage() -> None:
     assert core_c150["missing_n"] == 1
     assert core_c150["missing_PS_n"] == 1
     assert core_c150["median_percent"] == 60.0
+
+
+def test_population_masks_distinguish_public_and_private_associate_groups() -> None:
+    frame = pd.DataFrame(
+        {
+            "CURROPER": ["1", "1", "1", "1"],
+            "MAIN": ["1", "1", "1", "1"],
+            "PREDDEG_numeric": [2, 2, 2, 2],
+            "HIGHDEG_numeric": [3, 3, 3, 2],
+            "CONTROL": ["1", "2", "3", "1"],
+            "C150_4_numeric": [0.6, 0.5, float("nan"), 0.4],
+        }
+    )
+
+    masks = build_population_masks(frame)
+
+    associate_boundary = masks[
+        "Associate-predominant, bachelor's+ institutions (all sectors)"
+    ][0]
+    public = masks["Bachelor's-granting community colleges"][0]
+    private_nonprofit = masks[
+        "Private nonprofit associate-predominant, bachelor's+"
+    ][0]
+    private_for_profit = masks["Private for-profit associate-predominant, bachelor's+"]
+    assert associate_boundary.tolist() == [True, True, True, False]
+    assert public.tolist() == [True, False, False, False]
+    assert private_nonprofit.tolist() == [False, True, False, False]
+    assert private_for_profit[0].tolist() == [False, False, True, False]
+    assert int(private_for_profit[1].sum()) == 0
 
 
 def test_student_population_summary_and_feature_quality_weighting() -> None:

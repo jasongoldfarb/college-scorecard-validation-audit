@@ -73,6 +73,18 @@ student-population, outcome-strata, and evidence-ledger tables under
 relationship figures under `figures/`. Missing source joins are counted
 separately from missing values within a matched release.
 
+The notebook separates operating main campuses where associate's degrees are
+predominant (`PREDDEG = 2`) and the highest-degree category is bachelor's or
+above (`HIGHDEG >= 3`) by institutional control. The public subset is labeled
+“Bachelor's-granting community colleges”; private nonprofit and private
+for-profit institutions are labeled separately. The all-sector comparison is labeled
+“Associate-predominant, bachelor's+ institutions (all sectors).” These are
+Scorecard-based comparison groups, not a verified list of specific
+baccalaureate programs. The `CONTROL` field distinguishes public, private
+nonprofit, and private for-profit ownership; it does not identify more specific
+private-college types such as independent junior colleges or proprietary
+career colleges.
+
 The notebook's completion outcome is for the Fall 2019 / AY2019-20 cohort,
 while many student-population characteristics are measured in 2023–25. Those
 later values are descriptive context, not valid baseline predictors for the

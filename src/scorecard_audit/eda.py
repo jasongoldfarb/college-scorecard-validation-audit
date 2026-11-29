@@ -245,12 +245,13 @@ def parse_numeric_column(
 
 
 def build_population_masks(frame: pd.DataFrame) -> dict[str, tuple[pd.Series, pd.Series]]:
-    """Return eligible and reported-outcome masks for the core and CCB groups."""
+    """Return core, all-sector associate-predominant, and control-specific masks."""
     required = {
         "CURROPER",
         "MAIN",
         "PREDDEG_numeric",
         "HIGHDEG_numeric",
+        "CONTROL",
         "C150_4_numeric",
     }
     missing = required - set(frame.columns)
@@ -259,17 +260,36 @@ def build_population_masks(frame: pd.DataFrame) -> dict[str, tuple[pd.Series, pd
     operating = frame["CURROPER"].eq("1")
     main_campus = frame["MAIN"].eq("1")
     completion_reported = frame["C150_4_numeric"].notna()
+    control = frame["CONTROL"].astype("string").str.strip()
 
     core_eligible = operating & main_campus & frame["PREDDEG_numeric"].eq(3)
-    ccb_eligible = (
+    associate_boundary = (
         operating
         & main_campus
         & frame["PREDDEG_numeric"].eq(2)
         & frame["HIGHDEG_numeric"].ge(3)
     )
+    public = associate_boundary & control.eq("1")
+    private_nonprofit = associate_boundary & control.eq("2")
+    private_for_profit = associate_boundary & control.eq("3")
     return {
         "Core four-year": (core_eligible, core_eligible & completion_reported),
-        "CCB boundary": (ccb_eligible, ccb_eligible & completion_reported),
+        "Associate-predominant, bachelor's+ institutions (all sectors)": (
+            associate_boundary,
+            associate_boundary & completion_reported,
+        ),
+        "Bachelor's-granting community colleges": (
+            public,
+            public & completion_reported,
+        ),
+        "Private nonprofit associate-predominant, bachelor's+": (
+            private_nonprofit,
+            private_nonprofit & completion_reported,
+        ),
+        "Private for-profit associate-predominant, bachelor's+": (
+            private_for_profit,
+            private_for_profit & completion_reported,
+        ),
     }
 
 
