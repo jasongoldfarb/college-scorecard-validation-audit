@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import pandas as pd
 import seaborn as sns
+from matplotlib.axes import Axes
 
 from scorecard_audit.eda import (
     COHORT_COLUMN,
@@ -22,8 +23,11 @@ CORE_GROUP = "Core four-year"
 ALL_SECTOR_GROUP = "Associate-predominant, bachelor's+ institutions (all sectors)"
 PUBLIC_CCB_GROUP = "Bachelor's-granting community colleges"
 
-CORE_COLOR = "#0072B2"
-ASSOCIATE_BOUNDARY_COLOR = "#E69F00"
+CORE_COLOR = "#2F5D7E"
+ASSOCIATE_BOUNDARY_COLOR = "#C76F52"
+FIGURE_BACKGROUND = "#F7F5F0"
+PLOT_TEXT_COLOR = "#263238"
+GRID_COLOR = "#E5E1DA"
 
 POPULATION_COLORS = {
     CORE_GROUP: CORE_COLOR,
@@ -58,6 +62,21 @@ DEFAULT_PLOT_ATTRIBUTES = [
     "Asian",
     "Women",
 ]
+
+
+def _style_comparison_axes(axes: Sequence[Axes]) -> None:
+    for ax in axes:
+        ax.set_facecolor("#FFFFFF")
+        ax.set_axisbelow(True)
+        ax.grid(axis="x", color=GRID_COLOR, linewidth=0.8)
+        ax.grid(axis="y", visible=False)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.spines["left"].set_color(GRID_COLOR)
+        ax.spines["bottom"].set_color(GRID_COLOR)
+        ax.tick_params(colors=PLOT_TEXT_COLOR)
+        ax.xaxis.label.set_color(PLOT_TEXT_COLOR)
+        ax.yaxis.label.set_color(PLOT_TEXT_COLOR)
 
 
 def format_scope_waterfall(scope_waterfall: pd.DataFrame) -> pd.DataFrame:
@@ -374,8 +393,9 @@ def plot_scope_eda(
     fig, (mix_ax, outcome_ax) = plt.subplots(
         1,
         2,
-        figsize=(14.5, 6.8),
-        gridspec_kw={"width_ratios": [1.1, 1]},
+        figsize=(14.5, 6.5),
+        facecolor=FIGURE_BACKGROUND,
+        gridspec_kw={"width_ratios": [1.1, 1], "wspace": 0.32},
     )
 
     bar_height = 0.34
@@ -398,6 +418,8 @@ def plot_scope_eda(
             height=bar_height,
             label=f"{POPULATION_PLOT_LABELS[group]} (n={n_rep:,})",
             color=POPULATION_COLORS[group],
+            edgecolor="white",
+            linewidth=1.2,
         )
         for bar, value in zip(bars, shares):
             mix_ax.text(
@@ -406,14 +428,24 @@ def plot_scope_eda(
                 f"{value:.1f}%",
                 va="center",
                 fontsize=10,
+                color=PLOT_TEXT_COLOR,
             )
 
     mix_ax.set_yticks(list(positions), control_order)
     mix_ax.invert_yaxis()
     mix_ax.set_xlim(0, 82)
-    mix_ax.set_xlabel("Share of institutions with reported C150_4")
-    mix_ax.set_title("Institution control mix", loc="left", fontsize=14, pad=10)
-    mix_ax.legend(frameon=False, loc="lower right", fontsize=9.5)
+    mix_ax.xaxis.set_major_locator(mtick.MultipleLocator(20))
+    mix_ax.xaxis.set_major_formatter(mtick.PercentFormatter(xmax=100, decimals=0))
+    mix_ax.set_xlabel("Share of institutions with reported C150_4 (%)")
+    mix_ax.set_title(
+        "Institution control mix",
+        loc="left",
+        fontsize=14,
+        fontweight="semibold",
+        color=PLOT_TEXT_COLOR,
+        pad=10,
+    )
+    mix_handles, mix_labels = mix_ax.get_legend_handles_labels()
 
     for position, row in enumerate(outcome_plot_summary.itertuples(index=False)):
         lower = row.median_percent - row.q25_percent
@@ -424,6 +456,8 @@ def plot_scope_eda(
             xerr=[[lower], [upper]],
             fmt="o",
             color=POPULATION_COLORS[row.population],
+            markeredgecolor="white",
+            markeredgewidth=1.5,
             capsize=6,
             markersize=9,
             linewidth=3,
@@ -434,32 +468,66 @@ def plot_scope_eda(
             f"Median {row.median_percent:.1f}%",
             va="center",
             fontsize=10,
+            color=PLOT_TEXT_COLOR,
         )
 
+    outcome_axis_labels = {CORE_GROUP: "Core", ALL_SECTOR_GROUP: "All-sector"}
     outcome_ax.set_yticks(
         range(len(outcome_plot_summary)),
         [
-            f"{POPULATION_PLOT_LABELS[row.population]} (n={row.reported_n:,})"
+            f"{outcome_axis_labels[row.population]} (n={row.reported_n:,})"
             for row in outcome_plot_summary.itertuples(index=False)
         ],
     )
     outcome_ax.invert_yaxis()
     outcome_ax.set_xlim(0, 100)
     outcome_ax.set_xlabel("C150_4 completion rate (%)")
-    outcome_ax.set_title("Reported outcome (median and IQR)", loc="left", fontsize=14, pad=10)
+    outcome_ax.set_title(
+        "Reported outcome (median and IQR)",
+        loc="left",
+        fontsize=14,
+        fontweight="semibold",
+        color=PLOT_TEXT_COLOR,
+        pad=10,
+    )
 
-    fig.suptitle("The scope boundary changes who is in the comparison", fontsize=18, y=0.99)
+    _style_comparison_axes((mix_ax, outcome_ax))
+    fig.legend(
+        mix_handles,
+        mix_labels,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.91),
+        ncol=2,
+        frameon=False,
+        fontsize=10,
+    )
+    fig.suptitle(
+        "The scope boundary changes who is in the comparison",
+        x=0.03,
+        y=0.98,
+        ha="left",
+        fontsize=18,
+        fontweight="semibold",
+        color=PLOT_TEXT_COLOR,
+    )
     fig.text(
-        0.01,
-        0.01,
+        0.03,
+        0.018,
         "Core: CURROPER=1, MAIN=1, PREDDEG=3. All-sector associate-predominant group: same operating/main-campus filters, "
         "PREDDEG=2 and HIGHDEG>=3; public/private controls are separately labeled in the tables. C150_4 is the 2019-20 cohort in the 2025-26 release. "
         "Descriptive institution-level comparison, not model performance.",
         ha="left",
-        fontsize=8.5,
+        fontsize=8,
+        color="#59656B",
         wrap=True,
     )
-    fig.tight_layout(rect=(0, 0.07, 1, 0.94))
+    fig.subplots_adjust(
+        left=0.08,
+        right=0.98,
+        bottom=0.18,
+        top=0.76,
+        wspace=0.32,
+    )
     if output_path is not None:
         output_path.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(output_path, dpi=220, bbox_inches="tight")
@@ -501,6 +569,7 @@ def plot_student_population(
         2,
         1,
         figsize=(10.5, 11.5),
+        facecolor=FIGURE_BACKGROUND,
         gridspec_kw={"height_ratios": [0.85, 2.55]},
     )
     bar_height = 0.34
@@ -512,13 +581,14 @@ def plot_student_population(
             .reindex(control_order)
         )
         total_ugds = student_population_groups[group]["UGDS_numeric"].sum()
-        weighted_n = student_population_groups[group]["UGDS_numeric"].notna().sum()
         bars = control_ax.barh(
             [position + offset for position in positions],
             shares,
             height=bar_height,
-            label=f"{POPULATION_PLOT_LABELS[group]} ({total_ugds / 1e6:.2f}M UGDS; n={weighted_n:,})",
+            label=f"{POPULATION_PLOT_LABELS[group]} ({total_ugds / 1e6:.2f}M UGDS)",
             color=POPULATION_COLORS[group],
+            edgecolor="white",
+            linewidth=1.2,
         )
         for bar, value in zip(bars, shares):
             control_ax.text(
@@ -527,6 +597,7 @@ def plot_student_population(
                 f"{value:.1f}%",
                 va="center",
                 fontsize=9,
+                color=PLOT_TEXT_COLOR,
             )
     control_ax.set_yticks(list(positions), control_order)
     control_ax.invert_yaxis()
@@ -534,8 +605,15 @@ def plot_student_population(
     control_ax.xaxis.set_major_locator(mtick.MultipleLocator(20))
     control_ax.xaxis.set_major_formatter(mtick.PercentFormatter(xmax=100, decimals=0))
     control_ax.set_xlabel("Share of reported undergraduate enrollment (%)")
-    control_ax.set_title("Enrollment composition by institution control", loc="left", fontsize=14, pad=10)
-    control_ax.legend(frameon=False, loc="lower right", fontsize=9)
+    control_ax.set_title(
+        "Enrollment composition by institution control",
+        loc="left",
+        fontsize=14,
+        fontweight="semibold",
+        color=PLOT_TEXT_COLOR,
+        pad=10,
+    )
+    legend_handles, legend_labels = control_ax.get_legend_handles_labels()
 
     summary_rates = student_population_summary.loc[
         student_population_summary["attribute"].isin(plot_attributes)
@@ -563,6 +641,7 @@ def plot_student_population(
                     f"{value:.1f}%",
                     va="center",
                     fontsize=8.5,
+                    color=PLOT_TEXT_COLOR,
                 )
     max_share = float(summary_rates["enrollment_weighted_mean_percent"].max()) if len(summary_rates) else 70.0
     attributes_ax.set_yticks(list(rate_positions), list(plot_attributes))
@@ -571,11 +650,33 @@ def plot_student_population(
     attributes_ax.xaxis.set_major_locator(mtick.MultipleLocator(20))
     attributes_ax.xaxis.set_major_formatter(mtick.PercentFormatter(xmax=100, decimals=0))
     attributes_ax.set_xlabel("UGDS-weighted reported share (%)")
-    attributes_ax.set_title("Selected student-population and access characteristics", loc="left", fontsize=14, pad=10)
-    attributes_ax.legend(frameon=False, loc="lower right", fontsize=9)
+    attributes_ax.set_title(
+        "Selected student-population and access characteristics",
+        loc="left",
+        fontsize=14,
+        fontweight="semibold",
+        color=PLOT_TEXT_COLOR,
+        pad=10,
+    )
     attributes_ax.tick_params(axis="y", labelsize=10)
 
-    fig.suptitle("The comparison groups serve different student populations", fontsize=17, y=0.99)
+    _style_comparison_axes((control_ax, attributes_ax))
+    fig.legend(
+        legend_handles,
+        legend_labels,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.93),
+        ncol=2,
+        frameon=False,
+        fontsize=8.5,
+    )
+    fig.suptitle(
+        "The comparison groups serve different student populations",
+        fontsize=17,
+        fontweight="semibold",
+        color=PLOT_TEXT_COLOR,
+        y=0.985,
+    )
     fig.text(
         0.04,
         0.015,
@@ -584,11 +685,111 @@ def plot_student_population(
         "Selected attributes shown for readability; the complete race/ethnicity partition, UGNONDS, and D150_4 counts are in part3_student_population_summary.csv.",
         ha="left",
         fontsize=8,
+        color="#59656B",
     )
-    fig.tight_layout(rect=(0.02, 0.095, 0.98, 0.95), h_pad=2.0)
+    fig.subplots_adjust(left=0.24, right=0.98, bottom=0.12, top=0.86, hspace=0.32)
     if output_path is not None:
         output_path.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(output_path, dpi=180)
+    return fig
+
+
+def plot_pell_denominator_comparison(
+    student_population_summary: pd.DataFrame,
+    output_path: Path | None = None,
+) -> plt.Figure:
+    """Plot Pell rates for all undergraduates and degree-seeking students."""
+    measure_order = ["PCTPELL", "PCTPELL_DCS"]
+    measure_labels = {
+        "PCTPELL": "All undergraduates",
+        "PCTPELL_DCS": "Degree-seeking undergraduates",
+    }
+    group_order = [CORE_GROUP, PUBLIC_CCB_GROUP]
+    pell_rows = student_population_summary.loc[
+        student_population_summary["group"].isin(group_order)
+        & student_population_summary["column"].isin(measure_order),
+        ["group", "column", "enrollment_weighted_mean_percent"],
+    ]
+    if pell_rows.duplicated(["column", "group"]).any():
+        raise ValueError("Duplicate group/column rows in Pell summary")
+
+    rates = pell_rows.pivot(
+        index="column",
+        columns="group",
+        values="enrollment_weighted_mean_percent",
+    ).reindex(index=measure_order, columns=group_order)
+    if rates.isna().any().any():
+        missing = [
+            (column, group)
+            for column in measure_order
+            for group in group_order
+            if pd.isna(rates.loc[column, group])
+        ]
+        raise ValueError(f"Missing UGDS-weighted Pell rates: {missing}")
+
+    fig, ax = plt.subplots(figsize=(10, 4.7), facecolor=FIGURE_BACKGROUND)
+    bar_height = 0.34
+    positions = range(len(measure_order))
+    for offset, group in (
+        (-bar_height / 2, CORE_GROUP),
+        (bar_height / 2, PUBLIC_CCB_GROUP),
+    ):
+        values = rates[group]
+        bars = ax.barh(
+            [position + offset for position in positions],
+            values,
+            height=bar_height,
+            label=POPULATION_PLOT_LABELS[group],
+            color=POPULATION_COLORS[group],
+            edgecolor="white",
+            linewidth=1.2,
+        )
+        for bar, value in zip(bars, values):
+            ax.text(
+                bar.get_width() + 0.8,
+                bar.get_y() + bar.get_height() / 2,
+                f"{value:.1f}%",
+                va="center",
+                fontsize=10,
+                color=PLOT_TEXT_COLOR,
+            )
+
+    _style_comparison_axes((ax,))
+    ax.set_yticks(list(positions), [measure_labels[column] for column in measure_order])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 55)
+    ax.xaxis.set_major_locator(mtick.MultipleLocator(10))
+    ax.xaxis.set_major_formatter(mtick.PercentFormatter(xmax=100, decimals=0))
+    ax.set_xlabel("UGDS-weighted average of institution-level Pell rates")
+    ax.legend(
+        frameon=False,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.12),
+        ncol=2,
+        fontsize=10,
+    )
+    fig.suptitle(
+        "The Pell comparison flips with the denominator",
+        x=0.03,
+        y=0.98,
+        ha="left",
+        fontsize=18,
+        fontweight="semibold",
+        color=PLOT_TEXT_COLOR,
+    )
+    fig.text(
+        0.03,
+        0.018,
+        "UGDS-weighted averages of reported institution-level rates, not pooled student-level percentages. "
+        "PCTPELL is the all-undergraduate measure; PCTPELL_DCS is degree-seeking.",
+        ha="left",
+        fontsize=8.5,
+        color="#59656B",
+    )
+    fig.subplots_adjust(left=0.29, right=0.98, bottom=0.24, top=0.72)
+    if output_path is not None:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(output_path, dpi=220, bbox_inches="tight")
     return fig
 
 

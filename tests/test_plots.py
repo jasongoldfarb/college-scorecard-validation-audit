@@ -16,6 +16,7 @@ from scorecard_audit.plots import (
     format_outcome_summary,
     format_scope_waterfall,
     pivot_student_population_for_display,
+    plot_pell_denominator_comparison,
     plot_scope_eda,
     plot_student_population,
 )
@@ -269,8 +270,8 @@ def test_plot_scope_eda_orders_outcomes_by_group_order() -> None:
     try:
         labels = [label.get_text() for label in figure.axes[1].get_yticklabels()]
         assert labels == [
-            "Core four-year (n=100)",
-            "Associate-predominant group (all sectors) (n=40)",
+            "Core (n=100)",
+            "All-sector (n=40)",
         ]
     finally:
         plt.close(figure)
@@ -284,3 +285,63 @@ def test_plot_student_population_rejects_unsupported_comparison_group() -> None:
             {},
             comparison_group="Unsupported population",
         )
+
+
+def test_plot_pell_denominator_comparison_shows_weighted_reversal() -> None:
+    summary = pd.DataFrame(
+        [
+            {
+                "group": PUBLIC_CCB_GROUP,
+                "column": "PCTPELL_DCS",
+                "enrollment_weighted_mean_percent": 42.9,
+            },
+            {
+                "group": CORE_GROUP,
+                "column": "PCTPELL",
+                "enrollment_weighted_mean_percent": 36.5,
+            },
+            {
+                "group": PUBLIC_CCB_GROUP,
+                "column": "PCTPELL",
+                "enrollment_weighted_mean_percent": 32.6,
+            },
+            {
+                "group": CORE_GROUP,
+                "column": "PCTPELL_DCS",
+                "enrollment_weighted_mean_percent": 38.5,
+            },
+        ]
+    )
+
+    figure = plot_pell_denominator_comparison(summary)
+    try:
+        axis = figure.axes[0]
+        assert [label.get_text() for label in axis.get_yticklabels()] == [
+            "All undergraduates",
+            "Degree-seeking undergraduates",
+        ]
+        assert [bar.get_width() for bar in axis.patches] == pytest.approx(
+            [36.5, 38.5, 32.6, 42.9]
+        )
+    finally:
+        plt.close(figure)
+
+
+def test_plot_pell_denominator_comparison_rejects_missing_rates() -> None:
+    summary = pd.DataFrame(
+        [
+            {
+                "group": group,
+                "column": column,
+                "enrollment_weighted_mean_percent": value,
+            }
+            for group, column, value in (
+                (CORE_GROUP, "PCTPELL", 36.5),
+                (CORE_GROUP, "PCTPELL_DCS", 38.5),
+                (PUBLIC_CCB_GROUP, "PCTPELL", 32.6),
+            )
+        ]
+    )
+
+    with pytest.raises(ValueError, match="Missing UGDS-weighted Pell rates"):
+        plot_pell_denominator_comparison(summary)
