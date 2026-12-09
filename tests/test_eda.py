@@ -10,7 +10,7 @@ from openpyxl import Workbook
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from scorecard_audit.eda import (
+from scorecard_audit.eda.data import (
     build_population_masks,
     dictionary_value_labels,
     join_cohort_fields,

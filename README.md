@@ -69,11 +69,25 @@ main campuses (`MAIN == 1`) with `PREDDEG == 3` and reported `C150_4`.
 
 ## Part 3 EDA notebook
 
-Run `notebooks/scorecard_eda.ipynb` with the `.venv` kernel. Reusable
-release-aware loading, `UNITID` join validation, marker-safe parsing, scope
-masks, and descriptive summaries are in
-[`src/scorecard_audit/eda.py`](src/scorecard_audit/eda.py). Plotting and
-presentation helpers are in [`src/scorecard_audit/plots.py`](src/scorecard_audit/plots.py).
+Run `notebooks/scorecard_eda.ipynb` with the `.venv` kernel to follow the
+section-by-section analysis and interpretation. The notebook calls the shared
+workflow in
+[`src/scorecard_audit/eda/report.py`](src/scorecard_audit/eda/report.py), the
+data helpers in [`src/scorecard_audit/eda/data.py`](src/scorecard_audit/eda/data.py),
+and the plotting helpers in [`src/scorecard_audit/eda/plots.py`](src/scorecard_audit/eda/plots.py).
+To generate the same tables and figures without opening Jupyter, run
+`scorecard-eda` from the repository root:
+
+```bash
+scorecard-eda \
+  --archive data/raw/College_Scorecard_Raw_Data_11022026.zip \
+  --dictionary data/raw/CollegeScorecardDataDictionary.xlsx \
+  --output-dir data/processed \
+  --figures-dir figures
+```
+
+The command accepts `--archive`, `--dictionary`, `--output-dir`, and
+`--figures-dir`; defaults point to the project input and output locations.
 
 The notebook profiles `PCTPELL_DCS`, `PCTFLOAN_DCS`, the full `UGDS_*`
 partition, `UGNONDS`, `D150_4`, `OPENADMP`, and `DISTANCEONLY`, alongside

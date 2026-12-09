@@ -26,6 +26,7 @@ eda = [
 
 [project.scripts]
 scorecard-audit = "scorecard_audit.pipeline:main"
+scorecard-eda = "scorecard_audit.eda.report:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

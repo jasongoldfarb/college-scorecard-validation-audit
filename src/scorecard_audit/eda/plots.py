@@ -11,7 +11,7 @@ import pandas as pd
 import seaborn as sns
 from matplotlib.axes import Axes
 
-from scorecard_audit.eda import (
+from .data import (
     COHORT_COLUMN,
     INSTITUTION_FLAG_FIELDS,
     SOURCE_COLUMN,

@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from scorecard_audit.plots import (
+from scorecard_audit.eda.plots import (
     ALL_SECTOR_GROUP,
     CORE_GROUP,
     PUBLIC_CCB_GROUP,
