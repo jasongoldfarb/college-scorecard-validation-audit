@@ -16,7 +16,7 @@ This is why I try not to rush to the modeling step. When you don't understand th
 
 (Quick note: every number here is an institution-level aggregate, not a claim about individual students.)
 
-This is Part 1 of my five-part College Scorecard AutoML exploration. Next up, I'll pull 2019-20 baseline features from the historical release so the inputs actually come before the outcome, and look closely at missingness. Want to poke around the notebook or check my work? The repo and College Scorecard links are in the first comment.
+This is Part 1 of a 3-part public AutoML exploration. Next up, I'll pull 2019-20 baseline features from the historical release, sort out structural missingness, and test default vs. domain-aware AutoML. Want to poke around the notebook or check my work? The repo and College Scorecard links are in the first comment.
 
 #DataScience #ModelValidation #MachineLearning #HigherEd #AutoML
 
