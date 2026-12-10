@@ -12,7 +12,7 @@ See the [three-part master plan](./automl-scorecard-master-plan.md).
 |---|---|---|---|
 | Context | Thesis post | Published 11/24/2026; original post is external | Not stored |
 | Prequel | Admissions-sandbox post | Previously published; exact date and permalink are not recorded here | Not stored |
-| 1 | Scorecard project introduction | EDA-backed Part 1 draft; descriptive findings only, no model results | [post_03_scorecard_project_intro_draft.md](./post_03_scorecard_project_intro_draft.md) |
+| 1 | Scorecard project introduction | EDA-backed Part 1 draft; descriptive findings only, no model results | [post_01_scorecard_project_intro_draft.md](./post_01_scorecard_project_intro_draft.md) |
 
 ## Publication notes
 
