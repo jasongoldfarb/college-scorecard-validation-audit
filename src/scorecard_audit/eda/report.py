@@ -1,4 +1,4 @@
-"""Section-level workflow and command-line runner for the Part 3 EDA."""
+"""Section-level workflow and command-line runner for the Part 1 EDA."""
 
 from __future__ import annotations
 
@@ -642,7 +642,7 @@ def run_eda_report(config: EdaReportConfig) -> ReportOutputs:
 def main(argv: list[str] | None = None) -> int:
     defaults = default_report_config()
     parser = argparse.ArgumentParser(
-        description="Generate the Part 3 College Scorecard EDA report."
+        description="Generate the Part 1 College Scorecard EDA report."
     )
     parser.add_argument("--archive", type=Path, default=defaults.archive_path)
     parser.add_argument("--dictionary", type=Path, default=defaults.dictionary_path)

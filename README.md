@@ -62,12 +62,12 @@ Missingness is counted separately for blank (`""`), `NA`, `NULL`, `PS`, and
 `PrivacySuppressed` values. Values are stripped of surrounding whitespace
 before marker matching.
 
-The pipeline and the Part 3 EDA use different scopes. `pipeline.py` includes
+The pipeline and the Part 1 EDA use different scopes. `pipeline.py` includes
 currently operating institutions with `PREDDEG` in `{1, 2, 3}` and positive
-`UGDS`; it does not apply a `MAIN == 1` filter. The Part 3 EDA uses operating
+`UGDS`; it does not apply a `MAIN == 1` filter. The Part 1 EDA uses operating
 main campuses (`MAIN == 1`) with `PREDDEG == 3` and reported `C150_4`.
 
-## Part 3 EDA notebook
+## Part 1 EDA notebook
 
 Run `notebooks/scorecard_eda.ipynb` with the `.venv` kernel to follow the
 section-by-section analysis and interpretation. The notebook calls the shared

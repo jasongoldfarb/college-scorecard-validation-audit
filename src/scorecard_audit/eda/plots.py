@@ -227,7 +227,7 @@ def build_evidence_ledger(
     rate_fields: Mapping[str, str] = STUDENT_RATE_FIELDS,
     flag_fields: Mapping[str, tuple[str, str]] = INSTITUTION_FLAG_FIELDS,
 ) -> pd.DataFrame:
-    """Build the full structured evidence ledger for Part 3 EDA outputs."""
+    """Build the full structured evidence ledger for Part 1 EDA outputs."""
     ledger_rows: list[dict[str, object]] = []
 
     for measure in ("C150_4", "C150_4_POOLED"):
