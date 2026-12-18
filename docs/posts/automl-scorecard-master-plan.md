@@ -31,17 +31,21 @@ of institutions less reliably than others?
   highest wrongful auto-rejection rate; context-aware human review helps, but doesn't
   eliminate the gap.
 
-### Part 1: Before the Model (Target: Wed, Dec 16, 2026)
+### Part 1: Before the Model (Target: Wed, Dec 23, 2026)
 - Focus: Data dictionary audit before modeling. Scope discovery, Pell denominator
   flip, and "Most Recent" temporal leakage catch.
 - Artifacts: post draft, EDA notebook, and the figures linked above.
 - Status: Draft and figures are prepared for Josh's review. No models trained yet.
 
-### Part 2: Temporal Alignment, Missingness & AutoML Defaults
-- Target date: Wed, Dec 30, 2026 (Holiday-adjusted alt: Wed, Jan 6, 2027)
+### Part 2: Naive vs. Domain-Aware AutoML (Miss Rates by Sector)
+- Target date: Wed, Jan 6, 2027
 - Branch: part-2-baseline-and-automl
-- Focus: Build the leak-free 2019-20 baseline dataset, settle the target cutoff, and
-  compare naive AutoML defaults against domain-aware preprocessing.
+- Public post: Lead with one finding, comparing naive vs. domain-aware miss rates
+  by sector. State the fixed 50% completion cutoff up front, before presenting
+  results. Keep detailed field-timing checks, population reconciliation, and the
+  missingness taxonomy in the repo rather than as separate post storylines.
+- Repo focus: Build the leak-free 2019-20 baseline dataset and compare naive
+  AutoML defaults against domain-aware preprocessing.
 - Code milestones:
   1. Verify the historical definitions and timing of `CURROPER`, `MAIN`, `PREDDEG`,
      `HIGHDEG`, and `CONTROL` in MERGED2019_20_PP.csv. In particular, determine
@@ -65,25 +69,30 @@ of institutions less reliably than others?
   6. Enforce start-of-enrollment features only (exclude retention, repayment, earnings).
   7. Classify missingness into join gaps, privacy suppression (PS), and structural
      missingness (anchored by ADM_RATE vs. OPENADMP).
-  8. Lock the target cutoff (leaning toward a fixed 50% completion floor, with a
-     sensitivity check showing how pooling the 245 lower-median schools shifts a
-     relative bottom-quartile cutoff).
+  8. Lock the target at a fixed 50% completion floor before model comparisons.
+     State this cutoff up front in the post; keep the relative bottom-quartile
+     comparison as a repo-only sensitivity check.
   9. Run and compare a naive AutoML baseline against a domain-aware pipeline,
-     reporting both overall and stratified metrics (PREDDEG=3 vs. PREDDEG=2 public
-     vs. PREDDEG=2 private).
+     reporting overall and stratified metrics (PREDDEG=3 vs. PREDDEG=2 public
+     vs. PREDDEG=2 private). For subgroup rates and paired model differences,
+     report evaluated sample counts and 95% institution-level bootstrap intervals.
+     Pay particular attention to the small private associate-predominant subgroup;
+     its actual historical-cohort and evaluation counts may differ from the
+     current-release descriptive count of 109.
   10. Log every AutoML run: tool, version, time budget, seed, search space, metric.
-- Primary visual: Naive vs. domain-aware AutoML comparison (overall vs. stratified),
-  backed by a missingness taxonomy breakdown in the repo.
+- Primary visual: Naive vs. domain-aware miss rate by sector, with sample counts
+  and bootstrap intervals. Keep the missingness taxonomy and supporting timing
+  checks in the repo.
 
-### Part 3: Visual Model Validation Deep Dive (Lift, Calibration & Subgroup Misses)
-- Target date: Wed, Jan 13, 2027 (Holiday-adjusted alt: Wed, Jan 20, 2027)
+### Part 3: Visual Model Validation Deep Dive (Lift, Calibration & Subgroup Errors)
+- Target date: Wed, Jan 20, 2027
 - Branch: part-3-visual-validation
-- Format: Visual-first walkthrough (3- to 5-slide LinkedIn PDF carousel, one clean
+- Format: Visual-first walkthrough (5-slide LinkedIn PDF carousel, one clean
   diagnostic chart per slide with a concise takeaway header).
 - Focus: Look past the AutoML leaderboard using classic validation visuals to see
   where the model ranks well, where predictions drift from reality, and which
-  institutions get missed.
-- Code milestones & diagnostic charts:
+  institutions are missed or wrongly flagged.
+- Diagnostic charts:
   1. Decile lift / gains chart: evaluate aggregate rank-ordering power across risk
      deciles (give AutoML credit where it genuinely separates schools).
   2. Calibration: plot predicted probability of low completion against the
@@ -91,17 +100,24 @@ of institutions less reliably than others?
      identify groups where predicted risks differ from observed event rates.
      Show continuous completion-rate comparisons separately only if a regression
      model is also fit.
-  3. Subgroup miss-rate audit: measure miss rate (truly low-completion institutions
-     the model fails to flag) across:
+  3. Sector error rates: show both miss rate (the share of truly low-completion
+     institutions the model fails to flag) and false-positive rate (the share of
+     other institutions it wrongly flags) for:
+     - Core four-year
+     - Public CCBs
+     - Private associate-predominant institutions
+  4. Pell error rates: show both miss rate and false-positive rate across:
      - Pell share (tertiles, degree-seeking 2019-20 baseline measure)
-     - Institution type / sector (core four-year vs. public CCBs vs. private
-       associate-predominant)
-     - Minority-serving status (if cleanly populated in 2019-20 baseline)
-  4. Miss-case anatomy: inspect concrete false negatives and compare baseline
-     feature profiles (or feature drivers) of flagged vs. missed low-completion
-     institutions.
-  5. Series wrap-up: synthesize where AutoML helped, where headline leaderboards
-     misled, and where domain knowledge changed the answer; tag final release (v1.0.0).
+  5. One missed-school example: inspect a concrete false negative and compare its
+     baseline feature profile with flagged low-completion institutions. Treat it
+     as an illustration, not a representative case.
+- Show subgroup denominators and 95% bootstrap intervals for error rates so small
+  groups do not read as precise estimates. Do not include minority-serving status
+  in the carousel unless its 2019-20 field passes a documented quality check; do
+  not add a slide for it.
+- Put the series wrap-up in the post text, not the carousel: synthesize where
+  AutoML helped, where headline leaderboards misled, and where domain knowledge
+  changed the answer; tag final release (v1.0.0).
 
 ---
 
@@ -134,9 +150,12 @@ of institutions less reliably than others?
   - Pell share (degree-seeking measure): 42.9% vs. 38.5%
   - Non-degree-seeking undergrads (UGNONDS): 349,704 across 132 of the 136 public CCBs.
 - Features: Start-of-enrollment only; exclude retention, repayment, and earnings.
-- Target (resolve in Part 2): Leaning toward a fixed 50% completion floor, with a
-  sensitivity check against the relative bottom quartile.
+- Target: Fixed 50% completion floor, locked before model comparisons and stated
+  up front in the Part 2 post. Keep the relative bottom-quartile comparison as a
+  repo-only sensitivity check.
 - Audit metric: Miss rate = truly low-completion institutions the model failed to flag.
+  Also report false-positive rate = institutions not below the cutoff that the
+  model wrongly flags, especially in the Part 3 sector and Pell comparisons.
 - AutoML logging: Log every run with tool, version, time budget, seed, search space,
   and metric.
 
