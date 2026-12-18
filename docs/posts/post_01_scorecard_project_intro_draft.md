@@ -8,7 +8,7 @@ I haven't trained a model yet, and I'm glad I slowed down. The documentation hum
 
 - "Most recent" doesn't mean the same point in time. I almost missed this until I opened the Cohort Map tab. The completion rate reflects the Fall 2019 or AY2019-20 cohort, depending on the school, while the "most recent" enrollment, Pell, and part-time columns come from Fall 2023 through AY2024-25. Feeding those into a model would leak years of post-enrollment change straight into the results.
 
-I like AutoML, but it will happily fit a sleek model to the wrong population and hand you clean-looking numbers you never meant to defend.
+AutoML can give me a useful first read on what the data can do. But if I haven't checked which institutions are represented, it can return clean-looking results for the wrong population.
 
 (Quick caveats: every number here is an institution-level aggregate, not a claim about individual students. Weighted rates are enrollment-weighted averages of institution-reported rates from the 2025-26 release; these are descriptive groups, and I'll define the final modeling cohort using historically verified 2019-20 fields.)
 
