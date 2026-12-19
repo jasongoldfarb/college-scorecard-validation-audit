@@ -23,6 +23,12 @@ eda = [
     "pandas>=2.2",
     "seaborn>=0.13",
 ]
+model = [
+    "autogluon-tabular[lightgbm,xgboost,catboost]>=1.4,<2",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "scikit-learn>=1.5",
+]
 
 [project.scripts]
 scorecard-audit = "scorecard_audit.pipeline:main"

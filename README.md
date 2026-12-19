@@ -102,10 +102,24 @@ colleges.
 The student-population figures are
 `figures/part3_student_population.png` (all-sector comparison) and
 `figures/part3_student_population_public_ccb.png` (public community colleges).
-The Phase 1 readiness decision is to pause before modeling until historically
-aligned baseline predictors from `MERGED2019_20_PP.csv` can be joined to the
-`C150_4` outcome cohort. Current student-population measures are later
-descriptive context, not valid baseline predictors for that outcome.
+Gate 1 is approved: the historical prediction-time scope contains 2,068
+institutions, and 1,856 have a reported 2025-26 `C150_4` outcome for the
+Fall 2019 / AY2019-20 cohort. The reconciliation separates 111 unmatched
+`UNITID`s from 101 matched rows with `C150_4=NA`; the 1,903-school current
+release frame remains a descriptive comparator only. Stage 2 is assembling
+historically timed baseline features and frozen cross-validation folds.
+
+The historical cohort map verifies `PCTPELL` as AY2018-19, but does not map
+`PCTPELL_DCS` or `PCTFLOAN_DCS`; both are `NA` for all 2,068 historical-scope
+rows. Those degree-seeking measures are not eligible baseline features unless
+an independent, time-aligned AY2018-19 source is verified.
+The current Part 2 proposal therefore uses the verified all-undergraduate
+`PCTPELL` measure in both model pipelines. Race/ethnicity shares and 2025-26
+`TRANS_4` are kept in a separate descriptive metadata table, not in the
+proposed predictors. The exact feature proposal and Naive/Domain-Aware diff are
+available in
+[`data/processed/part2_feature_allowlist_proposal.csv`](data/processed/part2_feature_allowlist_proposal.csv);
+no model table or CV folds are frozen pending Gate 2 review.
 
 ## Post series
 

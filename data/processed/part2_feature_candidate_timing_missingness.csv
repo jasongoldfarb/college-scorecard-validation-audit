@@ -1,0 +1,83 @@
+field,data_type,description,historical_2019_20_timing,scope_n,scope_reported_n,scope_NA_n,scope_PS_n,scope_NULL_n,scope_PrivacySuppressed_n,scope_blank_n,labeled_n,labeled_reported_n,labeled_NA_n,labeled_PS_n,labeled_NULL_n,labeled_PrivacySuppressed_n,labeled_blank_n
+ACTCM25,float,25th percentile of the ACT cumulative score,"Fall 2019, reported in IPEDS DCY2019-20",2068,1210,858,0,0,0,0,1856,1172,684,0,0,0,0
+ACTCM50,float,50th percentile of the ACT cumulative score,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+ACTCM75,float,75th percentile of the ACT cumulative score,"Fall 2019, reported in IPEDS DCY2019-20",2068,1210,858,0,0,0,0,1856,1172,684,0,0,0,0
+ACTCMMID,float,Midpoint of the ACT cumulative score,"Fall 2019, reported in IPEDS DCY2019-20",2068,1210,858,0,0,0,0,1856,1172,684,0,0,0,0
+ACTEN25,float,25th percentile of the ACT English score,"Fall 2019, reported in IPEDS DCY2019-20",2068,1129,939,0,0,0,0,1856,1093,763,0,0,0,0
+ACTEN50,float,50th percentile of the ACT English score,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+ACTEN75,float,75th percentile of the ACT English score,"Fall 2019, reported in IPEDS DCY2019-20",2068,1129,939,0,0,0,0,1856,1093,763,0,0,0,0
+ACTENMID,float,Midpoint of the ACT English score,"Fall 2019, reported in IPEDS DCY2019-20",2068,1129,939,0,0,0,0,1856,1093,763,0,0,0,0
+ACTMT25,float,25th percentile of the ACT math score,"Fall 2019, reported in IPEDS DCY2019-20",2068,1129,939,0,0,0,0,1856,1093,763,0,0,0,0
+ACTMT50,float,50th percentile of the ACT math score,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+ACTMT75,float,75th percentile of the ACT math score,"Fall 2019, reported in IPEDS DCY2019-20",2068,1129,939,0,0,0,0,1856,1093,763,0,0,0,0
+ACTMTMID,float,Midpoint of the ACT math score,"Fall 2019, reported in IPEDS DCY2019-20",2068,1129,939,0,0,0,0,1856,1093,763,0,0,0,0
+ACTWR25,float,25th percentile of the ACT writing score,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+ACTWR75,float,75th percentile of the ACT writing score,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+ACTWRMID,float,Midpoint of the ACT writing score,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+ADM_RATE,float,Admission rate,"Fall 2019, reported in IPEDS DCY2019-20",2068,1628,440,0,0,0,0,1856,1543,313,0,0,0,0
+ADM_RATE_ALL,float,Admission rate for all campuses rolled up to the 6-digit OPE ID,"Fall 2019, reported in IPEDS DCY2019-20",2068,1629,439,0,0,0,0,1856,1544,312,0,0,0,0
+CONTROL,integer,Control of institution (IPEDS),"AcadYr 2019-20, reported in IPEDS DCY2019-20",2068,2068,0,0,0,0,0,1856,1856,0,0,0,0,0
+COSTT4_A,integer,Average cost of attendance (academic year institutions),"AcadYr 2018-19, reported in IPEDS DCY2019-20",2068,1916,152,0,0,0,0,1856,1806,50,0,0,0,0
+COSTT4_P,integer,Average cost of attendance (program-year institutions),"AcadYr 2018-19, reported in IPEDS DCY2019-20",2068,10,2058,0,0,0,0,1856,6,1850,0,0,0,0
+DISTANCEONLY,integer,Flag for distance-education-only education,"AcadYr 2019-20, reported in IPEDS DCY2019-20",2068,2068,0,0,0,0,0,1856,1856,0,0,0,0,0
+HIGHDEG,integer,Highest degree awarded 0 Non-degree-granting 1 Certificate degree 2 Associate degree 3 Bachelor's degree 4 Graduate degree,"AY2018-19, reported in IPEDS DCY2019-20",2068,2068,0,0,0,0,0,1856,1856,0,0,0,0,0
+ICLEVEL,integer,Level of institution,"AcadYr 2019-20, reported in IPEDS DCY2019-20",2068,2068,0,0,0,0,0,1856,1856,0,0,0,0,0
+MAIN,integer,Flag for main campus,"AcadYr 2019-20, reported in IPEDS DCY2019-20",2068,2068,0,0,0,0,0,1856,1856,0,0,0,0,0
+NPT4_048_OTHER,integer,"Average net price for $0-$48,000 family income (other academic calendar institutions)",NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+NPT4_048_PRIV,integer,"Average net price for $0-$48,000 family income (private for-profit and nonprofit institutions)","AcadYr 2018-19, reported in IPEDS DCY2019-20",2068,1286,782,0,0,0,0,1856,1186,670,0,0,0,0
+NPT4_048_PROG,integer,"Average net price for $0-$48,000 family income (program-year institutions)",NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+NPT4_048_PUB,integer,"Average net price for $0-$48,000 family income (public institutions)","AcadYr 2018-19, reported in IPEDS DCY2019-20",2068,631,1437,0,0,0,0,1856,619,1237,0,0,0,0
+NPT4_3075_OTHER,integer,"Average net price for $30,001-$75,000 family income (other academic calendar institutions)",NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+NPT4_3075_PRIV,integer,"Average net price for $30,001-$75,000 family income (private for-profit and nonprofit institutions)","AcadYr 2018-19, reported in IPEDS DCY2019-20",2068,1251,817,0,0,0,0,1856,1161,695,0,0,0,0
+NPT4_3075_PROG,integer,"Average net price for $30,001-$75,000 family income (program-year institutions)",NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+NPT4_3075_PUB,integer,"Average net price for $30,001-$75,000 family income (public institutions)","AcadYr 2018-19, reported in IPEDS DCY2019-20",2068,628,1440,0,0,0,0,1856,616,1240,0,0,0,0
+NPT4_75UP_OTHER,integer,"Average net price for $75,000+ family income (other academic calendar institutions)",NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+NPT4_75UP_PRIV,integer,"Average net price for $75,000+ family income (private for-profit and nonprofit institutions)","AcadYr 2018-19, reported in IPEDS DCY2019-20",2068,1152,916,0,0,0,0,1856,1074,782,0,0,0,0
+NPT4_75UP_PROG,integer,"Average net price for $75,000+ family income (program-year institutions)",NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+NPT4_75UP_PUB,integer,"Average net price for $75,000+ family income (public institutions)","AcadYr 2018-19, reported in IPEDS DCY2019-20",2068,616,1452,0,0,0,0,1856,605,1251,0,0,0,0
+NPT4_OTHER,integer,"Average net price for the largest program at the institution for schools on ""other"" academic year calendars",NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+NPT4_PRIV,integer,Average net price for Title IV institutions (private for-profit and nonprofit institutions),"AcadYr 2018-19, reported in IPEDS DCY2019-20",2068,1295,773,0,0,0,0,1856,1193,663,0,0,0,0
+NPT4_PROG,integer,Average net price for the largest program at the institution for program-year institutions,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+NPT4_PUB,integer,Average net price for Title IV institutions (public institutions),"AcadYr 2018-19, reported in IPEDS DCY2019-20",2068,631,1437,0,0,0,0,1856,619,1237,0,0,0,0
+OPENADMP,integer,Open admissions policy indicator,"Fall 2019, reported in IPEDS DCY2019-20",2068,1998,70,0,0,0,0,1856,1856,0,0,0,0,0
+PCTFLOAN,float,Percent of all undergraduate students receiving a federal student loan,"AcadYr 2018-19, reported in IPEDS DCY2019-20",2068,2061,7,0,0,0,0,1856,1851,5,0,0,0,0
+PCTFLOAN_DCS,float,Percentage of degree/certificate-seeking undergraduate students awarded a federal loan,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+PCTPELL,float,Percentage of undergraduates who receive a Pell Grant,"AcadYr 2018-19, reported in IPEDS DCY2019-20",2068,2061,7,0,0,0,0,1856,1851,5,0,0,0,0
+PCTPELL_DCS,float,Percentage of degree/certificate-seeking undergraduate students awarded a Pell Grant,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+PPTUG_EF,float,"Share of undergraduate, degree-/certificate-seeking students who are part-time","Fall 2019, reported in IPEDS DCY2019-20",2068,2067,1,0,0,0,0,1856,1856,0,0,0,0,0
+PREDDEG,integer,Predominant undergraduate degree awarded 0 Not classified 1 Predominantly certificate-degree granting 2 Predominantly associate's-degree granting 3 Predominantly bachelor's-degree granting 4 Entirely graduate-degree granting,"AY2018-19, reported in IPEDS DCY2019-20",2068,2068,0,0,0,0,0,1856,1856,0,0,0,0,0
+SATMT25,float,25th percentile of SAT scores at the institution (math),"Fall 2019, reported in IPEDS DCY2019-20",2068,1173,895,0,0,0,0,1856,1137,719,0,0,0,0
+SATMT50,float,50th percentile of SAT scores at the institution (math),NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+SATMT75,float,75th percentile of SAT scores at the institution (math),"Fall 2019, reported in IPEDS DCY2019-20",2068,1173,895,0,0,0,0,1856,1137,719,0,0,0,0
+SATMTMID,float,Midpoint of SAT scores at the institution (math),"Fall 2019, reported in IPEDS DCY2019-20",2068,1173,895,0,0,0,0,1856,1137,719,0,0,0,0
+SATVR25,float,25th percentile of SAT scores at the institution (critical reading),"Fall 2019, reported in IPEDS DCY2019-20",2068,1173,895,0,0,0,0,1856,1137,719,0,0,0,0
+SATVR50,float,50th percentile of SAT scores at the institution (critical reading),NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+SATVR75,float,75th percentile of SAT scores at the institution (critical reading),"Fall 2019, reported in IPEDS DCY2019-20",2068,1173,895,0,0,0,0,1856,1137,719,0,0,0,0
+SATVRMID,float,Midpoint of SAT scores at the institution (critical reading),"Fall 2019, reported in IPEDS DCY2019-20",2068,1173,895,0,0,0,0,1856,1137,719,0,0,0,0
+SATWR25,float,25th percentile of SAT scores at the institution (writing),NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+SATWR75,float,75th percentile of SAT scores at the institution (writing),NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+SATWRMID,float,Midpoint of SAT scores at the institution (writing),NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+SAT_AVG,float,Average SAT equivalent score of students admitted,"Fall 2019, reported in IPEDS DCY2019-20",2068,1230,838,0,0,0,0,1856,1192,664,0,0,0,0
+SAT_AVG_ALL,float,Average SAT equivalent score of students admitted for all campuses rolled up to the 6-digit OPE ID,"Fall 2019, reported in IPEDS DCY2019-20",2068,1231,837,0,0,0,0,1856,1193,663,0,0,0,0
+TUITIONFEE_IN,integer,In-state tuition and fees,"AcadYr 2019-20, reported in IPEDS DCY2019-20",2068,1980,88,0,0,0,0,1856,1844,12,0,0,0,0
+TUITIONFEE_OUT,integer,Out-of-state tuition and fees,"AcadYr 2019-20, reported in IPEDS DCY2019-20",2068,1980,88,0,0,0,0,1856,1844,12,0,0,0,0
+TUITIONFEE_PROG,integer,Tuition and fees for program-year institutions,"AcadYr 2019-20, reported in IPEDS DCY2019-20",2068,12,2056,0,0,0,0,1856,7,1849,0,0,0,0
+UG25ABV,float,Percentage of undergraduates aged 25 and above,"Fall 2019, reported in IPEDS DCY2019-20",2068,2018,50,0,0,0,0,1856,1810,46,0,0,0,0
+UGDS,integer,Enrollment of undergraduate certificate/degree-seeking students,"Fall 2019, reported in IPEDS DCY2019-20",2068,2067,1,0,0,0,0,1856,1856,0,0,0,0,0
+UGDS_2MOR,float,Total share of enrollment of undergraduate degree-seeking students who are two or more races,"Fall 2019, reported in IPEDS DCY2019-20",2068,2067,1,0,0,0,0,1856,1856,0,0,0,0,0
+UGDS_AIAN,float,Total share of enrollment of undergraduate degree-seeking students who are American Indian/Alaska Native,"Fall 2019, reported in IPEDS DCY2019-20",2068,2067,1,0,0,0,0,1856,1856,0,0,0,0,0
+UGDS_AIANOLD,float,Total share of enrollment of undergraduate degree-seeking students who are American Indian/Alaska Native,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+UGDS_API,float,Total share of enrollment of undergraduate degree-seeking students who are Asian/Pacific Islander,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+UGDS_ASIAN,float,Total share of enrollment of undergraduate degree-seeking students who are Asian,"Fall 2019, reported in IPEDS DCY2019-20",2068,2067,1,0,0,0,0,1856,1856,0,0,0,0,0
+UGDS_BLACK,float,Total share of enrollment of undergraduate degree-seeking students who are black,"Fall 2019, reported in IPEDS DCY2019-20",2068,2067,1,0,0,0,0,1856,1856,0,0,0,0,0
+UGDS_BLACKNH,float,Total share of enrollment of undergraduate degree-seeking students who are black non-Hispanic,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+UGDS_HISP,float,Total share of enrollment of undergraduate degree-seeking students who are Hispanic,"Fall 2019, reported in IPEDS DCY2019-20",2068,2067,1,0,0,0,0,1856,1856,0,0,0,0,0
+UGDS_HISPOLD,float,Total share of enrollment of undergraduate degree-seeking students who are Hispanic,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+UGDS_MEN,float,Total share of enrollment of undergraduate degree-seeking students who are men,"Fall 2019, reported in IPEDS DCY2019-20",2068,2067,1,0,0,0,0,1856,1856,0,0,0,0,0
+UGDS_NHPI,float,Total share of enrollment of undergraduate degree-seeking students who are Native Hawaiian/Pacific Islander,"Fall 2019, reported in IPEDS DCY2019-20",2068,2067,1,0,0,0,0,1856,1856,0,0,0,0,0
+UGDS_NRA,float,Total share of enrollment of undergraduate degree-seeking students who are non-resident aliens,"Fall 2019, reported in IPEDS DCY2019-20",2068,2067,1,0,0,0,0,1856,1856,0,0,0,0,0
+UGDS_UNKN,float,Total share of enrollment of undergraduate degree-seeking students whose race is unknown,"Fall 2019, reported in IPEDS DCY2019-20",2068,2067,1,0,0,0,0,1856,1856,0,0,0,0,0
+UGDS_WHITE,float,Total share of enrollment of undergraduate degree-seeking students who are white,"Fall 2019, reported in IPEDS DCY2019-20",2068,2067,1,0,0,0,0,1856,1856,0,0,0,0,0
+UGDS_WHITENH,float,Total share of enrollment of undergraduate degree-seeking students who are white non-Hispanic,NA,2068,0,2068,0,0,0,0,1856,0,1856,0,0,0,0
+UGDS_WOMEN,float,Total share of enrollment of undergraduate degree-seeking students who are women,"Fall 2019, reported in IPEDS DCY2019-20",2068,2067,1,0,0,0,0,1856,1856,0,0,0,0,0
+UGNONDS,integer,Number of non-degree-seeking undergraduate students,"Fall 2019, reported in IPEDS DCY2019-20",2068,1691,377,0,0,0,0,1856,1589,267,0,0,0,0

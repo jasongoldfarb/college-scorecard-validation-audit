@@ -1,0 +1,16 @@
+component,count,interpretation
+Part 1 current public-associate frame,136,"Current 2025-26 comparator: CURROPER=1, MAIN=1, reported C150_4, current associate-predominant public sector."
+Current public frame from historically labeled public-associate schools,86,These 86 were historically public-associate-predominant and remain current public-associate.
+Current public frame from historically labeled core four-year schools,4,Sector shifted from historical core four-year to current public associate.
+Current public frame outside historical labeled cohort,46,All 46 were outside the historical selected sector definition; detailed historical PREDDEG/HIGHDEG breakdown follows.
+Historical public-associate scope,108,"MAIN=1, PREDDEG=2, HIGHDEG>=3, CONTROL=public using 2019-20 fields."
+Historical public-associate with reported outcome,106,The historical outcome-evaluable group.
+Historical public-associate unmatched UNITID,0,No unmatched target UNITIDs in this historical sector.
+Historical public-associate matched C150_4=NA,2,Matched in 2025-26 but no reported C150_4.
+Historical public-associate labels still current public-associate,86,Current release classification.
+Historical public-associate labels now current core four-year,6,Current release classification; not necessarily evidence of a newly added program.
+Historical public-associate labels now other/unclassified,14,Current release classification no longer in the selected three sectors.
+Net current-frame minus historical-labeled difference,30,"30 = (4 + 46 current-frame entrants) - (6 + 14 historical public labels classified elsewhere). This is a vintage/scope difference, not simple outcome attrition."
+"Outside-cohort current public entrants: historical PREDDEG=1, HIGHDEG=2, CONTROL=1, MAIN=1",1,The older historical mission/control values did not meet the selected historical sector scope.
+"Outside-cohort current public entrants: historical PREDDEG=1, HIGHDEG=3, CONTROL=1, MAIN=1",5,The older historical mission/control values did not meet the selected historical sector scope.
+"Outside-cohort current public entrants: historical PREDDEG=2, HIGHDEG=2, CONTROL=1, MAIN=1",40,The older historical mission/control values did not meet the selected historical sector scope.

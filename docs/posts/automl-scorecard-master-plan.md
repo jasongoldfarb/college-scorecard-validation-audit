@@ -10,11 +10,20 @@ simulation with a single-cycle audit and a 50-cycle extension).
 Does the "best" AutoML model improve headline performance while flagging some kinds
 of institutions less reliably than others?
 
+## Narrative Arc
+**Part 1: Setup → Part 2: Full Quantitative Audit → Part 3: The "So What?"**
+
+Part 2 contains the complete model-performance audit. Part 3 interprets the frozen
+results and missed-school examples; it does not split off more performance metrics
+or retrain models.
+
 ## Links & Artifacts
 - Series repo: https://github.com/jasongoldfarb/college-scorecard-validation-audit
 - Part 1 post draft: [post_01_scorecard_project_intro_draft.md](./post_01_scorecard_project_intro_draft.md)
 - Part 1 notebook: [scorecard_eda.ipynb](../../notebooks/scorecard_eda.ipynb)
-- Figures embedded in the Part 1 post:
+- Part 1 carousel PDF:
+  - [Two-slide carousel](./post_01_scorecard_project_intro_carousel.pdf)
+- Supporting figures:
   - [Scope and completion-rate comparison](../../figures/part3_scope_eda.png)
   - [Pell denominator comparison](../../figures/part3_pell_denominator_flip.png)
 - Additional CCB figure: [public CCB student-population comparison](../../figures/part3_student_population_public_ccb.png)
@@ -31,41 +40,85 @@ of institutions less reliably than others?
   highest wrongful auto-rejection rate; context-aware human review helps, but doesn't
   eliminate the gap.
 
-### Part 1: Before the Model (Target: Wed, Dec 23, 2026)
+### Part 1: Setup (Target: Wed, Dec 23, 2026)
 - Focus: Data dictionary audit before modeling. Scope discovery, Pell denominator
   flip, and "Most Recent" temporal leakage catch.
 - Artifacts: post draft, EDA notebook, and the figures linked above.
-- Status: Draft and figures are prepared for Josh's review. No models trained yet.
+- Status: Final post copy and two-slide PDF are polished and ready to upload.
+  Part 1 remains descriptive; no models have been trained.
 
-### Part 2: Naive vs. Domain-Aware AutoML (Miss Rates by Sector)
+### Part 2: Full Quantitative Audit (Naive vs. Domain-Aware AutoML)
 - Target date: Wed, Jan 6, 2027
-- Branch: part-2-baseline-and-automl
-- Public post: Lead with one finding, comparing naive vs. domain-aware miss rates
-  by sector. State the fixed 50% completion cutoff up front, before presenting
-  results. Keep detailed field-timing checks, population reconciliation, and the
-  missingness taxonomy in the repo rather than as separate post storylines.
-- Repo focus: Build the leak-free 2019-20 baseline dataset and compare naive
-  AutoML defaults against domain-aware preprocessing.
-- Code milestones:
-  1. Verify the historical definitions and timing of `CURROPER`, `MAIN`, `PREDDEG`,
-     `HIGHDEG`, and `CONTROL` in MERGED2019_20_PP.csv. In particular, determine
-     whether `CURROPER` describes 2019-20 status or a later status. Do not treat
-     field presence in the historical file as proof that its value is
-     time-aligned.
-  2. Define the prediction-time institution population using only fields verified
-     to describe the intended 2019-20 prediction point. If the historical file
-     cannot establish that population, document the limitation and decide whether
-     the project should instead be framed as a retrospective audit of currently
-     observable institutions.
-  3. Join the verified historical population to the 2025-26 `C150_4` outcome,
-     which maps to the Fall 2019 / AY2019-20 cohort. Log unmatched institutions
-     and unreported outcomes separately, with counts and reasons.
-  4. Retain the 1,903 institutions selected using 2025-26 scope fields as a
-     descriptive comparison frame, not as the assumed historical modeling
-     population. Compare its membership and classifications with the
-     prediction-time frame; report status and sector changes.
-  5. Build the baseline mission/sector indicator from historically verified
-     `PREDDEG` and `CONTROL` values so public CCBs and private schools stay distinct.
+- Branch: `part-2-baseline-and-automl` (current working branch; keep this name).
+- Public post: State the fixed 50% completion cutoff (`C150_4 < 0.50`) up front
+  and lead with the clearest performance finding across sectors. Use a tight
+  3–4-slide carousel covering sector miss rates with 95% intervals, paired
+  false-positive-rate / flag-rate tradeoffs with raw counts for small cells,
+  calibration, and decile lift. Keep field timing, missingness taxonomy, cutoff
+  sensitivity, and the logistic-regression baseline in the repo.
+- Repo focus: Complete the leak-free 2019-20 baseline and the full quantitative
+  AutoML audit before interpreting individual errors.
+- Stage 2: Feature Table & Environment
+  - Build only from historically verified, start-of-enrollment predictors.
+    Record exact raw missing tokens before coercion, save the locked feature
+    table and five-fold assignments, and smoke-test the CPU AutoGluon environment.
+  - Candidate timing/missingness review is in
+    [part2_feature_candidate_timing_missingness.csv](../../data/processed/part2_feature_candidate_timing_missingness.csv);
+    raw token totals are in
+    [part2_raw_missing_token_summary.csv](../../data/processed/part2_raw_missing_token_summary.csv).
+    The proposed exact columns and pipeline differences are in
+    [part2_feature_allowlist_proposal.csv](../../data/processed/part2_feature_allowlist_proposal.csv);
+    this is for Gate 2 review, not yet frozen.
+  - Gate 1/2 breadcrumbs: keep the 26 unlabeled private associate-predominant
+    schools split into 15 unmatched `UNITID`s and 11 matched `C150_4=NA` rows;
+    document the 136-to-106 public CCB frame bridge; pull 2025-26 `TRANS_4`
+    only as descriptive metadata, never as a predictor or label. It is stored
+    with the historical demographic shares in the separate
+    [descriptive metadata table](../../data/processed/part2_descriptive_metadata.csv),
+    not in either model's predictor columns.
+  - Raw token check: `PS` is the observed suppression marker; literal
+    `PrivacySuppressed`, `NULL`, and blank cells were absent in the historical
+    2019-20 scope. The 82 reviewed admission, enrollment, Pell/loan, tuition,
+    and demographic candidates contained only `NA` markers. Add suppression
+    indicators only if the final allowlist contains a field with `PS`.
+  - Gate 2 feature checks: `PREDDEG` is only 2 or 3, so the three-tier sector
+    captures that distinction. Keep `CONTROL` and `HIGHDEG` explicitly
+    categorical in Domain-Aware alongside `sector`; they preserve ownership
+    differences within sectors and degree level. `ICLEVEL` is constant 1 in
+    all 1,856 labeled rows and is excluded. `UGNONDS` is missing for 267/1,856
+    (14.4%); keep it, while noting that 41/86 private associate-predominant
+    rows are missing it.
+  - Use the verified historical `PCTPELL` (AY2018-19, all-undergraduate) in both
+    pipelines; do not label it degree-seeking Pell. Historical `PCTPELL_DCS`
+    has no 2019-20 cohort-map timing and is `NA` for all 2,068 historical-scope
+    schools, so it is excluded from baseline predictors.
+- Modeling and audit milestones:
+  1. (Gate 1 complete) Verify field timing in `MERGED2019_20_PP.csv`. `CURROPER`
+     is unmapped and missing in all 6,694 historical rows; its current value is a
+     PEPS snapshot from Aug 27, 2026, so it is not a historical eligibility filter.
+     `MAIN` and `CONTROL` map to AcadYr 2019-20; `PREDDEG` and `HIGHDEG` map to
+     AY2018-19.
+  2. (Gate 1 approved) Define the prediction-time population as `MAIN == 1` and
+     either `PREDDEG == 3` or `PREDDEG == 2` with `HIGHDEG >= 3`, splitting
+     associate-predominant institutions by historical `CONTROL`. This yields
+     2,068 institutions: 1,848 core four-year, 108 public associate-predominant,
+     and 112 private associate-predominant.
+  3. Join by `UNITID` to 2025-26 `C150_4`, which maps to the Fall 2019 /
+     AY2019-20 cohort. There are 1,856 reported outcomes, 111 unmatched
+     `UNITID`s, and 101 matched rows with `C150_4=NA`. For private
+     associate-predominant schools, explicitly split the 26 unlabeled cases into
+     15 unmatched IDs and 11 matched `C150_4=NA` rows in
+     [part2_private_associate_unlabeled_reconciliation.csv](../../data/processed/part2_private_associate_unlabeled_reconciliation.csv).
+  4. Retain the 1,903 schools selected with current-release fields as a descriptive
+     comparator only. The public associate-predominant count is 136 in that frame
+     versus 106 labeled institutions in the historical frame; these are not nested
+     populations. The bridge in
+     [part2_public_associate_136_to_106_bridge.csv](../../data/processed/part2_public_associate_136_to_106_bridge.csv)
+     shows the sector shifts and entrants.
+  5. Build historical mission/sector from `PREDDEG` and `CONTROL`; use
+     `HIGHDEG` to distinguish associate-predominant schools that awarded
+     bachelor's degrees. Do not use current-release mission or operating status
+     to define the historical modeling cohort.
   6. Enforce start-of-enrollment features only (exclude retention, repayment, earnings).
   7. Classify missingness into join gaps, privacy suppression (PS), and structural
      missingness (anchored by ADM_RATE vs. OPENADMP).
@@ -74,50 +127,50 @@ of institutions less reliably than others?
      comparison as a repo-only sensitivity check.
   9. Run and compare a naive AutoML baseline against a domain-aware pipeline,
      reporting overall and stratified metrics (PREDDEG=3 vs. PREDDEG=2 public
-     vs. PREDDEG=2 private). For subgroup rates and paired model differences,
-     report evaluated sample counts and 95% institution-level bootstrap intervals.
-     Pay particular attention to the small private associate-predominant subgroup;
-     its actual historical-cohort and evaluation counts may differ from the
-     current-release descriptive count of 109.
+     vs. PREDDEG=2 private). Compute paired institution-level bootstrap intervals
+     by resampling within each `(sector, y_true)` stratum, preserving each cell's
+     sample size and using the same sampled `UNITID`s for every model in a draw.
+     Report raw error counts as well as rates: `FNR = FN / (FN + TP)` and
+     `FPR = FP / (FP + TN)`, including the denominator for every sector. The
+     public associate-predominant `y_true=0` cell has only 10 institutions, so
+     its FPR intervals must be described as imprecise even though five-fold
+     stratification is feasible.
   10. Log every AutoML run: tool, version, time budget, seed, search space, metric.
-- Primary visual: Naive vs. domain-aware miss rate by sector, with sample counts
-  and bootstrap intervals. Keep the missingness taxonomy and supporting timing
-  checks in the repo.
+      Use `presets="medium_quality"` and the same explicit included families in
+      both pipelines: GBM, XGBoost, CatBoost, random forest, and extra trees.
+      The FastAI neural family failed the CPU smoke test on an internal
+      `fasttransform`/`fastcore` API mismatch, so neural families are excluded
+      from the locked stack rather than silently skipped.
+- One-Way Wall: Freeze `oof_predictions.parquet` before inspecting individual
+  missed institutions.
 
-### Part 3: Visual Model Validation Deep Dive (Lift, Calibration & Subgroup Errors)
+### Part 3: The "So What?" (Lessons, Yardsticks & Missed Schools)
 - Target date: Wed, Jan 20, 2027
-- Branch: part-3-visual-validation
-- Format: Visual-first walkthrough (5-slide LinkedIn PDF carousel, one clean
-  diagnostic chart per slide with a concise takeaway header).
-- Focus: Look past the AutoML leaderboard using classic validation visuals to see
-  where the model ranks well, where predictions drift from reality, and which
-  institutions are missed or wrongly flagged.
-- Diagnostic charts:
-  1. Decile lift / gains chart: evaluate aggregate rank-ordering power across risk
-     deciles (give AutoML credit where it genuinely separates schools).
-  2. Calibration: plot predicted probability of low completion against the
-     observed low-completion rate, overall and by sector and Pell tertile, to
-     identify groups where predicted risks differ from observed event rates.
-     Show continuous completion-rate comparisons separately only if a regression
-     model is also fit.
-  3. Sector error rates: show both miss rate (the share of truly low-completion
-     institutions the model fails to flag) and false-positive rate (the share of
-     other institutions it wrongly flags) for:
-     - Core four-year
-     - Public CCBs
-     - Private associate-predominant institutions
-  4. Pell error rates: show both miss rate and false-positive rate across:
-     - Pell share (tertiles, degree-seeking 2019-20 baseline measure)
-  5. One missed-school example: inspect a concrete false negative and compare its
-     baseline feature profile with flagged low-completion institutions. Treat it
-     as an illustration, not a representative case.
-- Show subgroup denominators and 95% bootstrap intervals for error rates so small
-  groups do not read as precise estimates. Do not include minority-serving status
-  in the carousel unless its 2019-20 field passes a documented quality check; do
-  not add a slide for it.
-- Put the series wrap-up in the post text, not the carousel: synthesize where
-  AutoML helped, where headline leaderboards misled, and where domain knowledge
-  changed the answer; tag final release (v1.0.0).
+- Branch: `part-3-so-what-and-cases` (planned; not yet created).
+- Public post: Synthesize what the audit teaches data scientists and higher-ed
+  leaders. Do not retrain; read from the frozen Part 2 OOF table and clearly
+  labeled descriptive metadata.
+- Core narrative:
+  1. The `C150_4` "book cover" trap: 90.6% (96/106) of historically defined
+     public CCBs fall below 50% before modeling. Use the pooled
+     associate/certificate subcohort context and descriptive transfer-out
+     information to explain why this outcome alone is incomplete.
+  2. Profile one or two missed institutions from the frozen OOF file as
+     illustrations of model blind spots, not representative or causal evidence.
+  3. Give practitioners pre-modeling audit questions and higher-ed leaders
+     governance questions for reviewing risk lists.
+- Pull `TRANS_4` from the 2025-26 release strictly as descriptive metadata in
+  [part2_descriptive_metadata.csv](../../data/processed/part2_descriptive_metadata.csv),
+  alongside historical student composition shares. Do not use it as a model
+  feature or label. The historical `PCTPELL_DCS` field is unavailable; do not
+  describe it as a 2019-20 degree-seeking Pell measure unless a time-aligned
+  source is independently verified.
+- The dictionary maps 2025-26 `TRANS_4` to the Fall 2019 / AY2019-20 cohort;
+  it is reported for all 1,856 labeled institutions. Its cohort alignment does
+  not change its descriptive-only role.
+- Format: a tight three-slide synthesis deck, or one summary visual if that
+  communicates the findings more clearly. Put the wrap-up in the post text;
+  update the root README with the three-post arc, scripts, and audit artifacts.
 
 ---
 
@@ -137,11 +190,11 @@ of institutions less reliably than others?
     (136 public bachelor's-granting community colleges; 109 private nonprofit or
     for-profit). These groups are descriptive comparators; their current-release
     scope fields do not by themselves define the historical modeling cohort.
-- Prediction-time population: To be established in Part 2 after checking the
-  historical timing of scope fields. Use only verified 2019-20 eligibility
-  information, reconcile the cohort with the historical outcome, and document
-  any limitation if the files cannot establish the intended prediction-time
-  population.
+- Prediction-time population (Gate 1 approved): 2,068 historically eligible
+  institutions; 1,856 have a reported 2025-26 `C150_4` outcome, with 111
+  unmatched `UNITID`s and 101 matched outcomes marked `NA`. The 2×3
+  outcome-by-sector table and reconciliation CSVs are in `data/processed/`.
+  The current-release 1,903-school frame is descriptive only.
 - Verified Part 1 contrasts (136 public CCBs vs. 1,658 core four-year,
   enrollment-weighted):
   - Part-time share: 56% vs. 14%
@@ -150,6 +203,10 @@ of institutions less reliably than others?
   - Pell share (degree-seeking measure): 42.9% vs. 38.5%
   - Non-degree-seeking undergrads (UGNONDS): 349,704 across 132 of the 136 public CCBs.
 - Features: Start-of-enrollment only; exclude retention, repayment, and earnings.
+- Pell timing: Use historical `PCTPELL` (all-undergraduate, AY2018-19) in both
+  model pipelines and label it accurately. `PCTPELL_DCS` and `PCTFLOAN_DCS`
+  have no historical cohort-map entry and are `NA` for all 2,068 historical-
+  scope rows; exclude them from baseline features.
 - Target: Fixed 50% completion floor, locked before model comparisons and stated
   up front in the Part 2 post. Keep the relative bottom-quartile comparison as a
   repo-only sensitivity check.
