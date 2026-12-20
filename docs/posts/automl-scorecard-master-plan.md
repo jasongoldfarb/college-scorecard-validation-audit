@@ -146,6 +146,16 @@ or retrain models.
     Do not inspect individual missed institutions until Gate 3 summary review.
   - Reproduce with `uv run --extra model scorecard-stage3`; AutoGluon model
     directories are under the ignored `AutogluonModels/` path.
+  - Checkpoint (2026-12-19): the corrected CPU smoke fit trained all five
+    requested AutoGluon families (AutoGluon 1.6.4; scikit-learn 1.7.2). The
+    Stage 3 configuration and runner are committed as `cf4d834`. All five
+    folds completed and `oof_predictions.parquet` is frozen with 1,856 unique
+    UNITIDs and finite probabilities from all three pipelines
+    (SHA-256 `68a175dafe779f69609ad9074f613043a91be8c9739746dd776d782cc7597f5b`).
+    Work paused at the user's request before Gate 3 aggregate evaluation and
+    reporting completed. Fold-runtime metadata, thresholds, bootstrap
+    intervals, calibration, decile lift, and metric summaries remain pending;
+    no individual missed-school names have been inspected.
 - Modeling and audit milestones:
   1. (Gate 1 complete) Verify field timing in `MERGED2019_20_PP.csv`. `CURROPER`
      is unmapped and missing in all 6,694 historical rows; its current value is a
