@@ -1,0 +1,4 @@
+model,model_key,naive_target_flag_count_k,threshold,realized_flag_count,deviation_from_k,boundary_tie_count,operating_point
+Naive AutoGluon,p_naive,863,0.5,863,0,0,matched_flag_rate
+Domain-Aware AutoGluon,p_domain,863,0.4978469908237457,863,0,1,matched_flag_rate
+L2 LogisticRegression,p_logreg,863,0.45294907889166575,863,0,1,matched_flag_rate

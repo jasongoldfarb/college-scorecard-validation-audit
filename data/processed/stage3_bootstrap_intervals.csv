@@ -1,0 +1,217 @@
+model,model_key,operating_point,scope,metric,ci_lower,ci_upper,bootstrap_replicates,stratification,thresholds_fixed_from_oof
+Naive AutoGluon,p_naive,primary_0.50,overall,FNR,0.13917525773195877,0.19072164948453607,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,overall,FPR,0.17685185185185184,0.2222222222222222,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,overall,flag_rate,0.4482758620689655,0.4822198275862069,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,overall,precision,0.7292128907954956,0.7735410529156452,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,overall,recall,0.8092783505154639,0.8608247422680413,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,overall,ROC-AUC,0.8946955541237114,0.9182997744845361,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,overall,PR-AUC,0.8422341396026221,0.8784146805286501,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,overall,log_loss,0.35200573385919265,0.3948425300664367,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,overall,Brier,0.11413357453512202,0.13073453537032914,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,overall,FNR,0.14304123711340205,0.19458762886597938,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,overall,FPR,0.175,0.2212962962962963,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,overall,flag_rate,0.44612068965517243,0.48060344827586204,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,overall,precision,0.7293300945665959,0.7736544429389396,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,overall,recall,0.8054123711340206,0.8569587628865979,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,overall,ROC-AUC,0.8937998460767469,0.9174896489595264,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,overall,PR-AUC,0.8426191832312062,0.8782938462280164,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,overall,log_loss,0.3532853042849064,0.3953734748857377,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,overall,Brier,0.11489327585621391,0.13145979156837242,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,overall,FNR,0.18814432989690721,0.24487757731958715,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,overall,FPR,0.1574074074074074,0.20185185185185187,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,overall,flag_rate,0.41433189655172414,0.4504310344827586,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,overall,precision,0.7350119904076738,0.7821538375679844,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,overall,recall,0.7551224226804124,0.8118556701030928,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,overall,ROC-AUC,0.8774711244749904,0.9041705147479954,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,overall,PR-AUC,0.8187217151644512,0.8603080092024271,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,overall,log_loss,0.3791165781992008,0.42548710174043813,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,overall,Brier,0.1234586905509895,0.14054171275345045,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,core four-year,FNR,0.15639810426540285,0.21642969984202212,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,core four-year,FPR,0.14742967992240544,0.19398642095053345,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,core four-year,flag_rate,0.39663461538461536,0.4344951923076923,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,core four-year,precision,0.7197169839118392,0.7725209756748938,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,core four-year,recall,0.7835703001579779,0.8436018957345972,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,core four-year,ROC-AUC,0.899025087991076,0.9249505457208832,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,core four-year,PR-AUC,0.8262432156893792,0.8738168277208556,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,core four-year,log_loss,0.33591097752761884,0.380925957479285,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,core four-year,Brier,0.10835034516907022,0.12610512661645615,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,core four-year,FNR,0.1579778830963665,0.21800947867298578,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,core four-year,FPR,0.14645974781765275,0.1930164888457808,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,core four-year,flag_rate,0.3954326923076923,0.4332932692307692,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,core four-year,precision,0.7201111476427933,0.7736139488395337,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,core four-year,recall,0.7819905213270142,0.8420221169036335,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,core four-year,ROC-AUC,0.897738357367117,0.9239254899076497,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,core four-year,PR-AUC,0.8236441214169818,0.8715153216336139,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,core four-year,log_loss,0.3378251164270317,0.38307011287663917,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,core four-year,Brier,0.10925406538889437,0.12711828394290647,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,core four-year,FNR,0.21011058451816747,0.2764612954186414,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,core four-year,FPR,0.13482056256062075,0.1794616876818619,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,core four-year,flag_rate,0.36658653846153844,0.40444711538461536,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,core four-year,precision,0.7198129857439016,0.7758071567772705,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,core four-year,recall,0.7235387045813586,0.7898894154818326,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,core four-year,ROC-AUC,0.8784181296092843,0.9083913300634516,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,core four-year,PR-AUC,0.7901106334623805,0.8443255401729794,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,core four-year,log_loss,0.36681153754123647,0.4168212443380519,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,core four-year,Brier,0.11911449209796468,0.13760353393523247,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,public associate-predominant,FNR,0.0,0.052083333333333336,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,public associate-predominant,FPR,1.0,1.0,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,public associate-predominant,flag_rate,0.9528301886792453,1.0,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,public associate-predominant,precision,0.900990099009901,0.9056603773584906,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,public associate-predominant,recall,0.9479166666666666,1.0,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,public associate-predominant,ROC-AUC,0.5458072916666666,0.846875,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,public associate-predominant,PR-AUC,0.9350434728877574,0.9817896811210006,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,public associate-predominant,log_loss,0.2568969234033818,0.3584959467133403,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,public associate-predominant,Brier,0.07524978537662282,0.1042406498530403,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,public associate-predominant,FNR,0.0,0.052083333333333336,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,public associate-predominant,FPR,1.0,1.0,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,public associate-predominant,flag_rate,0.9528301886792453,1.0,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,public associate-predominant,precision,0.900990099009901,0.9056603773584906,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,public associate-predominant,recall,0.9479166666666666,1.0,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,public associate-predominant,ROC-AUC,0.5989583333333334,0.8614583333333332,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,public associate-predominant,PR-AUC,0.9479400298557429,0.9839919925546362,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,public associate-predominant,log_loss,0.2599402672950701,0.3470754137106578,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,public associate-predominant,Brier,0.0761849690755434,0.10282543214470863,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,public associate-predominant,FNR,0.0,0.0,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,public associate-predominant,FPR,1.0,1.0,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,public associate-predominant,flag_rate,1.0,1.0,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,public associate-predominant,precision,0.9056603773584906,0.9056603773584906,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,public associate-predominant,recall,1.0,1.0,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,public associate-predominant,ROC-AUC,0.6270572916666667,0.9135416666666667,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,public associate-predominant,PR-AUC,0.9474590821326548,0.989957816391609,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,public associate-predominant,log_loss,0.2359009341775828,0.3015898586587754,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,public associate-predominant,Brier,0.06664858688665767,0.08596162872116436,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,private associate-predominant,FNR,0.06382978723404255,0.2765957446808511,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,private associate-predominant,FPR,0.5897435897435898,0.8717948717948718,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,private associate-predominant,flag_rate,0.6976744186046512,0.872093023255814,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,private associate-predominant,precision,0.5205479452054794,0.6307692307692307,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,private associate-predominant,recall,0.723404255319149,0.9361702127659575,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,private associate-predominant,ROC-AUC,0.47845062738679756,0.7195853791598472,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,private associate-predominant,PR-AUC,0.5503302148437321,0.7631139097699748,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,private associate-predominant,log_loss,0.6504396410712114,0.8580986339909635,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,primary_0.50,private associate-predominant,Brier,0.22701728429190404,0.30701054293170243,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,private associate-predominant,FNR,0.10638297872340426,0.3404255319148936,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,private associate-predominant,FPR,0.5897435897435898,0.8717948717948718,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,private associate-predominant,flag_rate,0.6744186046511628,0.8488372093023255,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,private associate-predominant,precision,0.5,0.6212121212121212,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,private associate-predominant,recall,0.6595744680851063,0.8936170212765957,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,private associate-predominant,ROC-AUC,0.4637206764866339,0.7075831969448991,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,private associate-predominant,PR-AUC,0.5433532253804652,0.7542599548884826,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,private associate-predominant,log_loss,0.6480003317648368,0.8311431600771416,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,primary_0.50,private associate-predominant,Brier,0.2266384930115802,0.3018195279398138,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,private associate-predominant,FNR,0.1702127659574468,0.425531914893617,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,private associate-predominant,FPR,0.41025641025641024,0.717948717948718,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,private associate-predominant,flag_rate,0.5348837209302325,0.7441860465116279,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,private associate-predominant,precision,0.5254237288135594,0.6862745098039216,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,private associate-predominant,recall,0.574468085106383,0.8297872340425532,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,private associate-predominant,ROC-AUC,0.430987452264048,0.6792144026186578,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,private associate-predominant,PR-AUC,0.5142752057551468,0.7196784602008663,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,private associate-predominant,log_loss,0.650743558131345,0.8994268382405443,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,primary_0.50,private associate-predominant,Brier,0.22602408187025763,0.31899624673422533,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,overall,FNR,0.13917525773195877,0.19072164948453607,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,overall,FPR,0.17685185185185184,0.2222222222222222,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,overall,flag_rate,0.4482758620689655,0.4822198275862069,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,overall,precision,0.7292128907954956,0.7735410529156452,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,overall,recall,0.8092783505154639,0.8608247422680413,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,overall,ROC-AUC,0.8946955541237114,0.9182997744845361,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,overall,PR-AUC,0.8422341396026221,0.8784146805286501,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,overall,log_loss,0.35200573385919265,0.3948425300664367,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,overall,Brier,0.11413357453512202,0.13073453537032914,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,overall,FNR,0.13917525773195877,0.19072164948453607,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,overall,FPR,0.17592592592592593,0.2222222222222222,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,overall,flag_rate,0.4482758620689655,0.4822198275862069,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,overall,precision,0.7294520547945206,0.7736088718446883,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,overall,recall,0.8092783505154639,0.8608247422680413,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,overall,ROC-AUC,0.8937998460767469,0.9174896489595264,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,overall,PR-AUC,0.8426191832312062,0.8782938462280164,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,overall,log_loss,0.3532853042849064,0.3953734748857377,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,overall,Brier,0.11489327585621391,0.13145979156837242,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,overall,FNR,0.15335051546391754,0.20747422680412372,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,overall,FPR,0.18611111111111112,0.23333333333333334,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,overall,flag_rate,0.44665948275862066,0.4827586206896552,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,overall,precision,0.7157888680273757,0.7610513739545998,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,overall,recall,0.7925257731958762,0.8466494845360825,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,overall,ROC-AUC,0.8774711244749904,0.9041705147479954,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,overall,PR-AUC,0.8187217151644512,0.8603080092024271,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,overall,log_loss,0.3791165781992008,0.42548710174043813,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,overall,Brier,0.1234586905509895,0.14054171275345045,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,core four-year,FNR,0.15639810426540285,0.21642969984202212,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,core four-year,FPR,0.14742967992240544,0.19398642095053345,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,core four-year,flag_rate,0.39663461538461536,0.4344951923076923,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,core four-year,precision,0.7197169839118392,0.7725209756748938,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,core four-year,recall,0.7835703001579779,0.8436018957345972,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,core four-year,ROC-AUC,0.899025087991076,0.9249505457208832,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,core four-year,PR-AUC,0.8262432156893792,0.8738168277208556,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,core four-year,log_loss,0.33591097752761884,0.380925957479285,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,core four-year,Brier,0.10835034516907022,0.12610512661645615,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,core four-year,FNR,0.15323854660347552,0.2132701421800948,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,core four-year,FPR,0.14742967992240544,0.19398642095053345,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,core four-year,flag_rate,0.39783653846153844,0.43509615384615385,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,core four-year,precision,0.7202266292953324,0.7732732732732732,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,core four-year,recall,0.7867298578199052,0.8467614533965245,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,core four-year,ROC-AUC,0.897738357367117,0.9239254899076497,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,core four-year,PR-AUC,0.8236441214169818,0.8715153216336139,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,core four-year,log_loss,0.3378251164270317,0.38307011287663917,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,core four-year,Brier,0.10925406538889437,0.12711828394290647,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,core four-year,FNR,0.16903633491311215,0.23222748815165878,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,core four-year,FPR,0.16391852570320078,0.2133850630455868,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,core four-year,flag_rate,0.4014423076923077,0.4405048076923077,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,core four-year,precision,0.6963555605114481,0.7503694428093868,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,core four-year,recall,0.7677725118483413,0.8309636650868878,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,core four-year,ROC-AUC,0.8784181296092843,0.9083913300634516,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,core four-year,PR-AUC,0.7901106334623805,0.8443255401729794,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,core four-year,log_loss,0.36681153754123647,0.4168212443380519,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,core four-year,Brier,0.11911449209796468,0.13760353393523247,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,public associate-predominant,FNR,0.0,0.052083333333333336,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,public associate-predominant,FPR,1.0,1.0,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,public associate-predominant,flag_rate,0.9528301886792453,1.0,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,public associate-predominant,precision,0.900990099009901,0.9056603773584906,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,public associate-predominant,recall,0.9479166666666666,1.0,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,public associate-predominant,ROC-AUC,0.5458072916666666,0.846875,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,public associate-predominant,PR-AUC,0.9350434728877574,0.9817896811210006,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,public associate-predominant,log_loss,0.2568969234033818,0.3584959467133403,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,public associate-predominant,Brier,0.07524978537662282,0.1042406498530403,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,public associate-predominant,FNR,0.0,0.052083333333333336,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,public associate-predominant,FPR,1.0,1.0,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,public associate-predominant,flag_rate,0.9528301886792453,1.0,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,public associate-predominant,precision,0.900990099009901,0.9056603773584906,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,public associate-predominant,recall,0.9479166666666666,1.0,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,public associate-predominant,ROC-AUC,0.5989583333333334,0.8614583333333332,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,public associate-predominant,PR-AUC,0.9479400298557429,0.9839919925546362,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,public associate-predominant,log_loss,0.2599402672950701,0.3470754137106578,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,public associate-predominant,Brier,0.0761849690755434,0.10282543214470863,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,public associate-predominant,FNR,0.0,0.0,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,public associate-predominant,FPR,1.0,1.0,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,public associate-predominant,flag_rate,1.0,1.0,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,public associate-predominant,precision,0.9056603773584906,0.9056603773584906,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,public associate-predominant,recall,1.0,1.0,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,public associate-predominant,ROC-AUC,0.6270572916666667,0.9135416666666667,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,public associate-predominant,PR-AUC,0.9474590821326548,0.989957816391609,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,public associate-predominant,log_loss,0.2359009341775828,0.3015898586587754,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,public associate-predominant,Brier,0.06664858688665767,0.08596162872116436,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,private associate-predominant,FNR,0.06382978723404255,0.2765957446808511,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,private associate-predominant,FPR,0.5897435897435898,0.8717948717948718,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,private associate-predominant,flag_rate,0.6976744186046512,0.872093023255814,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,private associate-predominant,precision,0.5205479452054794,0.6307692307692307,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,private associate-predominant,recall,0.723404255319149,0.9361702127659575,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,private associate-predominant,ROC-AUC,0.47845062738679756,0.7195853791598472,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,private associate-predominant,PR-AUC,0.5503302148437321,0.7631139097699748,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,private associate-predominant,log_loss,0.6504396410712114,0.8580986339909635,5000,"(sector, y_true)",True
+Naive AutoGluon,p_naive,matched_flag_rate,private associate-predominant,Brier,0.22701728429190404,0.30701054293170243,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,private associate-predominant,FNR,0.10638297872340426,0.3404255319148936,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,private associate-predominant,FPR,0.5897435897435898,0.8717948717948718,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,private associate-predominant,flag_rate,0.6744186046511628,0.8488372093023255,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,private associate-predominant,precision,0.5,0.6212121212121212,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,private associate-predominant,recall,0.6595744680851063,0.8936170212765957,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,private associate-predominant,ROC-AUC,0.4637206764866339,0.7075831969448991,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,private associate-predominant,PR-AUC,0.5433532253804652,0.7542599548884826,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,private associate-predominant,log_loss,0.6480003317648368,0.8311431600771416,5000,"(sector, y_true)",True
+Domain-Aware AutoGluon,p_domain,matched_flag_rate,private associate-predominant,Brier,0.2266384930115802,0.3018195279398138,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,private associate-predominant,FNR,0.14893617021276595,0.40425531914893614,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,private associate-predominant,FPR,0.41025641025641024,0.717948717948718,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,private associate-predominant,flag_rate,0.5465116279069767,0.7441860465116279,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,private associate-predominant,precision,0.5344827586206896,0.6909090909090909,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,private associate-predominant,recall,0.5957446808510638,0.851063829787234,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,private associate-predominant,ROC-AUC,0.430987452264048,0.6792144026186578,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,private associate-predominant,PR-AUC,0.5142752057551468,0.7196784602008663,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,private associate-predominant,log_loss,0.650743558131345,0.8994268382405443,5000,"(sector, y_true)",True
+L2 LogisticRegression,p_logreg,matched_flag_rate,private associate-predominant,Brier,0.22602408187025763,0.31899624673422533,5000,"(sector, y_true)",True

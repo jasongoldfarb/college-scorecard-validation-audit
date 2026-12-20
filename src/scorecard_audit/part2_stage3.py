@@ -29,6 +29,15 @@ AUTOGLUON_PRESETS = "medium_quality"
 AUTOGLUON_METRIC = "log_loss"
 INCLUDED_MODEL_TYPES = ("GBM", "XGB", "CAT", "RF", "XT")
 MODEL_COLUMNS = ("p_naive", "p_domain", "p_logreg")
+RUNTIME_COLUMNS = (
+    "pipeline",
+    "fold",
+    "elapsed_seconds",
+    "time_limit_seconds",
+    "time_limit_reached",
+    "trained_model_names",
+    "best_model",
+)
 MODEL_LABELS = {
     "p_naive": "Naive AutoGluon",
     "p_domain": "Domain-Aware AutoGluon",
@@ -543,7 +552,7 @@ def _decile_lift(oof: pd.DataFrame) -> pd.DataFrame:
             ).reset_index(drop=True)
             ordered["risk_decile"] = (
                 np.arange(len(ordered), dtype="int64") * 10 // len(ordered) + 1
-            ).clip(upper=10)
+            ).clip(max=10)
             for decile, decile_group in ordered.groupby("risk_decile", sort=True):
                 positive_rate = float(decile_group["y_true"].mean())
                 rows.append(
@@ -662,7 +671,10 @@ def evaluate_oof(
         "stage3_calibration.csv": calibration,
         "stage3_decile_lift.csv": lift,
         "stage3_rank_sensitivity.csv": rank_sensitivity,
-        "stage3_fold_runtime.csv": pd.DataFrame(runtime_records),
+        "stage3_fold_runtime.csv": pd.DataFrame(
+            runtime_records,
+            columns=RUNTIME_COLUMNS,
+        ),
     }
     for filename, table in tables.items():
         table.to_csv(output_dir / filename, index=False)
@@ -707,10 +719,20 @@ def evaluate_oof(
             for row in thresholds_table.to_dict(orient="records")
         },
         "runtime_records": runtime_records,
-        "time_limit_hit_any_fold": any(
-            row["time_limit_reached"]
-            for row in runtime_records
-            if row["pipeline"] in {"naive", "domain"}
+        "fold_runtime_note": (
+            "Fold runtimes were not persisted during the original training run; "
+            "stage3_fold_runtime.csv is header-only and time-limit status is unknown."
+            if not runtime_records
+            else None
+        ),
+        "time_limit_hit_any_fold": (
+            any(
+                row["time_limit_reached"]
+                for row in runtime_records
+                if row["pipeline"] in {"naive", "domain"}
+            )
+            if any(row["pipeline"] in {"naive", "domain"} for row in runtime_records)
+            else None
         ),
     }
     (output_dir / "stage3_run_metadata.json").write_text(
@@ -742,16 +764,25 @@ def main() -> None:
         type=Path,
         default=Path("AutogluonModels/part2_stage3"),
     )
+    parser.add_argument(
+        "--eval-only",
+        action="store_true",
+        help="Evaluate existing frozen OOF predictions without fitting models.",
+    )
     args = parser.parse_args()
 
-    modeling_table = pd.read_parquet(args.modeling_table)
-    folds = pd.read_csv(args.folds)
-    oof, runtimes = run_oof_predictions(
-        modeling_table,
-        folds,
-        args.output_dir,
-        args.model_dir,
-    )
+    if args.eval_only:
+        oof = pd.read_parquet(args.output_dir / "oof_predictions.parquet")
+        runtimes = []
+    else:
+        modeling_table = pd.read_parquet(args.modeling_table)
+        folds = pd.read_csv(args.folds)
+        oof, runtimes = run_oof_predictions(
+            modeling_table,
+            folds,
+            args.output_dir,
+            args.model_dir,
+        )
     tables = evaluate_oof(oof, args.output_dir, runtimes)
 
     summary = tables["stage3_metric_summary.csv"]
@@ -767,7 +798,14 @@ def main() -> None:
     print("\nMatched-rate thresholds:")
     print(tables["stage3_matched_thresholds.csv"].to_string(index=False))
     print("\nRuntime and time-cap status:")
-    print(tables["stage3_fold_runtime.csv"].to_string(index=False))
+    runtime_table = tables["stage3_fold_runtime.csv"]
+    if runtime_table.empty:
+        print(
+            "Unavailable: fold runtimes were not persisted during the original "
+            "training run."
+        )
+    else:
+        print(runtime_table.to_string(index=False))
     print(f"\nAggregate evaluation tables written to {args.output_dir}")
 
 

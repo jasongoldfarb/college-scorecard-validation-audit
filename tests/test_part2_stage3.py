@@ -3,6 +3,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -11,10 +12,12 @@ from scorecard_audit.part2_stage3 import (
     MODEL_COLUMNS,
     NUMERIC_FEATURES,
     _bootstrap_intervals,
+    _decile_lift,
     _logistic_pipeline,
     _metric_values,
     select_matched_thresholds,
 )
+import scorecard_audit.part2_stage3 as stage3
 
 
 def _small_oof() -> pd.DataFrame:
@@ -73,6 +76,95 @@ def test_metric_summary_retains_raw_fpr_and_fnr_counts() -> None:
     assert metrics["FNR"] == (0.5, 1, 2)
     assert metrics["FPR"] == (0.5, 1, 2)
     assert metrics["flag_rate"] == (0.5, 2, 4)
+
+
+def test_decile_lift_handles_non_multiple_of_ten_cohorts() -> None:
+    positive_indices = {0, 1, 2, 4, 6, 9, 12, 15, 18, 21}
+    oof = pd.DataFrame(
+        {
+            "UNITID": np.arange(1, 24),
+            "sector": [
+                (
+                    "core four-year"
+                    if index < 17
+                    else "public associate-predominant"
+                    if index < 20
+                    else "private associate-predominant"
+                )
+                for index in range(23)
+            ],
+            "y_true": [int(index in positive_indices) for index in range(23)],
+            "p_naive": np.linspace(0.99, 0.01, 23),
+            "p_domain": np.linspace(0.99, 0.01, 23),
+            "p_logreg": np.linspace(0.99, 0.01, 23),
+        }
+    )
+
+    lift = _decile_lift(oof)
+    overall_naive = lift.loc[
+        lift["scope"].eq("overall") & lift["model_key"].eq("p_naive")
+    ]
+    top_decile = overall_naive.loc[overall_naive["risk_decile"].eq(1)].iloc[0]
+
+    assert overall_naive["risk_decile"].tolist() == list(range(1, 11))
+    assert overall_naive["n"].sum() == 23
+    assert set(overall_naive["n"]) == {2, 3}
+    assert top_decile["n"] == 3
+    assert top_decile["positive_n"] == 3
+    assert top_decile["positive_rate"] == 1.0
+    assert top_decile["cohort_positive_rate"] == 10 / 23
+    assert top_decile["lift"] == pytest.approx(23 / 10)
+
+
+def test_eval_only_cli_uses_frozen_oof_without_training(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    output_dir = Path("existing-output")
+    frozen_oof = pd.DataFrame({"UNITID": [1]})
+    received: dict[str, object] = {}
+
+    def fail_if_training(*args: object, **kwargs: object) -> None:
+        raise AssertionError("eval-only must not train models")
+
+    def evaluate(
+        oof: pd.DataFrame,
+        directory: Path,
+        runtime_records: list[dict[str, object]],
+    ) -> dict[str, pd.DataFrame]:
+        received.update(
+            oof=oof,
+            directory=directory,
+            runtime_records=runtime_records,
+        )
+        return {
+            "stage3_metric_summary.csv": pd.DataFrame(
+                {
+                    "scope": ["overall"],
+                    "operating_point": ["primary_0.50"],
+                }
+            ),
+            "stage3_matched_thresholds.csv": pd.DataFrame(),
+            "stage3_fold_runtime.csv": pd.DataFrame(),
+        }
+
+    monkeypatch.setattr(
+        "sys.argv",
+        ["scorecard-stage3", "--eval-only", "--output-dir", str(output_dir)],
+    )
+    monkeypatch.setattr(stage3.pd, "read_parquet", lambda path: frozen_oof)
+    monkeypatch.setattr(stage3, "run_oof_predictions", fail_if_training)
+    monkeypatch.setattr(stage3, "evaluate_oof", evaluate)
+    monkeypatch.setattr(stage3, "_sha256", lambda path: "frozen-hash")
+
+    stage3.main()
+
+    assert received == {
+        "oof": frozen_oof,
+        "directory": output_dir,
+        "runtime_records": [],
+    }
+    assert "Unavailable: fold runtimes were not persisted" in capsys.readouterr().out
 
 
 def test_logistic_pipeline_matches_locked_fold_local_preprocessing() -> None:

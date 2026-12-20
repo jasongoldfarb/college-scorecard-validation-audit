@@ -72,7 +72,7 @@ or retrain models.
     [part2_feature_allowlist_proposal.csv](../../data/processed/part2_feature_allowlist_proposal.csv);
     the frozen 1,856-row modeling table is
     [part2_modeling_table.parquet](../../data/processed/part2_modeling_table.parquet).
-    Rebuild and validate the Gate 2 artifacts with
+    Gate 2 is frozen; rebuild and validate its artifacts with
     `uv run --extra model scorecard-gate2`.
   - The modeling table preserves raw `ADM_RATE` for Naive; Domain-Aware fills
     only missing rates where `OPENADMP == 1` (312 rows) in its separate feature
@@ -140,22 +140,28 @@ or retrain models.
     ties, with no arbitrary tie-break; report `t`, realized count, deviation
     from `k`, and number of scores equal to the threshold.
   - Save and hash `oof_predictions.parquet` before generating aggregate metrics.
-    The OOF table has no institution names. Pause at Gate 3 after presenting
-    overall/sector performance, raw FPR/FNR counts, thresholds, bootstrap
-    intervals, calibration, decile lift, rank sensitivity, and fold runtimes.
-    Do not inspect individual missed institutions until Gate 3 summary review.
+    The OOF table has no institution names. Gate 3 aggregate evaluation is
+    complete: overall/sector performance, raw FPR/FNR counts, thresholds,
+    bootstrap intervals, calibration, decile lift, and rank sensitivity are
+    recorded in `data/processed/stage3_*.csv`. The public associate-predominant
+    FPR cell is 10/10; its percentile-bootstrap interval collapses to [1, 1].
+    The LogisticRegression FNR cell is 0/96 and its interval collapses to [0, 0].
+    Always show raw counts and denominators alongside these boundary-cell CIs.
+    `stage3_fold_runtime.csv` is empty because fold runtimes were not persisted
+    during the original training run; time-limit status is unknown. Do not
+    inspect individual missed institutions until Part 3.
   - Reproduce with `uv run --extra model scorecard-stage3`; AutoGluon model
-    directories are under the ignored `AutogluonModels/` path.
+    directories are under the ignored `AutogluonModels/` path. Re-run the
+    aggregate evaluation without fitting models with
+    `uv run --extra model scorecard-stage3 --eval-only`.
   - Checkpoint (2026-12-19): the corrected CPU smoke fit trained all five
     requested AutoGluon families (AutoGluon 1.6.4; scikit-learn 1.7.2). The
     Stage 3 configuration and runner are committed as `cf4d834`. All five
     folds completed and `oof_predictions.parquet` is frozen with 1,856 unique
     UNITIDs and finite probabilities from all three pipelines
     (SHA-256 `68a175dafe779f69609ad9074f613043a91be8c9739746dd776d782cc7597f5b`).
-    Work paused at the user's request before Gate 3 aggregate evaluation and
-    reporting completed. Fold-runtime metadata, thresholds, bootstrap
-    intervals, calibration, decile lift, and metric summaries remain pending;
-    no individual missed-school names have been inspected.
+    Gate 3 aggregate evaluation is complete from the frozen predictions; no
+    individual missed-school names have been inspected.
 - Modeling and audit milestones:
   1. (Gate 1 complete) Verify field timing in `MERGED2019_20_PP.csv`. `CURROPER`
      is unmapped and missing in all 6,694 historical rows; its current value is a
