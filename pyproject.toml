@@ -34,6 +34,7 @@ model = [
 scorecard-audit = "scorecard_audit.pipeline:main"
 scorecard-eda = "scorecard_audit.eda.report:main"
 scorecard-gate2 = "scorecard_audit.part2_gate2:main"
+scorecard-stage3 = "scorecard_audit.part2_stage3:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -59,8 +59,8 @@ or retrain models.
 - Repo focus: Complete the leak-free 2019-20 baseline and the full quantitative
   AutoML audit before interpreting individual errors.
 - Stage 2: Feature Table & Environment
-  - Gate 2 artifacts are frozen on `part-2-baseline-and-automl`; pause for final
-    review before starting Stage 3 model training.
+  - Gate 2 is signed off; the feature table, descriptive metadata, and folds are
+    frozen on `part-2-baseline-and-automl`.
   - Build only from historically verified, start-of-enrollment predictors.
     Record exact raw missing tokens before coercion, save the locked feature
     table and five-fold assignments, and smoke-test the CPU AutoGluon environment.
@@ -89,8 +89,9 @@ or retrain models.
     and all 16 historical `UGDS_*` race/ethnicity and gender share fields.
     None of these metadata fields are model predictors.
   - Locked Stage 3 threshold, tie, bootstrap, fold, and model settings are in
-    [part2_evaluation.json](../../configs/part2_evaluation.json). Gate 2 review
-    is the hold point; do not run full Stage 3 training before sign-off.
+    [part2_evaluation.json](../../configs/part2_evaluation.json). The smoke fit
+    confirmed AutoGluon 1.6.4 and scikit-learn 1.7.2; exact run versions are also
+    recorded in the Stage 3 run metadata.
   - Gate 1/2 breadcrumbs: keep the 26 unlabeled private associate-predominant
     schools split into 15 unmatched `UNITID`s and 11 matched `C150_4=NA` rows;
     document the 136-to-106 public CCB frame bridge; pull 2025-26 `TRANS_4`
@@ -114,6 +115,37 @@ or retrain models.
     pipelines; do not label it degree-seeking Pell. Historical `PCTPELL_DCS`
     has no 2019-20 cohort-map timing and is `NA` for all 2,068 historical-scope
     schools, so it is excluded from baseline predictors.
+- Stage 3: Frozen OOF Model Audit (Gate 3)
+  - Use the exact Naive 17-feature and Domain-Aware 18-feature views from Gate 2.
+    Fit Naive AutoGluon and Domain-Aware AutoGluon on each of the five saved
+    folds with `presets="medium_quality"`, `eval_metric="log_loss"`, CPU-only,
+    `time_limit=180` seconds per fold per pipeline, and
+    `included_model_types=["GBM", "XGB", "CAT", "RF", "XT"]`. No
+    `excluded_model_types` argument is supplied. Record elapsed time and
+    time-limit status for every fold.
+  - Seed Python and NumPy with 42. For AutoGluon 1.6.4, pass `seed=42` to GBM
+    and XGB, `random_seed=42` to CatBoost, and `random_state=42` to RF and XT.
+    The corrected CPU smoke fit trained all five requested families.
+  - Fit the L2 LogisticRegression glass-box baseline on the Domain-Aware
+    feature view. Keep median-imputation/scaling and most-frequent-imputation/
+    one-hot encoding inside a fold-local `ColumnTransformer` and `Pipeline`.
+    Use `C=1.0`, `solver="lbfgs"`, `max_iter=1000`, and `random_state=42`.
+  - Use `B=5,000` paired bootstrap draws stratified by `(sector, y_true)`;
+    sample the same `UNITID`s across models and hold OOF-derived thresholds
+    fixed in every draw. Report percentile 95% CIs for metrics and paired
+    model-minus-Naive differences.
+  - Primary threshold is `p >= 0.50` for every model. For matched flag rate,
+    let `k` be Naive AutoGluon's OOF count at `p >= 0.50`; select each comparison
+    model's kth-largest OOF score and flag every score `>= t`. Include boundary
+    ties, with no arbitrary tie-break; report `t`, realized count, deviation
+    from `k`, and number of scores equal to the threshold.
+  - Save and hash `oof_predictions.parquet` before generating aggregate metrics.
+    The OOF table has no institution names. Pause at Gate 3 after presenting
+    overall/sector performance, raw FPR/FNR counts, thresholds, bootstrap
+    intervals, calibration, decile lift, rank sensitivity, and fold runtimes.
+    Do not inspect individual missed institutions until Gate 3 summary review.
+  - Reproduce with `uv run --extra model scorecard-stage3`; AutoGluon model
+    directories are under the ignored `AutogluonModels/` path.
 - Modeling and audit milestones:
   1. (Gate 1 complete) Verify field timing in `MERGED2019_20_PP.csv`. `CURROPER`
      is unmapped and missing in all 6,694 historical rows; its current value is a
