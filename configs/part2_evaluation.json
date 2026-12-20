@@ -1,0 +1,61 @@
+{
+  "target": {
+    "column": "C150_4",
+    "positive_class": "below the fixed 50% completion floor",
+    "positive_condition": "C150_4 < 0.50"
+  },
+  "folds": {
+    "n_splits": 5,
+    "stratify_by": ["sector", "y_true"],
+    "random_state": 42,
+    "assignments_file": "data/processed/folds.csv"
+  },
+  "primary_operating_point": {
+    "probability_threshold": 0.5,
+    "comparison": "Flag when predicted probability is greater than or equal to the threshold for every model."
+  },
+  "matched_flag_rate_sensitivity": {
+    "reference_model": "Naive AutoGluon",
+    "reference_probability_threshold": 0.5,
+    "target_flag_count": "Naive AutoGluon OOF flag count at p >= 0.50",
+    "comparison_models": [
+      "Domain-Aware AutoGluon",
+      "L2 LogisticRegression"
+    ],
+    "threshold_selection": "For each comparison model, use its kth-largest OOF probability as t, where k is the Naive AutoGluon OOF flag count.",
+    "flag_rule": "Flag every row with predicted probability >= t.",
+    "boundary_ties": "Include all boundary ties; do not use outcome labels or arbitrary tie-breaks.",
+    "logged_values": [
+      "t",
+      "realized_flag_count",
+      "deviation_from_k",
+      "boundary_tie_count"
+    ],
+    "thresholds_available_after": "Stage 3 OOF prediction generation"
+  },
+  "paired_bootstrap": {
+    "stratify_by": ["sector", "y_true"],
+    "same_unitids_across_models_per_draw": true,
+    "hold_oof_derived_thresholds_fixed": true,
+    "thresholds": {
+      "naive_autogluon": 0.5,
+      "domain_aware_autogluon": "t_domain from OOF predictions",
+      "logistic_regression": "t_logreg from OOF predictions"
+    }
+  },
+  "autogluon": {
+    "package": "autogluon.tabular",
+    "presets": "medium_quality",
+    "eval_metric": "log_loss",
+    "cpu_only": true,
+    "included_model_types": ["GBM", "XGB", "CAT", "RF", "XT"],
+    "excluded_model_types": null,
+    "excluded_model_types_argument_supplied": false
+  },
+  "logistic_regression": {
+    "package": "scikit-learn",
+    "penalty": "l2",
+    "imputer": "SimpleImputer(strategy='median')",
+    "imputation_fit_scope": "training fold only"
+  }
+}

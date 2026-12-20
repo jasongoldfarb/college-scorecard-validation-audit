@@ -59,6 +59,8 @@ or retrain models.
 - Repo focus: Complete the leak-free 2019-20 baseline and the full quantitative
   AutoML audit before interpreting individual errors.
 - Stage 2: Feature Table & Environment
+  - Gate 2 artifacts are frozen on `part-2-baseline-and-automl`; pause for final
+    review before starting Stage 3 model training.
   - Build only from historically verified, start-of-enrollment predictors.
     Record exact raw missing tokens before coercion, save the locked feature
     table and five-fold assignments, and smoke-test the CPU AutoGluon environment.
@@ -66,9 +68,29 @@ or retrain models.
     [part2_feature_candidate_timing_missingness.csv](../../data/processed/part2_feature_candidate_timing_missingness.csv);
     raw token totals are in
     [part2_raw_missing_token_summary.csv](../../data/processed/part2_raw_missing_token_summary.csv).
-    The proposed exact columns and pipeline differences are in
+    The approved/frozen exact columns and pipeline differences are specified in
     [part2_feature_allowlist_proposal.csv](../../data/processed/part2_feature_allowlist_proposal.csv);
-    this is for Gate 2 review, not yet frozen.
+    the frozen 1,856-row modeling table is
+    [part2_modeling_table.parquet](../../data/processed/part2_modeling_table.parquet).
+    Rebuild and validate the Gate 2 artifacts with
+    `uv run --extra model scorecard-gate2`.
+  - The modeling table preserves raw `ADM_RATE` for Naive; Domain-Aware fills
+    only missing rates where `OPENADMP == 1` (312 rows) in its separate feature
+    builder. It explicitly types `OPENADMP`, `DISTANCEONLY`, `HIGHDEG`,
+    `CONTROL`, and `sector` as categoricals. Predictor missingness is recorded
+    in [part2_predictor_missingness.csv](../../data/processed/part2_predictor_missingness.csv);
+    this includes 267 missing `UGNONDS` values and 5 missing `PCTPELL` values.
+  - Five-fold assignments are saved in
+    [folds.csv](../../data/processed/folds.csv), stratified by `(sector, y_true)`
+    with seed 42. Every `(sector, y_true)` cell appears in every fold, and the
+    public associate-predominant `y_true=0` cell has exactly two schools per fold.
+  - The separate [descriptive metadata table](../../data/processed/part2_descriptive_metadata.csv)
+    is keyed by `UNITID` and contains historical `INSTNM`, 2025-26 `TRANS_4`,
+    and all 16 historical `UGDS_*` race/ethnicity and gender share fields.
+    None of these metadata fields are model predictors.
+  - Locked Stage 3 threshold, tie, bootstrap, fold, and model settings are in
+    [part2_evaluation.json](../../configs/part2_evaluation.json). Gate 2 review
+    is the hold point; do not run full Stage 3 training before sign-off.
   - Gate 1/2 breadcrumbs: keep the 26 unlabeled private associate-predominant
     schools split into 15 unmatched `UNITID`s and 11 matched `C150_4=NA` rows;
     document the 136-to-106 public CCB frame bridge; pull 2025-26 `TRANS_4`
@@ -130,14 +152,23 @@ or retrain models.
      vs. PREDDEG=2 private). Compute paired institution-level bootstrap intervals
      by resampling within each `(sector, y_true)` stratum, preserving each cell's
      sample size and using the same sampled `UNITID`s for every model in a draw.
+     The primary operating point flags at OOF probability `p >= 0.50` for every
+     model. For the matched-flag-rate sensitivity, let `k` be Naive AutoGluon's
+     OOF flag count at `p >= 0.50`; set Domain-Aware AutoGluon and LogisticRegression
+     thresholds to their respective kth-largest OOF probabilities. Flag all
+     scores `>= t`, include all boundary ties, and log `t`, realized count,
+     deviation from `k`, and tie count without using outcome labels or arbitrary
+     tie-breaks. Hold the OOF-derived thresholds (`0.50`, `t_domain`, `t_logreg`)
+     fixed inside every paired-bootstrap draw.
      Report raw error counts as well as rates: `FNR = FN / (FN + TP)` and
      `FPR = FP / (FP + TN)`, including the denominator for every sector. The
      public associate-predominant `y_true=0` cell has only 10 institutions, so
      its FPR intervals must be described as imprecise even though five-fold
      stratification is feasible.
   10. Log every AutoML run: tool, version, time budget, seed, search space, metric.
-      Use `presets="medium_quality"` and the same explicit included families in
-      both pipelines: GBM, XGBoost, CatBoost, random forest, and extra trees.
+     Use `presets="medium_quality"`, `eval_metric="log_loss"`, CPU-only, and
+     `included_model_types=["GBM", "XGB", "CAT", "RF", "XT"]` in both pipelines.
+     The smoke fit did not supply `excluded_model_types`.
       The FastAI neural family failed the CPU smoke test on an internal
       `fasttransform`/`fastcore` API mismatch, so neural families are excluded
       from the locked stack rather than silently skipped.
