@@ -17,7 +17,11 @@ See the [three-part master plan](./automl-scorecard-master-plan.md).
 **First comment on Part 1:**
 > Code, frozen EDA outputs, and methodology notes for this 3-part audit are in the repo here: https://github.com/jasongoldfarb/college-scorecard-validation-audit
 >
-> Next up in Part 2: benchmarking Naive AutoGluon, Domain-Aware AutoGluon, and Logistic Regression—and why "miss rate" turned out to be the wrong lens.
+> EDA notebook: https://github.com/jasongoldfarb/college-scorecard-validation-audit/blob/main/notebooks/scorecard_eda.ipynb
+>
+> College Scorecard data and data dictionary: https://collegescorecard.ed.gov/data/
+>
+> Next up in Part 2: benchmarking Naive AutoGluon, Domain-Aware AutoGluon, and Logistic Regression, and why "miss rate" turned out to be the wrong lens.
 
 ### When Part 2 Goes Live
 **First comment on Part 2:**
@@ -26,7 +30,7 @@ See the [three-part master plan](./automl-scorecard-master-plan.md).
 > Full Stage 3 evaluation tables (`stage3_metric_summary.csv`, `stage3_paired_differences.csv`, `stage3_matched_thresholds.csv`, `stage3_rank_sensitivity.csv`) and reproducible `--eval-only` code are in the repo: https://github.com/jasongoldfarb/college-scorecard-validation-audit
 
 **Follow-up comment back on Part 1:**
-> Update: Part 2 is now live. Instead of missing public associate-predominant colleges, all three models flagged 100% of the ones clearing the 50% bar—and 5,000 paired bootstrap draws showed domain feature engineering didn't beat naive AutoML.
+> Update: Part 2 is now live. Instead of missing public associate-predominant colleges, all three models flagged 100% of the ones clearing the 50% bar, and 5,000 paired bootstrap draws showed domain feature engineering didn't beat naive AutoML.
 >
 > Read Part 2 here: `[Link to Part 2]`
 
@@ -39,7 +43,7 @@ See the [three-part master plan](./automl-scorecard-master-plan.md).
 > All frozen aggregate tables (`post3_transfer_context.csv`, `post3_error_slices.csv`, `post3_archetypes.csv`) and reproducible code are here: https://github.com/jasongoldfarb/college-scorecard-validation-audit
 
 **Follow-up comment back on Part 2:**
-> Update: Part 3 (the finale) is now live. Adding transfer-out rates (`TRANS_4`) flips 52 public associate-predominant colleges above the 50% bar—and exposes a 15x false positive gradient across Pell quartiles.
+> Update: Part 3 (the finale) is now live. Adding transfer-out rates (`TRANS_4`) flips 52 public associate-predominant colleges above the 50% bar, and exposes a 15x false positive gradient across Pell quartiles.
 >
 > Read Part 3 here: `[Link to Part 3]`
 
