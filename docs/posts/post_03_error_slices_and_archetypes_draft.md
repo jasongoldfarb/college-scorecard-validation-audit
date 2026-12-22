@@ -16,10 +16,10 @@ Once you count students who transfer out, the 106 public associate-predominant c
 
 Under a graduation-plus-transfer definition of student success, blanket-flagging the sector does not just over-flag 10 schools. It misclassifies nearly **60% of the sector**.
 
-*(One data caveat: `TRANS_4` is exact 0.0 for 32.3% of core four-year and 40.7% of private associate-predominant schools vs. just 2.8% of public CCBs, reflecting IPEDS reporting rules rather than true zero transfers.)*
+*(One data caveat: `TRANS_4` is exact 0.0 for 32.3% of core four-year and 40.7% of private associate-predominant schools vs. just 2.8% of public associate-predominant colleges, reflecting IPEDS reporting rules rather than true zero transfers.)*
 
 **2. Who absorbs the false positives? (Slide 2)**
-Even outside the public CCB sector, false positives are not randomly distributed. Using Domain-Aware AutoGluon at `p >= 0.50`:
+Even outside the public associate-predominant sector, false positives are not randomly distributed. Using Domain-Aware AutoGluon at `p >= 0.50`:
 * **AY2018-19 Pell share (`PCTPELL`):** From Q1 (`<= 25.7%`) to Q4 (`>= 47.7%`), the false positive rate jumps more than **15x**, from **4.6%** (`18/392`) to **72.0%** (`90/125`).
 * **Admissions policy (`OPENADMP`):** Open-admissions institutions (`n = 312`) face an **80.3%** false positive rate (`57/71`), compared to **15.6%** (`157/1,009`) for selective and other institutions (`n = 1,544`).
 
