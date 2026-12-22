@@ -4,6 +4,7 @@ __pycache__/
 .local/
 *.egg-info/
 *.py[cod]
+.DS_Store
 AutogluonModels/
 
 data/raw/*
