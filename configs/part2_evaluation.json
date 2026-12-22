@@ -1,0 +1,151 @@
+{
+  "target": {
+    "column": "C150_4",
+    "positive_class": "below the fixed 50% completion floor",
+    "positive_condition": "C150_4 < 0.50"
+  },
+  "folds": {
+    "n_splits": 5,
+    "stratify_by": ["sector", "y_true"],
+    "random_state": 42,
+    "assignments_file": "data/processed/folds.csv"
+  },
+  "primary_operating_point": {
+    "probability_threshold": 0.5,
+    "comparison": "Flag when predicted probability is greater than or equal to the threshold for every model."
+  },
+  "matched_flag_rate_sensitivity": {
+    "reference_model": "Naive AutoGluon",
+    "reference_probability_threshold": 0.5,
+    "target_flag_count": "Naive AutoGluon OOF flag count at p >= 0.50",
+    "comparison_models": [
+      "Domain-Aware AutoGluon",
+      "L2 LogisticRegression"
+    ],
+    "threshold_selection": "For each comparison model, use its kth-largest OOF probability as t, where k is the Naive AutoGluon OOF flag count.",
+    "flag_rule": "Flag every row with predicted probability >= t.",
+    "boundary_ties": "Include all boundary ties; do not use outcome labels or arbitrary tie-breaks.",
+    "logged_values": [
+      "t",
+      "realized_flag_count",
+      "deviation_from_k",
+      "boundary_tie_count"
+    ],
+    "thresholds_available_after": "Stage 3 OOF prediction generation"
+  },
+  "paired_bootstrap": {
+    "stratify_by": ["sector", "y_true"],
+    "same_unitids_across_models_per_draw": true,
+    "hold_oof_derived_thresholds_fixed": true,
+    "thresholds": {
+      "naive_autogluon": 0.5,
+      "domain_aware_autogluon": "t_domain from OOF predictions",
+      "logistic_regression": "t_logreg from OOF predictions"
+    }
+  },
+  "autogluon": {
+    "package": "autogluon.tabular",
+    "observed_version": "1.6.4",
+    "presets": "medium_quality",
+    "eval_metric": "log_loss",
+    "cpu_only": true,
+    "num_gpus": 0,
+    "time_limit_seconds_per_fold_per_pipeline": 180,
+    "included_model_types": ["GBM", "XGB", "CAT", "RF", "XT"],
+    "excluded_model_types": null,
+    "excluded_model_types_argument_supplied": false,
+    "random_seed": 42,
+    "family_seed_parameters": {
+      "GBM": {"seed": 42},
+      "XGB": {"seed": 42},
+      "CAT": {"random_seed": 42},
+      "RF": {"random_state": 42},
+      "XT": {"random_state": 42}
+    },
+    "smoke_fit_confirmed_families": [
+      "LightGBM",
+      "RandomForest",
+      "CatBoost",
+      "ExtraTrees",
+      "XGBoost"
+    ],
+    "runtime_logging": [
+      "wall_clock_seconds_per_fold",
+      "time_limit_reached_per_fold"
+    ]
+  },
+  "logistic_regression": {
+    "package": "scikit-learn",
+    "observed_version": "1.7.2",
+    "feature_view": "exact Domain-Aware 18-feature set",
+    "numeric_features": [
+      "ADM_RATE",
+      "SAT_AVG",
+      "ACTCMMID",
+      "UGDS",
+      "UGNONDS",
+      "PPTUG_EF",
+      "UG25ABV",
+      "PCTPELL",
+      "PCTFLOAN",
+      "COSTT4_A",
+      "TUITIONFEE_IN",
+      "TUITIONFEE_OUT",
+      "reports_test_scores"
+    ],
+    "categorical_features": [
+      "OPENADMP",
+      "DISTANCEONLY",
+      "HIGHDEG",
+      "CONTROL",
+      "sector"
+    ],
+    "penalty": "l2",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "random_state": 42,
+    "numeric_preprocessing": [
+      "SimpleImputer(strategy='median')",
+      "StandardScaler()"
+    ],
+    "categorical_preprocessing": [
+      "SimpleImputer(strategy='most_frequent')",
+      "OneHotEncoder(handle_unknown='ignore')"
+    ],
+    "preprocessing_fit_scope": "training fold only, inside ColumnTransformer/Pipeline"
+  },
+  "randomness": {
+    "seed": 42,
+    "python_random": true,
+    "numpy_random": true,
+    "autogluon_family_specific_seeds": true,
+    "bootstrap_generator": "numpy.default_rng"
+  },
+  "bootstrap": {
+    "replicates": 5000,
+    "confidence_level": 0.95,
+    "stratify_by": ["sector", "y_true"],
+    "paired_unit": "UNITID",
+    "same_sampled_unitids_across_models": true,
+    "hold_oof_derived_thresholds_fixed": true,
+    "thresholds": {
+      "primary": 0.5,
+      "domain_aware_matched_rate": "t_domain selected from full OOF scores",
+      "logistic_regression_matched_rate": "t_logreg selected from full OOF scores"
+    }
+  },
+  "outputs": {
+    "oof_predictions": "data/processed/oof_predictions.parquet",
+    "run_metadata": "data/processed/stage3_run_metadata.json",
+    "summary_metrics": "data/processed/stage3_metric_summary.csv",
+    "matched_thresholds": "data/processed/stage3_matched_thresholds.csv",
+    "bootstrap_intervals": "data/processed/stage3_bootstrap_intervals.csv",
+    "paired_differences": "data/processed/stage3_paired_differences.csv",
+    "calibration": "data/processed/stage3_calibration.csv",
+    "decile_lift": "data/processed/stage3_decile_lift.csv",
+    "rank_sensitivity": "data/processed/stage3_rank_sensitivity.csv",
+    "fold_runtime": "data/processed/stage3_fold_runtime.csv",
+    "autogluon_model_dir": "AutogluonModels/part2_stage3"
+  }
+}

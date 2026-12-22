@@ -16,6 +16,8 @@ dependencies = [
 test = [
     "pytest>=8.0",
     "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "pyarrow>=15",
 ]
 eda = [
     "ipykernel>=6.29",
@@ -23,10 +25,18 @@ eda = [
     "pandas>=2.2",
     "seaborn>=0.13",
 ]
+model = [
+    "autogluon-tabular[lightgbm,xgboost,catboost]>=1.4,<2",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "scikit-learn>=1.5",
+]
 
 [project.scripts]
 scorecard-audit = "scorecard_audit.pipeline:main"
 scorecard-eda = "scorecard_audit.eda.report:main"
+scorecard-gate2 = "scorecard_audit.part2_gate2:main"
+scorecard-stage3 = "scorecard_audit.part2_stage3:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

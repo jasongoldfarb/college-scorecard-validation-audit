@@ -1,0 +1,78 @@
+metric,count_or_value,notes
+historical_csv_rows,6694,
+historical_unique_UNITID_rows,6694,
+historical_missing_UNITID_rows,0,
+historical_duplicate_UNITID_rows,0,
+current_csv_rows,6272,
+current_unique_UNITID_rows,6272,
+current_missing_UNITID_rows,0,
+current_duplicate_UNITID_rows,0,
+historical_scope_total,2068,MAIN=1 and PREDDEG=3 or PREDDEG=2/HIGHDEG>=3; no CURROPER filter
+historical_scope_core_four_year,1848,
+historical_scope_public_associate,108,
+historical_scope_private_associate,112,
+historical_scope_associate_control_unknown,0,
+historical_CURROPER_values,NA=6694,Not used for scope; cohort map labels historical value NA
+current_descriptive_frame_total,1903,"CURROPER=1, MAIN=1, matching sector, reported C150_4"
+current_descriptive_frame_core_four_year,1658,
+current_descriptive_frame_public_associate,136,
+current_descriptive_frame_private_associate,109,
+historical_current_overlap_by_UNITID,1801,
+historical_scope_only_vs_current_frame,267,May include closed institutions and/or unreported outcomes
+current_frame_only_vs_historical_scope,102,
+shared_UNITID_sector_changed,58,
+historical_maincampus_distinct_OPEID6,5286,
+historical_maincampus_missing_OPEID6,0,
+historical_maincampus_repeated_OPEID6_values,1,
+historical_institutions_on_repeated_OPEID6,2,
+current_maincampus_distinct_OPEID6,4953,
+current_maincampus_missing_OPEID6,0,
+current_maincampus_repeated_OPEID6_values,0,
+shared_UNITID_same_OPEID6,5712,
+shared_UNITID_different_OPEID6,22,
+shared_UNITID_missing_either_OPEID6,0,
+core_four_year_historical_scope,1848,Forward join by UNITID
+core_four_year_target_matched,1752,Forward join by UNITID
+core_four_year_no_target_match,96,Forward join by UNITID
+core_four_year_outcome_reported,1664,Forward join by UNITID
+core_four_year_outcome_unreported,88,Forward join by UNITID
+public_associate_historical_scope,108,Forward join by UNITID
+public_associate_target_matched,108,Forward join by UNITID
+public_associate_no_target_match,0,Forward join by UNITID
+public_associate_outcome_reported,106,Forward join by UNITID
+public_associate_outcome_unreported,2,Forward join by UNITID
+private_associate_historical_scope,112,Forward join by UNITID
+private_associate_target_matched,97,Forward join by UNITID
+private_associate_no_target_match,15,Forward join by UNITID
+private_associate_outcome_reported,86,Forward join by UNITID
+private_associate_outcome_unreported,11,Forward join by UNITID
+associate_control_unknown_historical_scope,0,Forward join by UNITID
+associate_control_unknown_target_matched,0,Forward join by UNITID
+associate_control_unknown_no_target_match,0,Forward join by UNITID
+associate_control_unknown_outcome_reported,0,Forward join by UNITID
+associate_control_unknown_outcome_unreported,0,Forward join by UNITID
+sector_transition_core_four_year_to_core_four_year,1607,Shared UNITID; historical vs current frame
+sector_transition_core_four_year_to_private_associate,23,Shared UNITID; historical vs current frame
+sector_transition_core_four_year_to_public_associate,4,Shared UNITID; historical vs current frame
+sector_transition_private_associate_to_core_four_year,25,Shared UNITID; historical vs current frame
+sector_transition_private_associate_to_private_associate,50,Shared UNITID; historical vs current frame
+sector_transition_public_associate_to_core_four_year,6,Shared UNITID; historical vs current frame
+sector_transition_public_associate_to_public_associate,86,Shared UNITID; historical vs current frame
+historical_main_campus_rows,5287,Rows with MAIN=1
+historical_prediction_scope_distinct_OPEID6,2068,Among selected historical prediction-scope institutions
+historical_prediction_scope_repeated_OPEID6_values,0,Repeated OPEID6 values within selected historical scope
+historical_prediction_scope_institutions_on_repeated_OPEID6,0,Institutions within selected historical scope
+historical_prediction_scope_missing_OPEID6,0,Among selected historical prediction-scope institutions
+current_main_campus_rows,4953,Rows with MAIN=1
+current_maincampus_repeated_OPEID6_values,0,Repeated OPEID6 values among current MAIN=1 rows
+joined_scope_outcome_unreported_token_NA,101,Raw C150_4 marker in matched 2025-26 target rows; historical C150_4 is not the target
+historical_scope_repeated_OPEID6_values,0,"No repeated OPEID6 among the 2,068 selected historical-scope institutions"
+historical_scope_institutions_on_repeated_OPEID6,0,No selected historical-scope institutions share an OPEID6
+historical_scope_outcome_reported_but_not_current_frame,55,Historical scope with reported 2025-26 outcome but excluded from current descriptive frame
+current_frame_only_historical_MAIN_not_1,2,Current descriptive-frame members excluded historically by MAIN
+current_frame_only_historical_sector_not_selected,86,Current descriptive-frame members not in historical mission sectors
+current_frame_only_no_historical_UNITID_match,14,Current descriptive-frame members without historical UNITID row
+current_frame_only_other_historical_exclusion,0,Current descriptive-frame members not otherwise explained
+historical_scope_outcome_reported_but_not_current_frame_current_CURROPER_not_1,9,Mutually exclusive current-frame exclusion reason
+historical_scope_outcome_reported_but_not_current_frame_current_MAIN_not_1,4,Mutually exclusive current-frame exclusion reason
+historical_scope_outcome_reported_but_not_current_frame_current_sector_not_selected,42,Mutually exclusive current-frame exclusion reason

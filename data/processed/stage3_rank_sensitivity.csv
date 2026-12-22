@@ -1,0 +1,49 @@
+scope,model,model_key,rank_segment,target_fraction,selected_n,positive_n,positive_rate,captured_positive_fraction,tie_handling
+overall,Naive AutoGluon,p_naive,top_risk_quartile,0.25,464,402,0.8663793103448276,0.5180412371134021,stable UNITID ordering for rank summaries
+overall,Naive AutoGluon,p_naive,top_risk_third,0.3333333333333333,619,507,0.8190630048465266,0.6533505154639175,stable UNITID ordering for rank summaries
+overall,Naive AutoGluon,p_naive,bottom_risk_quartile,0.25,464,1,0.0021551724137931034,,stable UNITID ordering for rank summaries
+overall,Naive AutoGluon,p_naive,bottom_risk_third,0.3333333333333333,619,10,0.01615508885298869,,stable UNITID ordering for rank summaries
+overall,Domain-Aware AutoGluon,p_domain,top_risk_quartile,0.25,464,403,0.8685344827586207,0.5193298969072165,stable UNITID ordering for rank summaries
+overall,Domain-Aware AutoGluon,p_domain,top_risk_third,0.3333333333333333,619,509,0.8222940226171244,0.6559278350515464,stable UNITID ordering for rank summaries
+overall,Domain-Aware AutoGluon,p_domain,bottom_risk_quartile,0.25,464,0,0.0,,stable UNITID ordering for rank summaries
+overall,Domain-Aware AutoGluon,p_domain,bottom_risk_third,0.3333333333333333,619,8,0.012924071082390954,,stable UNITID ordering for rank summaries
+overall,L2 LogisticRegression,p_logreg,top_risk_quartile,0.25,464,389,0.8383620689655172,0.5012886597938144,stable UNITID ordering for rank summaries
+overall,L2 LogisticRegression,p_logreg,top_risk_third,0.3333333333333333,619,498,0.8045234248788369,0.6417525773195877,stable UNITID ordering for rank summaries
+overall,L2 LogisticRegression,p_logreg,bottom_risk_quartile,0.25,464,7,0.015086206896551725,,stable UNITID ordering for rank summaries
+overall,L2 LogisticRegression,p_logreg,bottom_risk_third,0.3333333333333333,619,19,0.030694668820678513,,stable UNITID ordering for rank summaries
+core four-year,Naive AutoGluon,p_naive,top_risk_quartile,0.25,416,352,0.8461538461538461,0.5560821484992101,stable UNITID ordering for rank summaries
+core four-year,Naive AutoGluon,p_naive,top_risk_third,0.3333333333333333,555,442,0.7963963963963964,0.69826224328594,stable UNITID ordering for rank summaries
+core four-year,Naive AutoGluon,p_naive,bottom_risk_quartile,0.25,416,0,0.0,,stable UNITID ordering for rank summaries
+core four-year,Naive AutoGluon,p_naive,bottom_risk_third,0.3333333333333333,555,3,0.005405405405405406,,stable UNITID ordering for rank summaries
+core four-year,Domain-Aware AutoGluon,p_domain,top_risk_quartile,0.25,416,355,0.8533653846153846,0.5608214849921012,stable UNITID ordering for rank summaries
+core four-year,Domain-Aware AutoGluon,p_domain,top_risk_third,0.3333333333333333,555,435,0.7837837837837838,0.6872037914691943,stable UNITID ordering for rank summaries
+core four-year,Domain-Aware AutoGluon,p_domain,bottom_risk_quartile,0.25,416,0,0.0,,stable UNITID ordering for rank summaries
+core four-year,Domain-Aware AutoGluon,p_domain,bottom_risk_third,0.3333333333333333,555,2,0.0036036036036036037,,stable UNITID ordering for rank summaries
+core four-year,L2 LogisticRegression,p_logreg,top_risk_quartile,0.25,416,339,0.8149038461538461,0.5355450236966824,stable UNITID ordering for rank summaries
+core four-year,L2 LogisticRegression,p_logreg,top_risk_third,0.3333333333333333,555,433,0.7801801801801802,0.684044233807267,stable UNITID ordering for rank summaries
+core four-year,L2 LogisticRegression,p_logreg,bottom_risk_quartile,0.25,416,4,0.009615384615384616,,stable UNITID ordering for rank summaries
+core four-year,L2 LogisticRegression,p_logreg,bottom_risk_third,0.3333333333333333,555,10,0.018018018018018018,,stable UNITID ordering for rank summaries
+public associate-predominant,Naive AutoGluon,p_naive,top_risk_quartile,0.25,27,27,1.0,0.28125,stable UNITID ordering for rank summaries
+public associate-predominant,Naive AutoGluon,p_naive,top_risk_third,0.3333333333333333,36,35,0.9722222222222222,0.3645833333333333,stable UNITID ordering for rank summaries
+public associate-predominant,Naive AutoGluon,p_naive,bottom_risk_quartile,0.25,27,22,0.8148148148148148,,stable UNITID ordering for rank summaries
+public associate-predominant,Naive AutoGluon,p_naive,bottom_risk_third,0.3333333333333333,36,30,0.8333333333333334,,stable UNITID ordering for rank summaries
+public associate-predominant,Domain-Aware AutoGluon,p_domain,top_risk_quartile,0.25,27,27,1.0,0.28125,stable UNITID ordering for rank summaries
+public associate-predominant,Domain-Aware AutoGluon,p_domain,top_risk_third,0.3333333333333333,36,36,1.0,0.375,stable UNITID ordering for rank summaries
+public associate-predominant,Domain-Aware AutoGluon,p_domain,bottom_risk_quartile,0.25,27,23,0.8518518518518519,,stable UNITID ordering for rank summaries
+public associate-predominant,Domain-Aware AutoGluon,p_domain,bottom_risk_third,0.3333333333333333,36,29,0.8055555555555556,,stable UNITID ordering for rank summaries
+public associate-predominant,L2 LogisticRegression,p_logreg,top_risk_quartile,0.25,27,27,1.0,0.28125,stable UNITID ordering for rank summaries
+public associate-predominant,L2 LogisticRegression,p_logreg,top_risk_third,0.3333333333333333,36,36,1.0,0.375,stable UNITID ordering for rank summaries
+public associate-predominant,L2 LogisticRegression,p_logreg,bottom_risk_quartile,0.25,27,20,0.7407407407407407,,stable UNITID ordering for rank summaries
+public associate-predominant,L2 LogisticRegression,p_logreg,bottom_risk_third,0.3333333333333333,36,29,0.8055555555555556,,stable UNITID ordering for rank summaries
+private associate-predominant,Naive AutoGluon,p_naive,top_risk_quartile,0.25,22,14,0.6363636363636364,0.2978723404255319,stable UNITID ordering for rank summaries
+private associate-predominant,Naive AutoGluon,p_naive,top_risk_third,0.3333333333333333,29,18,0.6206896551724138,0.3829787234042553,stable UNITID ordering for rank summaries
+private associate-predominant,Naive AutoGluon,p_naive,bottom_risk_quartile,0.25,22,9,0.4090909090909091,,stable UNITID ordering for rank summaries
+private associate-predominant,Naive AutoGluon,p_naive,bottom_risk_third,0.3333333333333333,29,12,0.41379310344827586,,stable UNITID ordering for rank summaries
+private associate-predominant,Domain-Aware AutoGluon,p_domain,top_risk_quartile,0.25,22,13,0.5909090909090909,0.2765957446808511,stable UNITID ordering for rank summaries
+private associate-predominant,Domain-Aware AutoGluon,p_domain,top_risk_third,0.3333333333333333,29,20,0.6896551724137931,0.425531914893617,stable UNITID ordering for rank summaries
+private associate-predominant,Domain-Aware AutoGluon,p_domain,bottom_risk_quartile,0.25,22,11,0.5,,stable UNITID ordering for rank summaries
+private associate-predominant,Domain-Aware AutoGluon,p_domain,bottom_risk_third,0.3333333333333333,29,14,0.4827586206896552,,stable UNITID ordering for rank summaries
+private associate-predominant,L2 LogisticRegression,p_logreg,top_risk_quartile,0.25,22,12,0.5454545454545454,0.2553191489361702,stable UNITID ordering for rank summaries
+private associate-predominant,L2 LogisticRegression,p_logreg,top_risk_third,0.3333333333333333,29,17,0.5862068965517241,0.3617021276595745,stable UNITID ordering for rank summaries
+private associate-predominant,L2 LogisticRegression,p_logreg,bottom_risk_quartile,0.25,22,9,0.4090909090909091,,stable UNITID ordering for rank summaries
+private associate-predominant,L2 LogisticRegression,p_logreg,bottom_risk_third,0.3333333333333333,29,12,0.41379310344827586,,stable UNITID ordering for rank summaries

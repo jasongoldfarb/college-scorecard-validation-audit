@@ -1,0 +1,12 @@
+field,historical_2019_20_cohort_map,most_recent_cohort_map,most_recent_source,historical_raw_nonmissing_rows,historical_raw_missing_rows,interpretation
+UNITID,"AcadYr 2019-20, reported in IPEDS DCY2019-20","AcadYr 2025-26, reported in IPEDS DCY2025-26",2025_26,6694,0,
+OPEID6,"AcadYr 2019-20, reported in IPEDS DCY2019-20","AcadYr 2025-26, reported in IPEDS DCY2025-26",2025_26,6694,0,
+MAIN,"AcadYr 2019-20, reported in IPEDS DCY2019-20","AcadYr 2025-26, reported in IPEDS DCY2025-26",2025_26,6694,0,
+PREDDEG,"AY2018-19, reported in IPEDS DCY2019-20","AY2024-25, reported in IPEDS DCY2025-26",2025_26,6694,0,PREDDEG/HIGHDEG are AY2018-19 values; other scope fields follow their listed cohort timing
+HIGHDEG,"AY2018-19, reported in IPEDS DCY2019-20","AY2024-25, reported in IPEDS DCY2025-26",2025_26,6694,0,PREDDEG/HIGHDEG are AY2018-19 values; other scope fields follow their listed cohort timing
+CONTROL,"AcadYr 2019-20, reported in IPEDS DCY2019-20","AcadYr 2025-26, reported in IPEDS DCY2025-26",2025_26,6694,0,
+CURROPER,NA,PEPS as of 08/27/2026,2025_26,0,6694,Historical CURROPER is entirely missing; current map is a PEPS snapshot
+C150_4,"Fall 2013 or AcadYr 2013-14 cohort (differs by institutional calendar), reported in IPEDS DCY2019-20","Fall 2019 or AcadYr 2019-20 cohort (differs by institutional calendar), reported in IPEDS DCY2025-26",2025_26,2276,4418,
+ADM_RATE,"Fall 2019, reported in IPEDS DCY2019-20","Fall 2024, reported in IPEDS DCY2024-25",2024_25,1988,4706,
+OPENADMP,"Fall 2019, reported in IPEDS DCY2019-20","Fall 2024, reported in IPEDS DCY2024-25",2024_25,5746,948,
+UGDS,"Fall 2019, reported in IPEDS DCY2019-20","Fall 2024, reported in IPEDS DCY2024-25",2024_25,5902,792,"Enrollment of undergraduate certificate/degree-seeking students; scope sanity check"

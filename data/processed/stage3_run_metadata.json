@@ -1,0 +1,87 @@
+{
+  "metadata_written_at_utc": "2026-12-20T01:27:19.724549+00:00",
+  "seed": 42,
+  "autogluon_tabular_version": "1.6.4",
+  "scikit_learn_version": "1.7.2",
+  "python_version": "3.10.22",
+  "row_count": 1856,
+  "unique_unitid_count": 1856,
+  "oof_predictions_sha256": "68a175dafe779f69609ad9074f613043a91be8c9739746dd776d782cc7597f5b",
+  "bootstrap_replicates": 5000,
+  "bootstrap_stratification": [
+    "sector",
+    "y_true"
+  ],
+  "autogluon": {
+    "presets": "medium_quality",
+    "eval_metric": "log_loss",
+    "num_gpus": 0,
+    "time_limit_seconds_per_fit": 180,
+    "included_model_types": [
+      "GBM",
+      "XGB",
+      "CAT",
+      "RF",
+      "XT"
+    ],
+    "excluded_model_types_argument_supplied": false,
+    "family_seed_parameters": {
+      "GBM": {
+        "seed": 42
+      },
+      "XGB": {
+        "seed": 42
+      },
+      "CAT": {
+        "random_seed": 42
+      },
+      "RF": {
+        "random_state": 42
+      },
+      "XT": {
+        "random_state": 42
+      }
+    }
+  },
+  "logistic_regression": {
+    "numeric_features": [
+      "ADM_RATE",
+      "SAT_AVG",
+      "ACTCMMID",
+      "UGDS",
+      "UGNONDS",
+      "PPTUG_EF",
+      "UG25ABV",
+      "PCTPELL",
+      "PCTFLOAN",
+      "COSTT4_A",
+      "TUITIONFEE_IN",
+      "TUITIONFEE_OUT",
+      "reports_test_scores"
+    ],
+    "categorical_features": [
+      "OPENADMP",
+      "DISTANCEONLY",
+      "HIGHDEG",
+      "CONTROL",
+      "sector"
+    ],
+    "numeric_preprocessing": "median imputation then StandardScaler",
+    "categorical_preprocessing": "most_frequent imputation then OneHotEncoder(handle_unknown='ignore')",
+    "estimator": {
+      "penalty": "l2",
+      "C": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "random_state": 42
+    }
+  },
+  "oof_thresholds": {
+    "p_naive": 0.5,
+    "p_domain": 0.4978469908237457,
+    "p_logreg": 0.45294907889166575
+  },
+  "runtime_records": [],
+  "fold_runtime_note": "Fold runtimes were not persisted during the original training run; stage3_fold_runtime.csv is header-only and time-limit status is unknown.",
+  "time_limit_hit_any_fold": null
+}

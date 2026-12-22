@@ -36,7 +36,7 @@ install the local environment:
 
 ```bash
 uv venv --python 3.10 --managed-python .venv
-uv pip install --python .venv/bin/python -e '.[test,eda]'
+uv pip install --python .venv/bin/python -e '.[test,eda,model]'
 source .venv/bin/activate
 ```
 
@@ -102,10 +102,48 @@ colleges.
 The student-population figures are
 `figures/part3_student_population.png` (all-sector comparison) and
 `figures/part3_student_population_public_ccb.png` (public community colleges).
-The Phase 1 readiness decision is to pause before modeling until historically
-aligned baseline predictors from `MERGED2019_20_PP.csv` can be joined to the
-`C150_4` outcome cohort. Current student-population measures are later
-descriptive context, not valid baseline predictors for that outcome.
+Gate 1 is approved: the historical prediction-time scope contains 2,068
+institutions, and 1,856 have a reported 2025-26 `C150_4` outcome for the
+Fall 2019 / AY2019-20 cohort. The reconciliation separates 111 unmatched
+`UNITID`s from 101 matched rows with `C150_4=NA`; the 1,903-school current
+release frame remains a descriptive comparator only. Gate 2's historically
+timed feature table and cross-validation folds are frozen; Gate 3 aggregate
+evaluation is complete.
+
+The historical cohort map verifies `PCTPELL` as AY2018-19, but does not map
+`PCTPELL_DCS` or `PCTFLOAN_DCS`; both are `NA` for all 2,068 historical-scope
+rows. Those degree-seeking measures are not eligible baseline features unless
+an independent, time-aligned AY2018-19 source is verified.
+The current Part 2 proposal therefore uses the verified all-undergraduate
+`PCTPELL` measure in both model pipelines. Race/ethnicity shares and 2025-26
+`TRANS_4` are kept in a separate descriptive metadata table, not in the
+proposed predictors. The exact feature proposal and Naive/Domain-Aware diff are
+available in
+[`data/processed/part2_feature_allowlist_proposal.csv`](data/processed/part2_feature_allowlist_proposal.csv);
+the model table and CV folds are frozen following Gate 2 approval.
+
+## Part 2 modeling pipeline
+
+Rebuild the frozen Gate 2 artifacts and run the five-fold AutoML fit with
+`scorecard-gate2` and `scorecard-stage3`:
+
+```bash
+uv run --extra model scorecard-gate2
+uv run --extra model scorecard-stage3
+```
+
+The locked evaluation settings are in
+[`configs/part2_evaluation.json`](configs/part2_evaluation.json). Regenerate
+Gate 3 aggregate tables from the frozen
+[`oof_predictions.parquet`](data/processed/oof_predictions.parquet) without
+retraining by running `scorecard-stage3 --eval-only`. Its SHA-256 is
+`68a175dafe779f69609ad9074f613043a91be8c9739746dd776d782cc7597f5b`.
+The locked AutoGluon 1.6.4 stack includes `GBM`, `XGB`, `CAT`, `RF`, and `XT`;
+FastAI is excluded after its CPU smoke fit failed on an internal
+`fasttransform`/`fastcore` API mismatch. Fold runtimes were not persisted during
+the original training run, so `stage3_fold_runtime.csv` is empty and time-limit
+status is unknown. Gate 3 reports aggregate findings only; school-level error
+profiles remain for Part 3.
 
 ## Post series
 

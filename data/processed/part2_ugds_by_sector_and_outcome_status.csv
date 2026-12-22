@@ -1,0 +1,13 @@
+historical_sector,outcome_status,n,UGDS_positive_n,UGDS_zero_n,UGDS_missing_n,UGDS_negative_n,UGDS_missing_raw_tokens
+core_four_year,outcome_reported,1664,1664,0,0,0,
+core_four_year,unmatched_UNITID,96,96,0,0,0,
+core_four_year,C150_4_unreported,88,87,0,1,0,NA=1
+public_associate,outcome_reported,106,106,0,0,0,
+public_associate,unmatched_UNITID,0,0,0,0,0,
+public_associate,C150_4_unreported,2,2,0,0,0,
+private_associate,outcome_reported,86,86,0,0,0,
+private_associate,unmatched_UNITID,15,15,0,0,0,
+private_associate,C150_4_unreported,11,11,0,0,0,
+TOTAL,outcome_reported,1856,1856,0,0,0,
+TOTAL,unmatched_UNITID,111,111,0,0,0,
+TOTAL,C150_4_unreported,101,100,0,1,0,NA=1

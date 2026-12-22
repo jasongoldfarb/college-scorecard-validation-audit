@@ -1,0 +1,158 @@
+UNITID,INSTNM,comparison_status,historical_sector,current_release_sector,historical_PREDDEG_AY2018_19,historical_HIGHDEG_AY2018_19,historical_CONTROL_2019_20,historical_MAIN_2019_20,UGDS_Fall_2019,current_PREDDEG_AY2024_25,current_HIGHDEG_AY2024_25,current_CONTROL_2025_26,current_MAIN_2025_26,current_CURROPER_PEPS_snapshot,C150_4_2019_20_cohort,reason
+106467,Arkansas Tech University,historical_evaluable_only,core_four_year,other_or_unclassified,3,4,1,1,7930,1,4,1,1,1,0.4507,current_sector_not_selected
+110219,Bryan University,historical_evaluable_only,private_associate,other_or_unclassified,2,4,3,1,1115,1,4,3,1,1,0.3462,current_sector_not_selected
+112570,California College of ASU,historical_evaluable_only,core_four_year,core_four_year,3,3,2,1,870,3,3,2,1,0,0.3375,current_CURROPER_not_1
+114716,Foothill College,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,13263,1,3,1,1,1,0.6086,current_sector_not_selected
+120838,Pacific States University,historical_evaluable_only,core_four_year,core_four_year,3,4,2,1,3,3,4,2,1,0,1,current_CURROPER_not_1
+121886,Rio Hondo College,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,17545,1,3,1,1,1,0.2313,current_sector_not_selected
+125471,West Los Angeles College,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,11034,1,3,1,1,1,0.2478,current_sector_not_selected
+127556,Colorado Mesa University,historical_evaluable_only,core_four_year,other_or_unclassified,3,4,1,1,8260,1,4,1,1,1,0.4322,current_sector_not_selected
+132851,College of Central Florida,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,5477,1,3,1,1,1,0.4319,current_sector_not_selected
+133021,Chipola College,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,1362,1,3,1,1,1,0.5877,current_sector_not_selected
+135160,Florida Gateway College,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,2458,1,3,1,1,1,0.4792,current_sector_not_selected
+135717,Miami Dade College,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,46478,1,3,1,1,1,0.4675,current_sector_not_selected
+138187,Valencia College,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,39142,1,3,1,1,1,0.4951,current_sector_not_selected
+142522,Brigham Young University-Idaho,historical_evaluable_only,core_four_year,other_or_unclassified,3,3,2,1,38672,1,3,2,1,1,0.5217,current_sector_not_selected
+151306,University of Southern Indiana,historical_evaluable_only,core_four_year,other_or_unclassified,3,4,1,1,7029,1,4,1,1,1,0.517,current_sector_not_selected
+152637,Vincennes University,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,5424,1,3,1,1,1,0.3815,current_sector_not_selected
+153302,Emmaus Bible College,historical_evaluable_only,core_four_year,other_or_unclassified,3,3,2,1,203,1,3,2,1,1,0.6731,current_sector_not_selected
+164492,Anna Maria College,historical_evaluable_only,core_four_year,core_four_year,3,4,2,1,1107,3,4,2,1,0,0.4572,current_CURROPER_not_1
+164872,Boston Architectural College,historical_evaluable_only,core_four_year,other_or_unclassified,3,4,2,1,306,1,4,2,1,1,0.3684,current_sector_not_selected
+165884,Benjamin Franklin Cummings Institute of Technology,historical_evaluable_only,private_associate,other_or_unclassified,2,3,2,1,525,1,3,2,1,1,0.3065,current_sector_not_selected
+167792,Simon's Rock at Bard College,historical_evaluable_only,private_associate,private_associate,2,3,2,1,392,2,3,2,0,1,0.5906,current_MAIN_not_1
+170240,Henry Ford College,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,10044,1,3,1,1,1,0.1692,current_sector_not_selected
+172264,Siena Heights University,historical_evaluable_only,core_four_year,core_four_year,3,4,2,1,1974,3,4,2,1,0,0.589,current_CURROPER_not_1
+175014,Rasmussen University-Minnesota,historical_evaluable_only,private_associate,other_or_unclassified,2,4,3,1,3888,1,4,3,1,1,0.4198,current_sector_not_selected
+178891,Ranken Technical College,historical_evaluable_only,private_associate,other_or_unclassified,2,3,2,1,1792,1,3,2,1,1,0.474,current_sector_not_selected
+181543,Summit Christian College,historical_evaluable_only,core_four_year,other_or_unclassified,3,3,2,1,21,2,2,2,1,1,0.6,current_sector_not_selected
+182500,Truckee Meadows Community College,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,7490,1,3,1,1,1,0.3029,current_sector_not_selected
+183257,University of New Hampshire College of Professional Studies Online,historical_evaluable_only,core_four_year,core_four_year,3,4,1,1,1627,3,4,1,0,1,0.1957,current_MAIN_not_1
+183822,Bloomfield College of Montclair State University,historical_evaluable_only,core_four_year,core_four_year,3,4,2,1,1609,3,3,1,0,1,0.36,current_MAIN_not_1
+199582,Saint Augustine's University,historical_evaluable_only,core_four_year,core_four_year,3,3,2,1,899,3,4,2,1,0,0.1597,current_CURROPER_not_1
+203757,Lourdes University,historical_evaluable_only,core_four_year,core_four_year,3,4,2,1,1029,3,4,2,1,0,0.3902,current_CURROPER_not_1
+211477,Central Penn College,historical_evaluable_only,core_four_year,other_or_unclassified,3,4,3,1,1025,1,4,3,1,1,0.5294,current_sector_not_selected
+216542,University of Valley Forge,historical_evaluable_only,core_four_year,core_four_year,3,4,2,1,504,3,4,2,1,0,0.3925,current_CURROPER_not_1
+217040,Yeshivath Beth Moshe,historical_evaluable_only,core_four_year,other_or_unclassified,3,3,2,1,40,2,2,2,1,1,0.8,current_sector_not_selected
+217606,Northpoint Bible College,historical_evaluable_only,core_four_year,core_four_year,3,4,2,1,284,3,4,2,1,0,0.1667,current_CURROPER_not_1
+226806,Midland College,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,3097,1,3,1,1,1,0.2948,current_sector_not_selected
+230171,Utah Tech University,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,8093,1,4,1,1,1,0.3827,current_sector_not_selected
+230366,Eagle Gate College-Murray,historical_evaluable_only,core_four_year,other_or_unclassified,3,3,3,1,221,1,4,3,1,1,0.5,current_sector_not_selected
+232016,Centura College-Chesapeake,historical_evaluable_only,private_associate,other_or_unclassified,2,3,3,1,107,1,3,3,1,1,0.7059,current_sector_not_selected
+236504,South Seattle College,historical_evaluable_only,public_associate,other_or_unclassified,2,3,1,1,2031,1,3,1,1,1,0.3321,current_sector_not_selected
+240392,Herzing University-Madison,historical_evaluable_only,core_four_year,other_or_unclassified,3,4,2,1,1493,1,4,2,1,1,0.2889,current_sector_not_selected
+241377,Caribbean University-Bayamon,historical_evaluable_only,core_four_year,other_or_unclassified,3,4,2,1,676,1,4,2,1,1,0.6027,current_sector_not_selected
+241517,CEM College-San Juan,historical_evaluable_only,private_associate,other_or_unclassified,2,3,3,1,342,1,3,3,1,1,0.8605,current_sector_not_selected
+242112,Huertas College,historical_evaluable_only,private_associate,other_or_unclassified,2,3,3,1,651,1,3,3,1,1,0.5435,current_sector_not_selected
+242121,Humacao Community College,historical_evaluable_only,private_associate,other_or_unclassified,2,3,2,1,411,1,3,2,1,1,0.7662,current_sector_not_selected
+242972,NUC University,historical_evaluable_only,core_four_year,other_or_unclassified,3,4,3,1,11224,1,4,3,1,1,0.5223,current_sector_not_selected
+243568,Universidad Central Del Caribe,historical_evaluable_only,core_four_year,other_or_unclassified,3,4,2,1,126,1,4,2,1,1,0.35,current_sector_not_selected
+442356,Saint Joseph's University - Lancaster,historical_evaluable_only,private_associate,private_associate,2,4,2,1,1564,2,4,2,0,1,0.587,current_MAIN_not_1
+455770,Providence Christian College,historical_evaluable_only,core_four_year,core_four_year,3,3,2,1,151,3,3,2,1,0,0.2286,current_CURROPER_not_1
+458113,Ascent College,historical_evaluable_only,core_four_year,other_or_unclassified,3,3,2,1,28,1,3,2,1,1,0.3333,current_sector_not_selected
+482477,DeVry University-Illinois,historical_evaluable_only,core_four_year,other_or_unclassified,3,4,3,1,13965,1,4,3,1,1,0.401,current_sector_not_selected
+486239,San Ignacio University,historical_evaluable_only,private_associate,other_or_unclassified,2,4,3,1,75,1,4,3,1,1,0.7692,current_sector_not_selected
+489779,Purdue University Global,historical_evaluable_only,core_four_year,other_or_unclassified,3,4,1,1,28106,1,4,1,1,1,0.375,current_sector_not_selected
+491525,Union Bible College,historical_evaluable_only,core_four_year,other_or_unclassified,3,3,2,1,56,1,3,2,1,1,0.5333,current_sector_not_selected
+493512,San Diego Global Knowledge University,historical_evaluable_only,core_four_year,other_or_unclassified,3,4,3,1,77,1,4,3,1,1,0.5,current_sector_not_selected
+104090,Brookline College-Phoenix,current_descriptive_only,other_or_unclassified,private_associate,1,4,3,1,1437,2,4,3,1,1,0.6105,historical_sector_not_selected
+105534,Pima Medical Institute-Tucson,current_descriptive_only,other_or_unclassified,private_associate,1,3,3,1,1931,2,4,3,1,1,0.5438,historical_sector_not_selected
+111045,Haven University,current_descriptive_only,other_or_unclassified,core_four_year,4,4,2,1,18,3,4,2,1,1,1,historical_sector_not_selected
+111638,Casa Loma College-Los Angeles,current_descriptive_only,other_or_unclassified,private_associate,2,2,2,1,162,2,3,2,1,1,0.4444,historical_sector_not_selected
+113111,Crafton Hills College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,5809,2,3,1,1,1,0.3354,historical_sector_not_selected
+115010,Glendale Career College,current_descriptive_only,other_or_unclassified,private_associate,1,2,3,1,611,2,3,3,1,1,0.4247,historical_sector_not_selected
+122977,Santa Monica College,current_descriptive_only,other_or_unclassified,public_associate,1,3,1,1,25492,2,3,1,1,1,0.2294,historical_sector_not_selected
+127820,Pikes Peak State College,current_descriptive_only,other_or_unclassified,public_associate,1,2,1,1,10633,2,3,1,1,1,0.2257,historical_sector_not_selected
+133960,The College of the Florida Keys,current_descriptive_only,other_or_unclassified,public_associate,1,3,1,1,837,2,3,1,1,1,0.3203,historical_sector_not_selected
+136455,PENSACOLA CHRISTIAN COLLEGE,current_descriptive_only,,core_four_year,,,,,,3,4,2,1,1,0.5778,no_historical_UNITID_match
+137315,South Florida State College,current_descriptive_only,other_or_unclassified,public_associate,1,3,1,1,2053,2,3,1,1,1,0.5194,historical_sector_not_selected
+142559,College of Southern Idaho,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,3455,2,3,1,1,1,0.3102,historical_sector_not_selected
+157021,American National University-Louisville,current_descriptive_only,other_or_unclassified,private_associate,1,2,3,1,208,2,4,3,1,1,0.8,historical_sector_not_selected
+160995,Beal University,current_descriptive_only,other_or_unclassified,private_associate,2,2,3,1,390,2,4,3,1,1,0.2941,historical_sector_not_selected
+167525,Quincy College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,2876,2,3,1,1,1,0.1681,historical_sector_not_selected
+174507,Northwestern Health Sciences University,current_descriptive_only,other_or_unclassified,private_associate,1,4,2,1,173,2,4,2,1,1,0.5,historical_sector_not_selected
+177472,Ozarks Technical Community College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,9575,2,3,1,1,1,0.34,historical_sector_not_selected
+180054,Blackfeet Community College,current_descriptive_only,other_or_unclassified,private_associate,2,2,2,1,366,2,3,2,1,1,0.1379,historical_sector_not_selected
+180203,Aaniiih Nakoda College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,131,2,3,1,1,1,0.3448,historical_sector_not_selected
+182148,Las Vegas College,current_descriptive_only,other_or_unclassified,private_associate,2,2,3,1,172,2,3,3,1,1,0.7102,historical_sector_not_selected
+183488,Eastwick College-Hackensack,current_descriptive_only,other_or_unclassified,private_associate,1,2,3,1,441,2,3,3,1,1,0.5591,historical_sector_not_selected
+201672,Central Ohio Technical College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,2049,2,3,1,1,1,0.2366,historical_sector_not_selected
+203881,Marion Technical College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,1554,2,3,1,1,1,0.3,historical_sector_not_selected
+204255,Zane State College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,986,2,3,1,1,1,0.4713,historical_sector_not_selected
+204422,North Central State College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,1724,2,3,1,1,1,0.2681,historical_sector_not_selected
+205054,Professional Skills Institute,current_descriptive_only,other_or_unclassified,private_associate,1,2,3,1,355,2,3,3,1,1,0.2105,historical_sector_not_selected
+206446,Washington State College of Ohio,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,943,2,3,1,1,1,0.3719,historical_sector_not_selected
+207236,Murray State College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,1481,2,3,1,1,1,0.3092,historical_sector_not_selected
+207254,Spartan College of Aeronautics and Technology,current_descriptive_only,other_or_unclassified,private_associate,1,3,3,1,673,2,3,3,1,1,0.5723,historical_sector_not_selected
+208390,Chemeketa Community College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,8059,2,3,1,1,1,0.1942,historical_sector_not_selected
+218821,Spartanburg Methodist College,current_descriptive_only,other_or_unclassified,private_associate,2,2,2,1,932,2,3,2,1,1,0.4381,historical_sector_not_selected
+219408,Sisseton Wahpeton College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,115,2,3,1,1,1,0.1136,historical_sector_not_selected
+222992,Austin Community College District,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,29961,2,3,1,1,1,0.1909,historical_sector_not_selected
+224350,Del Mar College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,11394,2,3,1,1,1,0.1479,historical_sector_not_selected
+224615,Dallas College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,8049,2,3,1,1,1,0.2412,historical_sector_not_selected
+225308,Trinity Valley Community College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,6233,2,3,1,1,1,0.2644,historical_sector_not_selected
+225423,Houston City College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,55990,2,3,1,1,1,0.1735,historical_sector_not_selected
+226134,Laredo College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,9728,2,3,1,1,1,0.3637,historical_sector_not_selected
+226408,College of the Mainland,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,3118,2,3,1,1,1,0.3056,historical_sector_not_selected
+227146,Navarro College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,8173,2,3,1,1,1,0.2523,historical_sector_not_selected
+227182,Lone Star College System,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,55219,2,3,1,1,1,0.1932,historical_sector_not_selected
+227304,Odessa College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,4921,2,3,1,1,1,0.3909,historical_sector_not_selected
+227924,San Antonio College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,16389,2,3,1,1,1,0.2169,historical_sector_not_selected
+227979,San Jacinto Community College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,25285,2,3,1,1,1,0.29,historical_sector_not_selected
+229799,Weatherford College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,5837,2,3,1,1,1,0.1459,historical_sector_not_selected
+232797,American National University,current_descriptive_only,other_or_unclassified,private_associate,1,4,3,1,741,2,4,3,1,1,0.2807,historical_sector_not_selected
+233408,Riverside College of Health Sciences,current_descriptive_only,other_or_unclassified,private_associate,2,2,2,1,305,2,3,2,1,1,0.75,historical_sector_not_selected
+234711,Big Bend Community College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,1606,2,3,1,1,1,0.3515,historical_sector_not_selected
+235103,Edmonds College,current_descriptive_only,other_or_unclassified,public_associate,1,3,1,1,3354,2,3,1,1,1,0.2283,historical_sector_not_selected
+235149,Everett Community College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,5497,2,3,1,1,1,0.3537,historical_sector_not_selected
+235334,Grays Harbor College,current_descriptive_only,other_or_unclassified,public_associate,1,3,1,1,1311,2,3,1,1,1,0.3433,historical_sector_not_selected
+235750,Lower Columbia College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,1509,2,3,1,1,1,0.2174,historical_sector_not_selected
+236692,Spokane Community College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,5411,2,3,1,1,1,0.3294,historical_sector_not_selected
+236887,Walla Walla Community College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,2331,2,3,1,1,1,0.3842,historical_sector_not_selected
+237996,West Virginia Junior College-Morgantown,current_descriptive_only,other_or_unclassified,private_associate,2,2,3,1,567,2,3,3,1,1,0.7681,historical_sector_not_selected
+240514,Central Wyoming College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,979,2,3,1,1,1,0.4049,historical_sector_not_selected
+240620,Laramie County Community College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,2713,2,3,1,1,1,0.3673,historical_sector_not_selected
+240657,Northwest College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,991,2,3,1,1,1,0.4126,historical_sector_not_selected
+240693,Western Wyoming Community College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,1543,2,3,1,1,1,0.3333,historical_sector_not_selected
+243638,College of Micronesia-FSM,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,1900,2,3,1,1,1,0.2168,historical_sector_not_selected
+246354,Palo Alto College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,7716,2,3,1,1,1,0.2605,historical_sector_not_selected
+247834,Collin County Community College District,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,25783,2,3,1,1,1,0.2103,historical_sector_not_selected
+260372,Lac Courte Oreilles Ojibwe University,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,296,2,4,1,1,1,1,historical_sector_not_selected
+380368,Fond du Lac Tribal and Community College,current_descriptive_only,other_or_unclassified,public_associate,2,2,1,1,570,2,3,1,1,1,0.2321,historical_sector_not_selected
+407610,Pacific Bible College,current_descriptive_only,other_or_unclassified,core_four_year,2,2,2,1,38,3,3,2,1,1,0,historical_sector_not_selected
+421708,Arizona College of Nursing-Tempe,current_descriptive_only,other_or_unclassified,core_four_year,1,2,3,1,479,3,3,3,1,1,0.8333,historical_sector_not_selected
+428170,Southeastern College-Boynton Beach,current_descriptive_only,other_or_unclassified,private_associate,1,2,3,1,714,2,3,3,1,1,0.8376,historical_sector_not_selected
+439367,CBD College,current_descriptive_only,other_or_unclassified,private_associate,2,2,2,1,788,2,3,2,1,1,0.7237,historical_sector_not_selected
+439871,PCI College,current_descriptive_only,other_or_unclassified,private_associate,2,2,3,1,114,2,3,3,1,1,0.6923,historical_sector_not_selected
+441229,Smith Chason College,current_descriptive_only,other_or_unclassified,private_associate,2,2,3,1,708,2,3,3,1,1,0.6813,historical_sector_not_selected
+442426,St Louis College of Health Careers-Fenton,current_descriptive_only,other_or_unclassified,private_associate,1,3,3,0,470,2,4,3,1,1,0.3846,historical_MAIN_not_1
+443650,Miller-Motte College-Chattanooga,current_descriptive_only,other_or_unclassified,private_associate,1,2,3,0,448,2,3,3,1,1,0.5071,historical_MAIN_not_1
+447713,California Career College,current_descriptive_only,other_or_unclassified,private_associate,2,2,3,1,117,2,3,3,1,1,1,historical_sector_not_selected
+449384,Gnomon,current_descriptive_only,other_or_unclassified,core_four_year,1,3,3,1,209,3,3,3,1,1,0.9,historical_sector_not_selected
+451103,Miami Regional University,current_descriptive_only,other_or_unclassified,private_associate,1,4,3,1,314,2,4,3,1,1,0.9306,historical_sector_not_selected
+454786,Laurus College,current_descriptive_only,other_or_unclassified,private_associate,2,2,3,1,878,2,3,3,1,1,0.3324,historical_sector_not_selected
+454865,Cambridge College of Healthcare & Technology,current_descriptive_only,other_or_unclassified,private_associate,2,2,3,1,564,2,3,3,1,1,0.5517,historical_sector_not_selected
+461148,New York Film Academy,current_descriptive_only,other_or_unclassified,core_four_year,1,4,3,1,1312,3,4,3,1,1,0.51,historical_sector_not_selected
+461263,American Medical Sciences Center,current_descriptive_only,other_or_unclassified,core_four_year,1,2,3,1,64,3,3,3,1,1,1,historical_sector_not_selected
+483595,Ana G. Mendez University,current_descriptive_only,other_or_unclassified,core_four_year,4,4,2,1,515,3,4,2,1,1,0.1333,historical_sector_not_selected
+485519,Lionel University,current_descriptive_only,other_or_unclassified,core_four_year,2,2,3,1,379,3,4,3,1,1,1,historical_sector_not_selected
+486053,Bethlehem College & Seminary,current_descriptive_only,,core_four_year,,,,,,3,4,2,1,1,0.5909,no_historical_UNITID_match
+486257,Valor Christian College,current_descriptive_only,other_or_unclassified,private_associate,2,2,2,1,316,2,3,2,1,1,0.3824,historical_sector_not_selected
+487861,Felbry College,current_descriptive_only,other_or_unclassified,private_associate,1,2,3,1,276,2,3,3,1,1,0.2857,historical_sector_not_selected
+490203,Bolivar Technical College,current_descriptive_only,other_or_unclassified,private_associate,1,2,2,1,130,2,3,2,1,1,1,historical_sector_not_selected
+491613,Yeshiva Gedolah Tiferes Boruch,current_descriptive_only,other_or_unclassified,core_four_year,2,0,2,1,65,3,3,2,1,1,0,historical_sector_not_selected
+491622,Yeshiva Chemdas Hatorah,current_descriptive_only,other_or_unclassified,private_associate,2,2,2,1,71,2,3,2,1,1,0.6087,historical_sector_not_selected
+491914,Yeshiva Gedola Tiferes Yerachmiel,current_descriptive_only,other_or_unclassified,private_associate,2,2,2,1,135,2,3,2,1,1,0.8947,historical_sector_not_selected
+493594,Yeshiva of Ocean,current_descriptive_only,other_or_unclassified,core_four_year,2,2,2,1,40,3,3,2,1,1,0.4286,historical_sector_not_selected
+493707,Yeshiva Gedolah of Woodlake Village,current_descriptive_only,other_or_unclassified,private_associate,2,2,2,1,65,2,3,2,1,1,0.5714,historical_sector_not_selected
+493974,College of Athens,current_descriptive_only,,private_associate,,,,,,2,4,2,1,1,0,no_historical_UNITID_match
+495031,Bais Medrash of Dexter Park,current_descriptive_only,,core_four_year,,,,,,3,3,2,1,1,0.4,no_historical_UNITID_match
+495059,Oak Valley College,current_descriptive_only,,core_four_year,,,,,,3,3,2,1,1,0.5185,no_historical_UNITID_match
+495280,Indian Bible College,current_descriptive_only,,private_associate,,,,,,2,3,2,1,1,1,no_historical_UNITID_match
+497213,Great Northern University,current_descriptive_only,,core_four_year,,,,,,3,3,2,1,1,0.5,no_historical_UNITID_match
+498562,Commonwealth University of Pennsylvania,current_descriptive_only,,core_four_year,,,,,,3,4,1,1,1,0.5388,no_historical_UNITID_match
+498571,Pennsylvania Western University,current_descriptive_only,,core_four_year,,,,,,3,4,1,1,1,0.5137,no_historical_UNITID_match
+498809,Yeshiva of Kasho,current_descriptive_only,,core_four_year,,,,,,3,3,2,1,1,0.1636,no_historical_UNITID_match
+498906,Yeshivas Sanz Klauzenburg,current_descriptive_only,,core_four_year,,,,,,3,3,2,1,1,0.4,no_historical_UNITID_match
+498924,URBE University,current_descriptive_only,,core_four_year,,,,,,3,4,3,1,1,0.1429,no_historical_UNITID_match
+499875,Mosdos Yaakov V'Yisroel,current_descriptive_only,,private_associate,,,,,,2,3,2,1,1,0.3788,no_historical_UNITID_match
+500810,Bet Midrash Ohel Torah,current_descriptive_only,,private_associate,,,,,,2,3,2,1,1,0.5,no_historical_UNITID_match
