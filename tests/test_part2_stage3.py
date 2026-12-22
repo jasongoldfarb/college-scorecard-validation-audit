@@ -15,6 +15,7 @@ from scorecard_audit.part2_stage3 import (
     _decile_lift,
     _logistic_pipeline,
     _metric_values,
+    _rank_sensitivity,
     select_matched_thresholds,
 )
 import scorecard_audit.part2_stage3 as stage3
@@ -64,6 +65,7 @@ def test_matched_threshold_includes_all_boundary_ties() -> None:
     assert domain["boundary_tie_count"] == 2
     assert logreg["realized_flag_count"] == 2
     assert logreg["deviation_from_k"] == 0
+    assert logreg["boundary_tie_count"] == 0
 
 
 def test_metric_summary_retains_raw_fpr_and_fnr_counts() -> None:
@@ -210,3 +212,87 @@ def test_bootstrap_is_stratified_and_returns_paired_intervals() -> None:
     assert set(differences["model_key"]) == {"p_domain", "p_logreg"}
     assert differences["same_sampled_unitids_across_models"].all()
     assert np.isfinite(intervals[["ci_lower", "ci_upper"]]).all().all()
+
+
+@pytest.mark.parametrize("model_key", MODEL_COLUMNS)
+@pytest.mark.parametrize("bad_value", [np.nan, np.inf, -np.inf])
+def test_matched_threshold_rejects_non_finite_scores(
+    model_key: str,
+    bad_value: float,
+) -> None:
+    oof = pd.DataFrame(
+        {
+            "p_naive": [0.8, 0.7, 0.4, 0.2],
+            "p_domain": [0.9, 0.6, 0.3, 0.1],
+            "p_logreg": [0.9, 0.8, 0.4, 0.1],
+        }
+    )
+    oof.loc[1, model_key] = bad_value
+
+    with pytest.raises(ValueError, match="non-finite"):
+        select_matched_thresholds(oof)
+
+
+def test_rank_sensitivity_computes_top_and_bottom_segments_across_scopes() -> None:
+    oof = pd.DataFrame(
+        {
+            "UNITID": [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120],
+            "sector": (
+                ["core four-year"] * 6
+                + ["public associate-predominant"] * 3
+                + ["private associate-predominant"] * 3
+            ),
+            "y_true": [1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0],
+            "p_naive": [0.9, 0.8, 0.8, 0.3, 0.2, 0.1, 0.9, 0.5, 0.1, 0.8, 0.6, 0.2],
+            "p_domain": [0.95, 0.85, 0.75, 0.45, 0.25, 0.05, 0.9, 0.5, 0.1, 0.8, 0.6, 0.2],
+            "p_logreg": [0.91, 0.81, 0.71, 0.41, 0.21, 0.11, 0.9, 0.5, 0.1, 0.8, 0.6, 0.2],
+        }
+    )
+
+    result = _rank_sensitivity(oof)
+
+    assert len(result) == 4 * 3 * 4
+    assert set(result["scope"]) == {
+        "overall",
+        "core four-year",
+        "public associate-predominant",
+        "private associate-predominant",
+    }
+    assert set(result["rank_segment"]) == {
+        "top_risk_quartile",
+        "top_risk_third",
+        "bottom_risk_quartile",
+        "bottom_risk_third",
+    }
+
+    core_naive = result.loc[
+        result["scope"].eq("core four-year") & result["model_key"].eq("p_naive")
+    ].set_index("rank_segment")
+    # core four-year has n=6, total_positives=3; ties at 0.8 break by UNITID ascending (20 before 30)
+    assert core_naive.loc["top_risk_quartile", "selected_n"] == 2
+    assert core_naive.loc["top_risk_quartile", "positive_n"] == 2
+    assert core_naive.loc["top_risk_quartile", "positive_rate"] == 1.0
+    assert core_naive.loc["top_risk_quartile", "captured_positive_fraction"] == pytest.approx(2 / 3)
+    assert core_naive.loc["top_risk_third", "selected_n"] == 2
+    assert core_naive.loc["bottom_risk_quartile", "selected_n"] == 2
+    assert core_naive.loc["bottom_risk_quartile", "positive_n"] == 1
+    assert core_naive.loc["bottom_risk_quartile", "positive_rate"] == pytest.approx(0.5)
+    assert pd.isna(core_naive.loc["bottom_risk_quartile", "captured_positive_fraction"])
+    assert pd.isna(core_naive.loc["bottom_risk_third", "captured_positive_fraction"])
+
+
+def test_rank_sensitivity_handles_zero_positive_scope() -> None:
+    oof = _small_oof()
+    oof.loc[oof["sector"].eq("private associate-predominant"), "y_true"] = 0
+
+    result = _rank_sensitivity(oof)
+    zero_pos_rows = result.loc[result["scope"].eq("private associate-predominant")]
+
+    assert len(zero_pos_rows) == 12
+    assert zero_pos_rows["positive_n"].eq(0).all()
+    assert zero_pos_rows["positive_rate"].eq(0.0).all()
+    assert zero_pos_rows["captured_positive_fraction"].isna().all()
+    overall_top = result.loc[
+        result["scope"].eq("overall") & result["rank_segment"].str.startswith("top")
+    ]
+    assert overall_top["captured_positive_fraction"].notna().all()

@@ -300,6 +300,10 @@ def run_oof_predictions(
 
 def select_matched_thresholds(oof: pd.DataFrame) -> tuple[dict[str, float], pd.DataFrame]:
     """Select kth-largest comparison thresholds, including all boundary ties."""
+    for model_key in MODEL_COLUMNS:
+        scores = oof[model_key].to_numpy(dtype="float64")
+        if not np.isfinite(scores).all():
+            raise ValueError(f"OOF predictions contain non-finite scores in {model_key}")
     naive_scores = oof["p_naive"].to_numpy(dtype="float64")
     target_count = int((naive_scores >= PRIMARY_THRESHOLD).sum())
     if target_count < 1:
@@ -313,7 +317,8 @@ def select_matched_thresholds(oof: pd.DataFrame) -> tuple[dict[str, float], pd.D
         else:
             threshold = float(np.partition(scores, len(scores) - target_count)[len(scores) - target_count])
         realized_count = int((scores >= threshold).sum())
-        tie_count = int((scores == threshold).sum())
+        at_threshold_count = int((scores == threshold).sum())
+        tie_count = at_threshold_count if at_threshold_count > 1 else 0
         thresholds[model_key] = threshold
         rows.append(
             {
@@ -579,6 +584,7 @@ def _rank_sensitivity(oof: pd.DataFrame) -> pd.DataFrame:
     for scope, indices in _scope_indices(oof).items():
         group = oof.iloc[indices].sort_values("UNITID", kind="stable").reset_index(drop=True)
         n = len(group)
+        total_positives = int(group["y_true"].sum())
         for model_key in MODEL_COLUMNS:
             ordered = group.sort_values(
                 [model_key, "UNITID"],
@@ -600,8 +606,8 @@ def _rank_sensitivity(oof: pd.DataFrame) -> pd.DataFrame:
                         "positive_n": positive_n,
                         "positive_rate": float(selected["y_true"].mean()),
                         "captured_positive_fraction": (
-                            positive_n / int(group["y_true"].sum())
-                            if label.startswith("top")
+                            positive_n / total_positives
+                            if label.startswith("top") and total_positives > 0
                             else None
                         ),
                         "tie_handling": "stable UNITID ordering for rank summaries",
