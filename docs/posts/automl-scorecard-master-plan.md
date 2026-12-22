@@ -240,8 +240,9 @@ or retrain models.
      public CCBs fall below 50% before modeling. Use the pooled
      associate/certificate subcohort context and descriptive transfer-out
      information to explain why this outcome alone is incomplete.
-  2. Profile one or two missed institutions from the frozen OOF file as
-     illustrations of model blind spots, not representative or causal evidence.
+  2. Profile anonymized institutional archetypes and distributional error slices
+     from the frozen OOF file as illustrations of model blind spots (keeping
+     individual schools unnamed), not representative or causal evidence.
   3. Give practitioners pre-modeling audit questions and higher-ed leaders
      governance questions for reviewing risk lists.
 - Pull `TRANS_4` from the 2025-26 release strictly as descriptive metadata in
