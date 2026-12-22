@@ -136,14 +136,37 @@ The locked evaluation settings are in
 [`configs/part2_evaluation.json`](configs/part2_evaluation.json). Regenerate
 Gate 3 aggregate tables from the frozen
 [`oof_predictions.parquet`](data/processed/oof_predictions.parquet) without
-retraining by running `scorecard-stage3 --eval-only`. Its SHA-256 is
+retraining by running `scorecard-stage3 --eval-only` (metadata logging still
+requires `autogluon.tabular` from the `model` extra). Its SHA-256 is
 `68a175dafe779f69609ad9074f613043a91be8c9739746dd776d782cc7597f5b`.
 The locked AutoGluon 1.6.4 stack includes `GBM`, `XGB`, `CAT`, `RF`, and `XT`;
 FastAI is excluded after its CPU smoke fit failed on an internal
 `fasttransform`/`fastcore` API mismatch. Fold runtimes were not persisted during
 the original training run, so `stage3_fold_runtime.csv` is empty and time-limit
-status is unknown. Gate 3 reports aggregate findings only; school-level error
-profiles remain for Part 3.
+status is unknown. `stage3_matched_thresholds.csv` logs the matched-flag-rate
+thresholds, realized flag counts, deviations from the Naive `p >= 0.50` count,
+and boundary tie counts. `stage3_rank_sensitivity.csv` reports top- and
+bottom-predicted-risk quartiles and thirds across the overall cohort and all
+three sector scopes against the fixed `C150_4 < 0.50` outcome (with
+`captured_positive_fraction` populated for top-risk segments and omitted for
+bottom-risk segments).
+Gate 3 reports aggregate findings only; a post-wall sanity check confirmed no
+join or coding bugs, and Part 3 uses distributional slices and anonymized
+institutional archetypes rather than named schools.
+
+## Part 3 error slices & carousels
+
+Generate the Part 3 aggregate tables (`post3_transfer_context.csv`,
+`post3_error_slices.csv`, `post3_model_disagreement.csv`, and
+`post3_archetypes.csv`) from the frozen Part 2 outputs without retraining:
+
+```bash
+scorecard-part3
+```
+
+Regenerate the two-slide LinkedIn carousel PDFs for Posts 2 and 3 from the
+frozen aggregate CSVs with `python -m scorecard_audit.part2_carousel` and
+`python -m scorecard_audit.part3_carousel`.
 
 ## Post series
 

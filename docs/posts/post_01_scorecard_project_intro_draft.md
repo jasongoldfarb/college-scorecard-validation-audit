@@ -12,7 +12,7 @@ AutoML can give me a useful first read on what the data can do. But if I haven't
 
 (Quick caveats: every number here is an institution-level aggregate, not a claim about individual students. Weighted rates are enrollment-weighted averages of institution-reported rates from the 2025-26 release; these are descriptive groups, and I'll define the final modeling cohort using historically verified 2019-20 fields.)
 
- Next, I'll build the 2019-20 baseline, lock the completion cutoff at 50% before comparing models, and ask one question: how does each model's miss rate vary by sector? Want to poke around the notebook? Links are in the first comment.
+While Part 1 explores the current 2025-26 release (n = 1,903), Parts 2 and 3 lock onto the frozen 2019-20 historical cohort (n = 1,856) so models are audited on observed 6-year graduation outcomes without temporal leakage. Next, I'll build the 2019-20 baseline, lock the completion cutoff at 50% before comparing models, and ask one question: how does each model's miss rate vary by sector? Want to poke around the notebook? Links are in the first comment.
 
 #DataScience #ModelValidation #MachineLearning #HigherEd #AutoML
 
