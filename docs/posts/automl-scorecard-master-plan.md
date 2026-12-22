@@ -14,7 +14,8 @@ of institutions less reliably than others?
 **Part 1: Setup → Part 2: Full Quantitative Audit → Part 3: The "So What?"**
 
 Part 2 contains the complete model-performance audit. Part 3 interprets the frozen
-results and missed-school examples; it does not split off more performance metrics
+results through distributional slices and anonymized institutional archetypes
+(keeping individual schools unnamed); it does not split off more performance metrics
 or retrain models.
 
 ## Links & Artifacts
@@ -85,7 +86,8 @@ or retrain models.
     with seed 42. Every `(sector, y_true)` cell appears in every fold, and the
     public associate-predominant `y_true=0` cell has exactly two schools per fold.
   - The separate [descriptive metadata table](../../data/processed/part2_descriptive_metadata.csv)
-    is keyed by `UNITID` and contains historical `INSTNM`, 2025-26 `TRANS_4`,
+    is keyed by `UNITID` and contains Scorecard `INSTNM` (back-propagated
+    updated names, including post-2019 renames/mergers), 2025-26 `TRANS_4`,
     and all 16 historical `UGDS_*` race/ethnicity and gender share fields.
     None of these metadata fields are model predictors.
   - Locked Stage 3 threshold, tie, bootstrap, fold, and model settings are in
@@ -138,18 +140,21 @@ or retrain models.
     let `k` be Naive AutoGluon's OOF count at `p >= 0.50`; select each comparison
     model's kth-largest OOF score and flag every score `>= t`. Include boundary
     ties, with no arbitrary tie-break; report `t`, realized count, deviation
-    from `k`, and number of scores equal to the threshold.
+    from `k`, and boundary tie count (`0` when the threshold score is unique;
+    otherwise the count of scores tied at `t`).
   - Save and hash `oof_predictions.parquet` before generating aggregate metrics.
     The OOF table has no institution names. Gate 3 aggregate evaluation is
     complete: overall/sector performance, raw FPR/FNR counts, thresholds,
-    bootstrap intervals, calibration, decile lift, and rank sensitivity are
+    bootstrap intervals, calibration, decile lift, and predicted-risk
+    quartile/third triage (`stage3_rank_sensitivity.csv`) are
     recorded in `data/processed/stage3_*.csv`. The public associate-predominant
     FPR cell is 10/10; its percentile-bootstrap interval collapses to [1, 1].
     The LogisticRegression FNR cell is 0/96 and its interval collapses to [0, 0].
     Always show raw counts and denominators alongside these boundary-cell CIs.
     `stage3_fold_runtime.csv` is empty because fold runtimes were not persisted
-    during the original training run; time-limit status is unknown. Do not
-    inspect individual missed institutions until Part 3.
+    during the original training run; time-limit status is unknown. A
+    post-wall sanity check confirmed zero join or coding bugs; public posts,
+    charts, and write-ups keep individual institutions unnamed.
   - Reproduce with `uv run --extra model scorecard-stage3`; AutoGluon model
     directories are under the ignored `AutogluonModels/` path. Re-run the
     aggregate evaluation without fitting models with
@@ -160,8 +165,9 @@ or retrain models.
     folds completed and `oof_predictions.parquet` is frozen with 1,856 unique
     UNITIDs and finite probabilities from all three pipelines
     (SHA-256 `68a175dafe779f69609ad9074f613043a91be8c9739746dd776d782cc7597f5b`).
-    Gate 3 aggregate evaluation is complete from the frozen predictions; no
-    individual missed-school names have been inspected.
+    Gate 3 aggregate evaluation is complete from the frozen predictions, and
+    a post-wall sanity check verified zero join or coding bugs (individual
+    institutions remain unnamed in all public posts and artifacts).
 - Modeling and audit milestones:
   1. (Gate 1 complete) Verify field timing in `MERGED2019_20_PP.csv`. `CURROPER`
      is unmapped and missing in all 6,694 historical rows; its current value is a
