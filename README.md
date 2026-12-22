@@ -154,6 +154,20 @@ Gate 3 reports aggregate findings only; a post-wall sanity check confirmed no
 join or coding bugs, and Part 3 uses distributional slices and anonymized
 institutional archetypes rather than named schools.
 
+## Part 3 error slices & carousels
+
+Generate the Part 3 aggregate tables (`post3_transfer_context.csv`,
+`post3_error_slices.csv`, `post3_model_disagreement.csv`, and
+`post3_archetypes.csv`) from the frozen Part 2 outputs without retraining:
+
+```bash
+scorecard-part3
+```
+
+Regenerate the two-slide LinkedIn carousel PDFs for Posts 2 and 3 from the
+frozen aggregate CSVs with `python -m scorecard_audit.part2_carousel` and
+`python -m scorecard_audit.part3_carousel`.
+
 ## Post series
 
 See the [post series index](docs/posts/README.md).

@@ -20,7 +20,7 @@ Under a graduation-plus-transfer definition of student success, blanket-flagging
 
 **2. Who absorbs the false positives? (Slide 2)**
 Even outside the public CCB sector, false positives are not randomly distributed. Using Domain-Aware AutoGluon at `p >= 0.50`:
-* **AY2018-19 Pell share (`PCTPELL`):** From Q1 (`<= 25.7%`) to Q4 (`>= 47.7%`), the false positive rate jumps more than **15x**—from **4.6%** (`18/392`) to **72.0%** (`90/125`).
+* **AY2018-19 Pell share (`PCTPELL`):** From Q1 (`<= 25.7%`) to Q4 (`>= 47.7%`), the false positive rate jumps more than **15x**, from **4.6%** (`18/392`) to **72.0%** (`90/125`).
 * **Admissions policy (`OPENADMP`):** Open-admissions institutions (`n = 312`) face an **80.3%** false positive rate (`57/71`), compared to **15.6%** (`157/1,009`) for selective and other institutions (`n = 1,544`).
 
 **3. What the anonymized error archetypes reveal**
@@ -34,6 +34,6 @@ AutoML did not fail because the algorithms were weak. It failed because we asked
 When the target definition penalizes open-access and transfer-heavy schools, swapping models or tuning features just reproduces the same structural false positives. The highest-leverage work in applied ML still happens before `model.fit()`.
 
 ## First Comment (Repo Link)
-Full Part 3 aggregate tables (`post3_transfer_context.csv`, `post3_error_slices.csv`, `post3_model_disagreement.csv`, `post3_archetypes.csv`) and reproducible analysis code are in the repo here: `[GitHub link]`
+Full Part 3 aggregate tables (`post3_transfer_context.csv`, `post3_error_slices.csv`, `post3_model_disagreement.csv`, `post3_archetypes.csv`) and reproducible analysis code are in the repo here: https://github.com/jasongoldfarb/college-scorecard-validation-audit
 
 *(All numbers come from the frozen 1,856-institution historical modeling cohort; all reporting is strictly aggregated with no individual institutions named, and small cells with n < 5 are suppressed.)*

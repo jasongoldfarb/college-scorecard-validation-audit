@@ -279,7 +279,10 @@ or retrain models.
 - Prediction-time population (Gate 1 approved): 2,068 historically eligible
   institutions; 1,856 have a reported 2025-26 `C150_4` outcome, with 111
   unmatched `UNITID`s and 101 matched outcomes marked `NA`. The 2×3
-  outcome-by-sector table and reconciliation CSVs are in `data/processed/`.
+  outcome-by-sector counts are validated in `part2_gate2.py`
+  (`OUTCOME_SECTOR_COUNTS`), and the linked reconciliation bridges
+  (`part2_private_associate_unlabeled_reconciliation.csv` and
+  `part2_public_associate_136_to_106_bridge.csv`) are in `data/processed/`.
   The current-release 1,903-school frame is descriptive only.
 - Verified Part 1 contrasts (136 public CCBs vs. 1,658 core four-year,
   enrollment-weighted):
