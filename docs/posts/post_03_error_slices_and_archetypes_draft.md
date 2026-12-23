@@ -7,7 +7,7 @@ In Part 2, all three models flagged 10 out of 10 public associate-predominant co
 1. The "Transfer Portal" Blind Spot (Slide 1)
 Federal transfer-out rates do not track whether students graduate at their next school, so graduation plus transfer-out is an upper-bound sensitivity check, not a full completion rate. Still, once you stop counting transfers identically to dropouts:
 
-- Public associate-predominant colleges (106 schools): the share reaching at least 50% jumps from 9.4% to 58.5%, and the sector median rises from 35.0% to 53.9%. Beyond the 10 schools (9.4%) already above 50%—all 10 flagged—52 more schools (49.1%) flip above 50% once transfers count (median 39.7% completion, 19.8% transfer-out, 58.9% combined), yet 98.1% to 100% were still flagged. Only 44 schools (41.5%) stay below 50%.
+- Public associate-predominant colleges (106 schools): the share reaching at least 50% jumps from 9.4% to 58.5%, and the sector median rises from 35.0% to 53.9%. Beyond the 10 schools (9.4%) already above 50% (all 10 flagged), 52 more schools (49.1%) flip above 50% once transfers count (median 39.7% completion, 19.8% transfer-out, 58.9% combined), yet 98.1% to 100% were still flagged. Only 44 schools (41.5%) stay below 50%.
 - High-transfer core four-year misses (67 schools): 56.3% of Domain-Aware AutoGluon's core four-year misses have 20%+ transfer-out rates (median 43.7% completion, 32.7% transfer-out). All 67 clear 50% combined (median 77.3%).
 
 (IPEDS caveat: exact 0.0% transfer-out in 32.3% of core four-year and 40.7% of private associate-predominant schools vs. 2.8% of public associate-predominant schools reflects reporting rules, not true zero transfers.)

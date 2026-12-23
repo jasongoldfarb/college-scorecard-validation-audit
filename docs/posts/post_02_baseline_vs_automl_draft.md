@@ -8,7 +8,7 @@ Then I split out-of-fold errors by sector (Slide 1):
 
 - Core four-year colleges (1,664 schools) drive the headline. Domain-Aware AutoGluon misses 18.8% of low-completion schools (119/633, 95% CI 15.8% to 21.8%) and falsely flags 17.0% above the 50% floor (175/1,031, 95% CI 14.7% to 19.3%).
 
-- Public associate-predominant colleges (106 schools) flip the failure mode completely. Because 90.6% (96/106) sit below 50% before modeling starts, the miss rate is tiny (2.1% AutoGluon; 0% logistic regression)—but all three models flag almost the entire sector (98.1% to 100%), falsely flagging all 10 schools that cleared the 50% floor (100% FPR, 10/10; bootstrap CI [1, 1]). Small row count does not mean small impact: this is a near-census of the sector, and minority segments are where global metrics hide failure.
+- Public associate-predominant colleges (106 schools) flip the failure mode completely. Because 90.6% (96/106) sit below 50% before modeling starts, the miss rate is tiny (2.1% AutoGluon; 0% logistic regression), but all three models flag almost the entire sector (98.1% to 100%), falsely flagging all 10 schools that cleared the 50% floor (100% FPR, 10/10; bootstrap CI [1, 1]). Small row count does not mean small impact: this is a near-census of the sector, and minority segments are where global metrics hide failure.
 
 - Private associate-predominant colleges (86 schools) are flagged least reliably across every model (0.55 to 0.60 ROC-AUC; 21.3% miss rate, 10/47; 74.4% FPR, 29/39 for Domain-Aware).
 

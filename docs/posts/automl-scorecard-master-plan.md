@@ -1,7 +1,7 @@
 # Master Plan: College Scorecard AutoML Validation Series (3 Parts)
 
 I'm Jason, a data scientist (Ph.D. in Higher Education). I'm running a public,
-3-part LinkedIn series (publishing every other Wednesday) auditing an AutoML-built
+3-part LinkedIn series (Mon, Dec 28 through Wed, Dec 30, 2026) auditing an AutoML-built
 screening model on U.S. College Scorecard data. It follows a published prequel
 project, my admissions-validation-sandbox repo (a fixed-capacity admissions
 simulation with a single-cycle audit and a 50-cycle extension).
@@ -33,7 +33,7 @@ or retrain models.
 
 ---
 
-## 3-Part Biweekly Release Roadmap (Wednesdays)
+## 3-Part Release Roadmap (Mon, Dec 28 to Wed, Dec 30, 2026)
 
 ### Prequel (Published)
 - Focus: Fixed-capacity admissions simulation (admissions-validation-sandbox).
@@ -41,7 +41,7 @@ or retrain models.
   highest wrongful auto-rejection rate; context-aware human review helps, but doesn't
   eliminate the gap.
 
-### Part 1: Setup (Target: Wed, Dec 23, 2026)
+### Part 1: Setup (Target: Mon, Dec 28, 2026)
 - Focus: Data dictionary audit before modeling. Scope discovery, Pell denominator
   flip, and "Most Recent" temporal leakage catch.
 - Artifacts: post draft, EDA notebook, and the figures linked above.
@@ -49,7 +49,7 @@ or retrain models.
   Part 1 remains descriptive; no models have been trained.
 
 ### Part 2: Full Quantitative Audit (Naive vs. Domain-Aware AutoML)
-- Target date: Wed, Jan 6, 2027
+- Target date: Tue, Dec 29, 2026
 - Branch: `part-2-baseline-and-automl` (current working branch; keep this name).
 - Public post: State the fixed 50% completion cutoff (`C150_4 < 0.50`) up front
   and lead with the clearest performance finding across sectors. Use a tight
@@ -230,7 +230,7 @@ or retrain models.
   missed institutions.
 
 ### Part 3: The "So What?" (Transfer Portal Blind Spot, Error Slices & Archetypes)
-- Target date: Wed, Jan 20, 2027
+- Target date: Wed, Dec 30, 2026
 - Status: Aggregate tables (`post3_*.csv`), walkthrough notebook
   (`notebooks/part3_error_slices_and_archetypes.ipynb`), finalized draft
   (`post_03_error_slices_and_archetypes_draft.md`), and two-slide carousel
