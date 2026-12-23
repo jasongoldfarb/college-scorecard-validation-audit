@@ -96,13 +96,12 @@ def build_slide_1(
         title="Transfer-out reshapes the 50% yardstick",
         eyebrow="OUTCOME YARDSTICK CONTEXT",
         page_label="01 / 02",
-        subtitle="Share of institutions at >= 50% on C150_4 alone vs. C150_4 + TRANS_4",
+        subtitle="Share at >= 50%: six-year graduation vs. + transfer-out (upper bound)",
         footer_lines=(
-            "Descriptive 2025-26 TRANS_4 (Fall 2019 cohort), never used as a model feature. "
-            "IPEDS caveat:",
-            f"exact TRANS_4 == 0 ({float(core_ov['trans4_zero_rate']) * 100:.1f}% core, "
+            "Upper-bound sensitivity check: 2025-26 transfer-out (Fall 2019 cohort) does not track",
+            f"destination degrees. Exact 0% ({float(core_ov['trans4_zero_rate']) * 100:.1f}% core, "
             f"{float(priv_ov['trans4_zero_rate']) * 100:.1f}% private, "
-            f"{float(pub_ov['trans4_zero_rate']) * 100:.1f}% public CCB) includes non-reporting.",
+            f"{float(pub_ov['trans4_zero_rate']) * 100:.1f}% public) includes non-reporting.",
         ),
     )
 
@@ -202,7 +201,7 @@ def build_slide_1(
             markeredgecolor=CARD_BACKGROUND,
             markeredgewidth=1.3,
             markersize=9.5,
-            label="C150_4 alone",
+            label="Graduation alone",
         ),
         Line2D(
             [0],
@@ -213,7 +212,7 @@ def build_slide_1(
             markeredgecolor=CARD_BACKGROUND,
             markeredgewidth=1.3,
             markersize=9.5,
-            label="C150_4 + TRANS_4",
+            label="Graduation + transfer-out",
         ),
     ]
     fig.legend(
@@ -234,11 +233,11 @@ def build_slide_1(
 
     _add_callout_card(
         fig,
-        heading="Transfer-out reframes public CCBs and core misses",
+        heading="Transfer-out reframes public colleges and core misses",
         body_lines=(
-            f"{pub_shift_n} public CCBs flip above 50% once TRANS_4 is added "
-            f"({pub_c150_pct:.1f}% to {pub_comb_pct:.1f}%),",
-            f"and {core_fn_n} core four-year Domain-Aware misses have >= 20% transfer-out.",
+            f"{pub_shift_n} public associate-predominant colleges flip above 50% "
+            f"({pub_c150_pct:.1f}% to {pub_comb_pct:.1f}%);",
+            f"{core_fn_n} core four-year Domain-Aware misses have >= 20% transfer-out.",
         ),
     )
     return fig
@@ -273,7 +272,7 @@ def build_slide_2(slices: pd.DataFrame) -> Figure:
         footer_lines=(
             f"Institution-level aggregate slices on the frozen 2019-20 cohort (n={total_n:,}; "
             f"{missing_n} rows missing",
-            "AY2018-19 PCTPELL have 0/5 FPR). Not student-level inference; no schools named.",
+            "AY2018-19 Pell share have 0/5 FPR). Not student-level inference; no schools named.",
         ),
     )
 
@@ -385,7 +384,7 @@ def build_slide_2(slices: pd.DataFrame) -> Figure:
     ax_bot.set_xticks([0, 25, 50, 75, 100])
     ax_bot.xaxis.set_major_formatter(mtick.PercentFormatter(xmax=100, decimals=0))
     ax_bot.set_xlabel(
-        "False-positive rate (%) among institutions with C150_4 >= 0.50",
+        "False-positive rate (%) among institutions at >= 50% graduation",
         fontsize=9.6,
         labelpad=8,
     )

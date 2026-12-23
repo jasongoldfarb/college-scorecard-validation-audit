@@ -168,6 +168,12 @@ Regenerate the two-slide LinkedIn carousel PDFs for Posts 2 and 3 from the
 frozen aggregate CSVs with `python -m scorecard_audit.part2_carousel` and
 `python -m scorecard_audit.part3_carousel`.
 
+## Walkthrough notebooks (aggregate-only, no institution names)
+
+- Part 1 (EDA & data dictionary): [`notebooks/scorecard_eda.ipynb`](notebooks/scorecard_eda.ipynb)
+- Part 2 (Gate 3 AutoML audit): [`notebooks/part2_automl_audit.ipynb`](notebooks/part2_automl_audit.ipynb)
+- Part 3 (Transfer-out, error slices & archetypes): [`notebooks/part3_error_slices_and_archetypes.ipynb`](notebooks/part3_error_slices_and_archetypes.ipynb)
+
 ## Post series
 
 See the [post series index](docs/posts/README.md).

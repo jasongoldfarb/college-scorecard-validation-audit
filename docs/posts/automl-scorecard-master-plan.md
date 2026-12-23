@@ -229,22 +229,25 @@ or retrain models.
 - One-Way Wall: Freeze `oof_predictions.parquet` before inspecting individual
   missed institutions.
 
-### Part 3: The "So What?" (Lessons, Yardsticks & Missed Schools)
+### Part 3: The "So What?" (Transfer Portal Blind Spot, Error Slices & Archetypes)
 - Target date: Wed, Jan 20, 2027
-- Branch: `part-3-so-what-and-cases` (planned; not yet created).
+- Status: Aggregate tables (`post3_*.csv`), walkthrough notebook
+  (`notebooks/part3_error_slices_and_archetypes.ipynb`), finalized draft
+  (`post_03_error_slices_and_archetypes_draft.md`), and two-slide carousel
+  (`post_03_error_slices_and_archetypes_carousel.pdf`) complete.
 - Public post: Synthesize what the audit teaches data scientists and higher-ed
   leaders. Do not retrain; read from the frozen Part 2 OOF table and clearly
-  labeled descriptive metadata.
+  labeled descriptive metadata (no institution names).
 - Core narrative:
-  1. The `C150_4` "book cover" trap: 90.6% (96/106) of historically defined
-     public CCBs fall below 50% before modeling. Use the pooled
-     associate/certificate subcohort context and descriptive transfer-out
-     information to explain why this outcome alone is incomplete.
-  2. Profile anonymized institutional archetypes and distributional error slices
-     from the frozen OOF file as illustrations of model blind spots (keeping
-     individual schools unnamed), not representative or causal evidence.
-  3. Give practitioners pre-modeling audit questions and higher-ed leaders
-     governance questions for reviewing risk lists.
+  1. The "Transfer Portal" blind spot: adding descriptive `TRANS_4` to
+     `C150_4` as an **upper-bound sensitivity check** flips 52 public
+     associate-predominant colleges above 50% (9.4% to 58.5%) and highlights
+     67 high-transfer core four-year misses (56.3% of Domain-Aware core FNs).
+  2. Distributional error slices and recurring group profiles (no schools
+     named): AY2018-19 Pell quartile FPR gradient (4.6% Q1 to 72.0% Q4) and
+     open-admissions gap (80.3% vs. 15.6%).
+  3. Governance questions for reviewing risk lists: what does the label ignore,
+     and which groups absorb the false positives?
 - Pull `TRANS_4` from the 2025-26 release strictly as descriptive metadata in
   [part2_descriptive_metadata.csv](../../data/processed/part2_descriptive_metadata.csv),
   alongside historical student composition shares. Do not use it as a model
@@ -254,9 +257,10 @@ or retrain models.
 - The dictionary maps 2025-26 `TRANS_4` to the Fall 2019 / AY2019-20 cohort;
   it is reported for all 1,856 labeled institutions. Its cohort alignment does
   not change its descriptive-only role.
-- Format: a tight three-slide synthesis deck, or one summary visual if that
-  communicates the findings more clearly. Put the wrap-up in the post text;
-  update the root README with the three-post arc, scripts, and audit artifacts.
+- Format: matching two-slide portrait PDF carousel
+  (`docs/posts/post_03_error_slices_and_archetypes_carousel.pdf`) plus
+  read-only walkthrough notebook
+  (`notebooks/part3_error_slices_and_archetypes.ipynb`).
 
 ---
 
