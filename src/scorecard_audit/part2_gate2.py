@@ -416,7 +416,7 @@ def build_gate2_data(
     )
 
     descriptive_metadata = labeled.loc[
-        :, ["UNITID", "INSTNM", "TRANS_4", *DESCRIPTIVE_SHARE_COLUMNS]
+        :, ["UNITID", "TRANS_4", *DESCRIPTIVE_SHARE_COLUMNS]
     ].copy()
     descriptive_metadata = descriptive_metadata.sort_values(
         "UNITID", kind="stable"

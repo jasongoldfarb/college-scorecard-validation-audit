@@ -172,7 +172,6 @@ def test_build_gate2_data_freezes_expected_tables_and_folds(tmp_path: Path) -> N
     assert len(data.descriptive_metadata) == 1856
     assert data.descriptive_metadata.columns.tolist() == [
         "UNITID",
-        "INSTNM",
         "TRANS_4",
         *DESCRIPTIVE_SHARE_COLUMNS,
     ]

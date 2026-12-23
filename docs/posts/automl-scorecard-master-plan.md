@@ -86,10 +86,10 @@ or retrain models.
     with seed 42. Every `(sector, y_true)` cell appears in every fold, and the
     public associate-predominant `y_true=0` cell has exactly two schools per fold.
   - The separate [descriptive metadata table](../../data/processed/part2_descriptive_metadata.csv)
-    is keyed by `UNITID` and contains Scorecard `INSTNM` (back-propagated
-    updated names, including post-2019 renames/mergers), 2025-26 `TRANS_4`,
-    and all 16 historical `UGDS_*` race/ethnicity and gender share fields.
-    None of these metadata fields are model predictors.
+    is keyed by `UNITID` and contains 2025-26 `TRANS_4` and all 16 historical
+    `UGDS_*` race/ethnicity and gender share fields. Institution names
+    (`INSTNM`) are validated internally during Gate 2 and intentionally omitted
+    from the committed table. None of these metadata fields are model predictors.
   - Locked Stage 3 threshold, tie, bootstrap, fold, and model settings are in
     [part2_evaluation.json](../../configs/part2_evaluation.json). The smoke fit
     confirmed AutoGluon 1.6.4 and scikit-learn 1.7.2; exact run versions are also
