@@ -1,4 +1,4 @@
-While everyone is arguing who belongs in the College Football Playoff field, I was doing something far more exciting: auditing the College Scorecard data dictionary. Turns out, higher-ed data has its own selection-committee problem before you ever fit a model: who makes the cut, which metric you trust, and whether everyone is even from the same season.
+While everyone is arguing who belongs in the College Football Playoff field, I was doing something far more exciting: auditing the College Scorecard data dictionary. Before you ever fit a model, higher-ed data has three quiet traps: who makes the cut, which metric actually counts, and whether every school is even on the same timeline.
 
 This is Part 1 of a 3-part AutoML series. I haven't trained a model yet, and I'm glad I slowed down. The documentation humbled me quickly:
 
