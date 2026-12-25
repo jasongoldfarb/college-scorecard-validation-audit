@@ -1,6 +1,6 @@
 In college sports, everyone treats the transfer portal as a normal part of the game. In standard federal six-year graduation rates, a student who transfers out earns the starting school zero credit and counts the same as a dropout.
 
-In Part 2, all three models flagged 10 out of 10 public community colleges that cleared the 50% floor. Once I added transfer-out rates back into the data, the entire picture flipped.
+In Part 2, all three models flagged 10 out of 10 public community colleges that cleared the 50% cutoff. Once I added transfer-out rates back into the data, the entire picture flipped.
 
 1. The "Transfer Portal" Blind Spot (Slide 1)
 Federal transfer-out rates do not track whether students graduate at their next school, so graduation plus transfer-out is an upper-bound sensitivity check, not a full completion rate. Still, once you stop counting transfers identically to dropouts:

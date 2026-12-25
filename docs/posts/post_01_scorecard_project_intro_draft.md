@@ -12,7 +12,7 @@ AutoML can get you to a working model in minutes. Skip the data dictionary, and 
 
 (Caveats: every number here is an institution-level aggregate, not a claim about individual students. Weighted rates are enrollment-weighted averages from the 2025-26 release for descriptive groups only.)
 
-Part 1 explores the 2025-26 release (n = 1,903); Parts 2 and 3 lock onto the frozen 2019-20 cohort (n = 1,856) to audit models on observed 6-year graduation outcomes without temporal leakage. Next, I'll lock the completion cutoff at 50% and ask one question: how do model miss rates vary by sector? Notebook and repo links are in the first comment.
+Part 1 explores the 2025-26 release (n = 1,903); Parts 2 and 3 lock onto the frozen 2019-20 cohort (n = 1,856) to audit models on observed 6-year graduation outcomes without temporal leakage. Next, I'll use an illustrative 50% completion cutoff and ask one question: how do model miss rates vary by sector? Notebook and repo links are in the first comment.
 
 #DataScience #ModelValidation #MachineLearning #HigherEd #AutoML
 

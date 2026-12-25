@@ -28,6 +28,8 @@ See the [three-part master plan](./automl-scorecard-master-plan.md).
 > Missed Part 1? Start here for the EDA and Pell denominator flip: `[Link to Part 1]`
 >
 > Full Stage 3 evaluation tables (`stage3_metric_summary.csv`, `stage3_paired_differences.csv`, `stage3_matched_thresholds.csv`, `stage3_rank_sensitivity.csv`) and reproducible `--eval-only` code are in the repo: https://github.com/jasongoldfarb/college-scorecard-validation-audit
+>
+> Note: 50% is an illustrative benchmark, not a federal standard, chosen because it is the kind of round global cutoff teams often reach for when framing binary risk models.
 
 **Follow-up comment back on Part 1:**
 > Update: Part 2 is now live. Instead of missing public associate-predominant colleges, all three models flagged 100% of the ones clearing the 50% bar, and 5,000 paired bootstrap draws showed domain feature engineering didn't beat naive AutoML.
