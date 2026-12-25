@@ -8,7 +8,7 @@ This is Part 1 of a 3-part AutoML series. I haven't trained a model yet, and I'm
 
 3. "Most recent" doesn't mean the same point in time. I almost missed this until opening the Cohort Map tab. Completion reflects the Fall 2019 / AY2019-20 cohort, while "most recent" enrollment, Pell, and part-time columns come from Fall 2023 through AY2024-25. Feeding those into a model leaks years of post-enrollment change.
 
-AutoML can get you to a working model in minutes. Skip the data dictionary, and it will just get you to a confident answer for the wrong question.
+AutoML can get you to a working model in minutes. Skip the data dictionary, and you risk getting a confident answer to the wrong question.
 
 (Caveats: every number here is an institution-level aggregate, not a claim about individual students. Weighted rates are enrollment-weighted averages from the 2025-26 release for descriptive groups only.)
 
