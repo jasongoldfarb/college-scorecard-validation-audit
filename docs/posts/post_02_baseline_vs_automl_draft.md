@@ -1,6 +1,6 @@
 A 0.906 ROC-AUC looks like a slam dunk. I actually thought I had built a weirdly boring follow-up post. Until I split the errors by sector and realized the model falsely flagged 100% of the public community colleges that beat the 50% graduation floor.
 
-In Part 2 of this AutoML audit, I locked the setup before comparing pipelines: 1,856 historically eligible institutions on the frozen 2019-20 cohort (vs. Part 1's 1,903 current-release frame), five stratified folds, and a fixed 50% six-year completion floor. I compared Naive AutoGluon, Domain-Aware AutoGluon (adding sector labels, open-admissions handling, and test-reporting indicators), and an L2 logistic regression baseline.
+In Part 2, I locked the setup: 1,856 institutions on the frozen 2019-20 cohort (vs. Part 1's 1,903 current-release frame), five stratified folds, and a 50% six-year completion floor. I compared Naive AutoGluon, Domain-Aware AutoGluon (adding sector labels, open-admissions handling, and test-reporting indicators), and an L2 logistic regression baseline.
 
 Both Naive and Domain-Aware AutoGluon hit 0.906 overall ROC-AUC, with balanced overall errors (16.5% to 16.9% miss rate; 19.8% to 19.9% false-positive rate at the 0.50 cutoff).
 
@@ -14,9 +14,9 @@ Then I split out-of-fold errors by sector (Slide 1):
 
 Domain feature engineering barely moved the needle (Slide 2). Across 5,000 paired bootstrap draws, every 95% CI for Domain-Aware minus Naive ROC-AUC crosses zero (overall -0.001 [-0.003, +0.002]). They agree on 97.2% of schools (1,804/1,856), differing on just 52.
 
-Good tabular features cannot rescue a yardstick mismatch. When 90.6% of a sector sits on one side of a fixed cutoff, any well-calibrated model will over-flag that group.
+So what? Acting on this 0.906 ROC-AUC risk list would not screen individual community colleges. It would flag an entire mission as "at risk," and better features would not fix it. Audit both subgroup error rates (blind spots and false alarms) with raw counts before trusting a global score.
 
-(Caveats: 5-fold out-of-fold institution-level aggregates on the 2019-20 cohort, not student-level claims or named schools. Both pipelines use AY2018-19 all-undergrad Pell because historical degree-seeking Pell is unavailable. Full calibration, lift, and matched-rate tables are in the repo.)
+(Caveats: 5-fold out-of-fold institution-level aggregates on the 2019-20 cohort, not student claims or named schools. Both pipelines use AY2018-19 all-undergrad Pell; historical degree-seeking Pell is unavailable. Calibration, lift, and matched-rate tables are in the repo.)
 
 In Part 3, I'll check what happens when you stop counting student transfers as losses, slice false positives by Pell and open access, and break down the recurring school profiles without naming a single school.
 

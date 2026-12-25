@@ -18,7 +18,7 @@ Even outside public associate-predominant colleges, false positives concentrate 
 - Core four-year false positives (175 schools): schools above 50% (median 55.4%) that still get flagged tend to be smaller (1,025 median undergrads) with higher Pell shares (43.5% median).
 
 The takeaway from this 3-part audit:
-AutoML did not fail because the algorithms were weak. It failed because a narrow graduation yardstick penalizes open-access and transfer-heavy missions. Before trusting any risk list, ask two questions: what does the label ignore, and which groups absorb the false positives? The highest-leverage work in applied ML still happens before model.fit().
+AutoML did not fail because the algorithms were weak. It failed because a narrow graduation yardstick penalizes open-access and transfer-heavy missions. Before trusting any risk list, ask two questions: what does the label ignore, and which groups absorb the blind spots and false alarms? The highest-leverage work in applied ML still happens before model.fit().
 
 (Institution-level aggregates on the frozen 1,856-school 2019-20 cohort, not student-level claims; no schools named, small cells n < 5 suppressed.)
 
