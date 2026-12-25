@@ -1,8 +1,8 @@
-In Part 1, I ended with one question: how do model miss rates vary by sector? Now I ran the models, and the headline metric almost fooled me anyway.
+A 0.906 ROC-AUC looks like a slam dunk. I actually thought I had built a weirdly boring follow-up post. Until I split the errors by sector and realized the model falsely flagged 100% of the public community colleges that beat the 50% graduation floor.
 
-I locked the setup before comparing pipelines: 1,856 historically eligible institutions (the frozen 2019-20 cohort, vs. Part 1's 1,903 current-release frame), five stratified folds, and a fixed 50% six-year completion floor. I compared Naive AutoGluon, Domain-Aware AutoGluon (adding sector labels, open-admissions handling, and test-reporting indicators), and an L2 logistic regression baseline.
+In Part 2 of this AutoML audit, I locked the setup before comparing pipelines: 1,856 historically eligible institutions on the frozen 2019-20 cohort (vs. Part 1's 1,903 current-release frame), five stratified folds, and a fixed 50% six-year completion floor. I compared Naive AutoGluon, Domain-Aware AutoGluon (adding sector labels, open-admissions handling, and test-reporting indicators), and an L2 logistic regression baseline.
 
-On paper, AutoML looks strong. Both Naive and Domain-Aware AutoGluon hit 0.906 overall ROC-AUC, with balanced overall errors (16.5% to 16.9% miss rate; 19.8% to 19.9% false-positive rate at the 0.50 cutoff). I stared at that table thinking I had built a weirdly boring follow-up post.
+Both Naive and Domain-Aware AutoGluon hit 0.906 overall ROC-AUC, with balanced overall errors (16.5% to 16.9% miss rate; 19.8% to 19.9% false-positive rate at the 0.50 cutoff).
 
 Then I split out-of-fold errors by sector (Slide 1):
 
@@ -21,6 +21,12 @@ Good tabular features cannot rescue a yardstick mismatch. When 90.6% of a sector
 In Part 3, I'll check what happens when you stop counting student transfers as losses, slice false positives by Pell and open access, and break down the recurring school profiles without naming a single school.
 
 #DataScience #ModelValidation #MachineLearning #HigherEd #AutoML
+
+**Carousel attachment:** [Two-slide PDF carousel](./post_02_baseline_vs_automl_carousel.pdf)
+
+---
+
+**First comment:**
 
 Missed Part 1? Start here for the EDA and Pell denominator flip: [Link to Part 1]
 

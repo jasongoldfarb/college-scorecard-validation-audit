@@ -1,8 +1,6 @@
-Right now, everyone in college sports is obsessed with the transfer portal.
+In college sports, the transfer portal is a lifeline. In standard federal six-year graduation rates, a student who transfers to another school is treated the same as a dropout in the math.
 
-Higher ed has its own transfer portal, except in standard federal six-year graduation rates, a student who transfers to another school does not count as a win. They count as a miss.
-
-In Part 2, all three models flagged 10 out of 10 public associate-predominant colleges that cleared the 50% graduation floor. Then I added federal transfer-out rates to the frozen 1,856-institution cohort, and the picture flipped.
+In Part 2, all three models flagged 10 out of 10 public community colleges that cleared the 50% floor. Once I added transfer-out rates back into the data, the entire picture flipped.
 
 1. The "Transfer Portal" Blind Spot (Slide 1)
 Federal transfer-out rates do not track whether students graduate at their next school, so graduation plus transfer-out is an upper-bound sensitivity check, not a full completion rate. Still, once you stop counting transfers identically to dropouts:
@@ -25,6 +23,12 @@ AutoML did not fail because the algorithms were weak. It failed because a narrow
 (Institution-level aggregates on the frozen 1,856-school 2019-20 cohort, not student-level claims; no schools named, small cells n < 5 suppressed.)
 
 #DataScience #ModelValidation #MachineLearning #HigherEd #AutoML
+
+**Carousel attachment:** [Two-slide PDF carousel](./post_03_error_slices_and_archetypes_carousel.pdf)
+
+---
+
+**First comment:**
 
 Catch up on the full 3-part audit:
 - Part 1 (EDA & data traps): [Link to Part 1]
