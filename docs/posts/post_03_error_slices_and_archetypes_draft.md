@@ -1,4 +1,4 @@
-In college sports, the transfer portal is a lifeline. In standard federal six-year graduation rates, a student who transfers to another school is treated the same as a dropout in the math.
+In college sports, everyone treats the transfer portal as a normal part of the game. In standard federal six-year graduation rates, a student who transfers out earns the starting school zero credit and counts the same as a dropout.
 
 In Part 2, all three models flagged 10 out of 10 public community colleges that cleared the 50% floor. Once I added transfer-out rates back into the data, the entire picture flipped.
 
