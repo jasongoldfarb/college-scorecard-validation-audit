@@ -6,7 +6,7 @@ This is Part 1 of a 3-part AutoML series on a concrete task: using College Score
 
 2. One denominator choice flipped the Pell story. On the all-undergraduate measure, public community colleges look less Pell-heavy than core four-year schools (32.6% vs. 36.5%, enrollment-weighted). Switch to degree-seeking students, and it reverses (42.9% vs. 38.5%). Same schools, same release; the all-undergrad pool is just broader. In AY2024-25 data, 132 of those public colleges report 349,704 non-degree-seeking undergrads (some may be dual-credit or other non-degree learners, though the Scorecard doesn't break that out). You can see the flip on slide 2.
 
-3. "Most recent" doesn't mean the same point in time. I almost missed this until opening the Cohort Map tab. Completion reflects the Fall 2019 / AY2019-20 cohort, while "most recent" enrollment, Pell, and part-time columns come from Fall 2023 through AY2024-25. Feeding those into a model leaks years of post-enrollment change.
+3. "Most recent" doesn't mean the same point in time. I almost missed this until opening the Cohort Map tab. Completion reflects the Fall 2019 / AY2019-20 cohort, while "most recent" enrollment, Pell, and part-time columns come from Fall 2024 and AY2024-25. Feeding those into a model leaks years of post-enrollment change.
 
 AutoML can get you to a working model in minutes. Skip the data dictionary, and you risk getting a confident answer to the wrong question.
 
