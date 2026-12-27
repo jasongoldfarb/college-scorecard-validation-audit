@@ -20,14 +20,16 @@ See the [three-part master plan](./automl-scorecard-master-plan.md).
 > EDA notebook: https://github.com/jasongoldfarb/college-scorecard-validation-audit/blob/main/notebooks/scorecard_eda.ipynb
 >
 > College Scorecard data and data dictionary: https://collegescorecard.ed.gov/data/
->
-> Next up in Part 2: benchmarking Naive AutoGluon, Domain-Aware AutoGluon, and Logistic Regression, and why "miss rate" turned out to be the wrong lens.
 
 ### When Part 2 Goes Live
 **First comment on Part 2:**
 > Missed Part 1? Start here for the EDA and Pell denominator flip: `[Link to Part 1]`
 >
 > Full Stage 3 evaluation tables (`stage3_metric_summary.csv`, `stage3_paired_differences.csv`, `stage3_matched_thresholds.csv`, `stage3_rank_sensitivity.csv`) and reproducible `--eval-only` code are in the repo: https://github.com/jasongoldfarb/college-scorecard-validation-audit
+>
+> Part 2 walkthrough notebook: https://github.com/jasongoldfarb/college-scorecard-validation-audit/blob/main/notebooks/part2_automl_audit.ipynb
+>
+> College Scorecard data and data dictionary: https://collegescorecard.ed.gov/data/
 >
 > Note: 50% is an illustrative benchmark, not a federal standard, chosen because it is the kind of round global cutoff teams often reach for when framing binary risk models.
 
@@ -42,7 +44,9 @@ See the [three-part master plan](./automl-scorecard-master-plan.md).
 > • Part 1 (EDA & data traps): `[Link to Part 1]`
 > • Part 2 (AutoML benchmark & paired bootstrap): `[Link to Part 2]`
 >
-> All frozen aggregate tables (`post3_transfer_context.csv`, `post3_error_slices.csv`, `post3_archetypes.csv`) and reproducible code are here: https://github.com/jasongoldfarb/college-scorecard-validation-audit
+> All frozen aggregate tables (`post3_transfer_context.csv`, `post3_error_slices.csv`, `post3_model_disagreement.csv`, `post3_archetypes.csv`) and reproducible code are here: https://github.com/jasongoldfarb/college-scorecard-validation-audit
+>
+> Part 3 walkthrough notebook: https://github.com/jasongoldfarb/college-scorecard-validation-audit/blob/main/notebooks/part3_error_slices_and_archetypes.ipynb
 
 **Follow-up comment back on Part 2:**
 > Update: Part 3 (the finale) is now live. Adding transfer-out rates (`TRANS_4`) flips 52 public associate-predominant colleges above the 50% bar, and exposes a 15x false positive gradient across Pell quartiles.

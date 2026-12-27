@@ -1,4 +1,4 @@
-A 0.906 ROC-AUC looks like a slam dunk. I actually thought I had built a weirdly boring follow-up post. Until I split the errors by sector and realized the model falsely flagged 100% of the public community colleges that cleared the 50% completion cutoff.
+A 0.906 ROC-AUC looks like a slam dunk. Until I split errors by sector and saw all three models falsely flagged 100% of public community colleges clearing the 50% cutoff.
 
 In Part 2, I locked the setup: 1,856 institutions on the frozen 2019-20 cohort (vs. Part 1's 1,903 current-release frame), five stratified folds, and an illustrative 50% six-year completion cutoff (not a policy standard). I compared Naive AutoGluon, Domain-Aware AutoGluon (adding sector labels, open-admissions handling, and test-reporting indicators), and an L2 logistic regression baseline.
 
@@ -18,7 +18,7 @@ So what? Acting on this 0.906 ROC-AUC risk list would not screen individual comm
 
 (Caveats: 5-fold out-of-fold institution-level aggregates on the 2019-20 cohort, not student claims or named schools. Both pipelines use AY2018-19 all-undergrad Pell; historical degree-seeking Pell is unavailable. Calibration, lift, and matched-rate tables are in the repo.)
 
-In Part 3, I'll check what happens when you stop counting student transfers as losses, slice false positives by Pell and open access, and break down the recurring school profiles without naming a single school.
+In Part 3, I'll check what happens when you stop counting student transfers as losses, and slice who absorbs the false positives across Pell share and open-admissions access.
 
 #DataScience #ModelValidation #MachineLearning #HigherEd #AutoML
 
@@ -31,6 +31,8 @@ In Part 3, I'll check what happens when you stop counting student transfers as l
 Missed Part 1? Start here for the EDA and Pell denominator flip: [Link to Part 1]
 
 Full Stage 3 evaluation tables (stage3_metric_summary.csv, stage3_paired_differences.csv, stage3_matched_thresholds.csv, stage3_rank_sensitivity.csv) and reproducible --eval-only code are in the repo: https://github.com/jasongoldfarb/college-scorecard-validation-audit
+
+Part 2 walkthrough notebook: https://github.com/jasongoldfarb/college-scorecard-validation-audit/blob/main/notebooks/part2_automl_audit.ipynb
 
 College Scorecard data and data dictionary: https://collegescorecard.ed.gov/data/
 

@@ -35,3 +35,5 @@ Catch up on the full 3-part audit:
 - Part 2 (AutoML benchmark & paired bootstrap): [Link to Part 2]
 
 Full Part 3 aggregate tables (post3_transfer_context.csv, post3_error_slices.csv, post3_model_disagreement.csv, post3_archetypes.csv) and reproducible analysis code are in the repo here: https://github.com/jasongoldfarb/college-scorecard-validation-audit
+
+Part 3 walkthrough notebook: https://github.com/jasongoldfarb/college-scorecard-validation-audit/blob/main/notebooks/part3_error_slices_and_archetypes.ipynb
