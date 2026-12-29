@@ -20,7 +20,7 @@ or retrain models.
 
 ## Links & Artifacts
 - Series repo: https://github.com/jasongoldfarb/college-scorecard-validation-audit
-- Part 1 post draft: [post_01_scorecard_project_intro_draft.md](./post_01_scorecard_project_intro_draft.md)
+- Part 1 post (final): [post_01_scorecard_project_intro_final.md](./post_01_scorecard_project_intro_final.md)
 - Part 1 notebook: [scorecard_eda.ipynb](../../notebooks/scorecard_eda.ipynb)
 - Part 1 carousel PDF:
   - [Two-slide carousel](./post_01_scorecard_project_intro_carousel.pdf)

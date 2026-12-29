@@ -18,6 +18,8 @@ Part 1 explores the 2025-26 release (n = 1,903 bachelor's-granting colleges acro
 
 #DataScience #ModelValidation #MachineLearning #HigherEd #AutoML
 
+**Published on LinkedIn:** https://lnkd.in/p/gPkhScnf
+
 **Carousel attachment:** [Two-slide PDF carousel](./post_01_scorecard_project_intro_carousel.pdf)
 
 ---

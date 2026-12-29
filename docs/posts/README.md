@@ -7,15 +7,15 @@ See the [three-part master plan](./automl-scorecard-master-plan.md).
 
 | Series placement | Post | Status | Local file |
 |---|---|---|---|
-| 1 (Mon, Dec 28, 2026) | Scorecard project introduction | Final post copy and two-slide PDF ready ([carousel](./post_01_scorecard_project_intro_carousel.pdf)); descriptive findings only, no model results | [post_01_scorecard_project_intro_draft.md](./post_01_scorecard_project_intro_draft.md) |
-| 2 (Tue, Dec 29, 2026) | Full Quantitative Audit | Final post copy and two-slide PDF ready ([carousel](./post_02_baseline_vs_automl_carousel.pdf)); Gate 3 aggregate evaluation complete | [post_02_baseline_vs_automl_draft.md](./post_02_baseline_vs_automl_draft.md) |
-| 3 (Wed, Dec 30, 2026) | The "So What?" | Final post copy and two-slide PDF ready ([carousel](./post_03_error_slices_and_archetypes_carousel.pdf)); Part 3 aggregate CSVs complete | [post_03_error_slices_and_archetypes_draft.md](./post_03_error_slices_and_archetypes_draft.md) |
+| 1 (Mon, Dec 28, 2026) | Scorecard project introduction | Published on LinkedIn ([live post](https://lnkd.in/p/gPkhScnf)) with two-slide PDF ([carousel](./post_01_scorecard_project_intro_carousel.pdf)); descriptive findings only, no model results | [post_01_scorecard_project_intro_final.md](./post_01_scorecard_project_intro_final.md) |
+| 2 (Tue, Dec 29, 2026) | Full Quantitative Audit | Final post copy and two-slide PDF ready ([carousel](./post_02_baseline_vs_automl_carousel.pdf)); Gate 3 aggregate evaluation complete | [post_02_baseline_vs_automl_final.md](./post_02_baseline_vs_automl_final.md) |
+| 3 (Wed, Dec 30, 2026) | The "So What?" | Draft post copy and two-slide PDF ready ([carousel](./post_03_error_slices_and_archetypes_carousel.pdf)); Part 3 aggregate CSVs complete | [post_03_error_slices_and_archetypes_draft.md](./post_03_error_slices_and_archetypes_draft.md) |
 
 ## LinkedIn Cross-Link Comment Templates
 
 ### When Part 1 Goes Live
 **First comment on Part 1:**
-> Code, frozen EDA outputs, and methodology notes for this 3-part audit are in the repo here: https://github.com/jasongoldfarb/college-scorecard-validation-audit
+> College Scorecard repo: https://github.com/jasongoldfarb/college-scorecard-validation-audit
 >
 > EDA notebook: https://github.com/jasongoldfarb/college-scorecard-validation-audit/blob/main/notebooks/scorecard_eda.ipynb
 >
@@ -23,15 +23,15 @@ See the [three-part master plan](./automl-scorecard-master-plan.md).
 
 ### When Part 2 Goes Live
 **First comment on Part 2:**
-> Missed Part 1? Start here for the EDA and Pell denominator flip: `[Link to Part 1]`
+> Missed Part 1? Start here for the EDA and Pell denominator flip: https://lnkd.in/p/gPkhScnf
 >
-> Full Stage 3 evaluation tables (`stage3_metric_summary.csv`, `stage3_paired_differences.csv`, `stage3_matched_thresholds.csv`, `stage3_rank_sensitivity.csv`) and reproducible `--eval-only` code are in the repo: https://github.com/jasongoldfarb/college-scorecard-validation-audit
+> Part 2 evaluation tables and reproducible `--eval-only` code are in the repo: https://github.com/jasongoldfarb/college-scorecard-validation-audit
 >
 > Part 2 walkthrough notebook: https://github.com/jasongoldfarb/college-scorecard-validation-audit/blob/main/notebooks/part2_automl_audit.ipynb
 >
 > College Scorecard data and data dictionary: https://collegescorecard.ed.gov/data/
 >
-> Note: 50% is an illustrative benchmark, not a federal standard, chosen because it is the kind of round global cutoff teams often reach for when framing binary risk models.
+> Note: 50% is an illustrative cutoff (not a federal or policy standard), chosen as a simple benchmark to test how global thresholds behave across sectors.
 
 **Follow-up comment back on Part 1:**
 > Update: Part 2 is now live. Instead of missing public associate-predominant colleges, all three models flagged 100% of the ones clearing the 50% bar, and 5,000 paired bootstrap draws showed domain feature engineering didn't beat naive AutoML.
@@ -41,7 +41,7 @@ See the [three-part master plan](./automl-scorecard-master-plan.md).
 ### When Part 3 Goes Live
 **First comment on Part 3:**
 > Catch up on the full 3-part audit:
-> • Part 1 (EDA & data traps): `[Link to Part 1]`
+> • Part 1 (EDA & data traps): https://lnkd.in/p/gPkhScnf
 > • Part 2 (AutoML benchmark & paired bootstrap): `[Link to Part 2]`
 >
 > All frozen aggregate tables (`post3_transfer_context.csv`, `post3_error_slices.csv`, `post3_model_disagreement.csv`, `post3_archetypes.csv`) and reproducible code are here: https://github.com/jasongoldfarb/college-scorecard-validation-audit
