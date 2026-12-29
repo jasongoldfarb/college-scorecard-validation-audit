@@ -44,7 +44,7 @@ See the [three-part master plan](./automl-scorecard-master-plan.md).
 > • Part 1 (EDA & data traps): https://lnkd.in/p/gPkhScnf
 > • Part 2 (AutoML benchmark & paired bootstrap): `[Link to Part 2]`
 >
-> All frozen aggregate tables (`post3_transfer_context.csv`, `post3_error_slices.csv`, `post3_model_disagreement.csv`, `post3_archetypes.csv`) and reproducible code are here: https://github.com/jasongoldfarb/college-scorecard-validation-audit
+> Part 3 aggregate tables and reproducible analysis code are in the repo: https://github.com/jasongoldfarb/college-scorecard-validation-audit
 >
 > Part 3 walkthrough notebook: https://github.com/jasongoldfarb/college-scorecard-validation-audit/blob/main/notebooks/part3_error_slices_and_archetypes.ipynb
 
