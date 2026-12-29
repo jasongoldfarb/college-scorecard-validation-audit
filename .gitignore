@@ -9,3 +9,4 @@ AutogluonModels/
 
 data/raw/*
 !data/raw/.gitkeep
+docs/posts/

@@ -6,7 +6,7 @@
 - Configs: `configs/part2_evaluation.json`
 - Processed artifacts: `data/processed/` (`oof_predictions.parquet`, `stage3_*.csv`, `stage3_run_metadata.json`)
 - Models: `AutogluonModels/` (do not modify unless explicitly requested)
-- Docs & planning: `README.md`, `docs/posts/automl-scorecard-master-plan.md`
+- Docs: `README.md` (post drafts and local planning notes live under gitignored `docs/posts/`)
 
 ## Environment & Tooling
 - Python virtual environment: `.venv` (use `.venv/bin/python -m pytest` if not activated in the current shell).
@@ -23,5 +23,5 @@ Run these checks before finishing any code or doc change:
 ## Analysis & Reporting Rules
 - **No named institutions:** Never name or call out individual schools/institutions in code, comments, tests, CSV outputs, tables, or documentation. Keep all reporting aggregated by sector/group or anonymized institutional archetypes.
 - **Schema stability:** Do not rename existing CSV columns or change `boundary_tie_count` / `stage3_rank_sensitivity.csv` semantics unless explicitly asked.
-- **Scoped diffs:** Keep edits focused on the requested task. Leave unrelated files (especially `data/processed/`, `AutogluonModels/`, `uv.lock`, and `docs/posts/automl-scorecard-master-plan.md`) untouched unless instructed.
+- **Scoped diffs:** Keep edits focused on the requested task. Leave unrelated files (especially `data/processed/`, `AutogluonModels/`, and `uv.lock`) untouched unless instructed.
 - **Plan before large edits:** For multi-file or milestone changes (such as Part 3 work), summarize the plan and wait for approval before modifying files.
