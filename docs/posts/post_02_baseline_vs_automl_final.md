@@ -22,6 +22,8 @@ In Part 3, I'll check what changes when transfers stop counting as losses, and s
 
 #DataScience #ModelValidation #MachineLearning #HigherEd #AutoML
 
+**Published on LinkedIn:** https://lnkd.in/p/g7ndDh6D
+
 **Carousel attachment:** [Two-slide PDF carousel](./post_02_baseline_vs_automl_carousel.pdf)
 
 ---

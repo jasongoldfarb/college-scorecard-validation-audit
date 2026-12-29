@@ -232,8 +232,8 @@ or retrain models.
 ### Part 3: The "So What?" (Transfer Portal Blind Spot, Error Slices & Archetypes)
 - Target date: Wed, Dec 30, 2026
 - Status: Aggregate tables (`post3_*.csv`), walkthrough notebook
-  (`notebooks/part3_error_slices_and_archetypes.ipynb`), finalized draft
-  (`post_03_error_slices_and_archetypes_draft.md`), and two-slide carousel
+  (`notebooks/part3_error_slices_and_archetypes.ipynb`), final post copy
+  (`post_03_error_slices_and_archetypes_final.md`), and two-slide carousel
   (`post_03_error_slices_and_archetypes_carousel.pdf`) complete.
 - Public post: Synthesize what the audit teaches data scientists and higher-ed
   leaders. Do not retrain; read from the frozen Part 2 OOF table and clearly
