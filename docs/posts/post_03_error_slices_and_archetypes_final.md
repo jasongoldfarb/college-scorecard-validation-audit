@@ -3,9 +3,9 @@ In college sports, the transfer portal is just part of the game. In federal six-
 In Part 2, all three models flagged 10 out of 10 public community colleges that cleared the 50% cutoff. Once I looked at transfer-out rates alongside graduation, the picture changed fast.
 
 1. The "Transfer Portal" Blind Spot (Slide 1)
-Federal transfer-out rates don't track whether students graduate at their next school, so graduation plus transfer-out is an upper-bound sensitivity check, not a full completion rate. Still, once you stop counting transfers the same as dropouts:
+Federal transfer-out rates don't track whether students graduate at their next school, so graduation plus transfer-out is an institution-level upper bound, not a full completion rate. Under that upper bound:
 
-- Public associate-predominant colleges (106 schools): the share reaching at least 50% jumps from 9.4% to 58.5%, and the sector median rises from 35.0% to 53.9%. Beyond the 10 schools already above 50% (all flagged), 52 more (49.1%) move above 50% once transfers count, yet 51 to 52 of them (98.1% to 100%) were still flagged (all three sector shifts on Slide 1). Only 44 schools (41.5%) stay below 50%.
+- Public associate-predominant colleges (106 schools): the share reaching at least 50% jumps from 9.4% to 58.5%, and the sector median rises from 35.0% to 53.9%. Beyond the 10 schools already above 50% (all flagged), 52 more (49.1%) cross 50% on that combined measure, yet 51 to 52 of them (98.1% to 100%) were still flagged (all three sector shifts on Slide 1). Only 44 schools (41.5%) stay below 50% even with transfers added.
 - High-transfer core four-year misses (67 schools): 56.3% of Domain-Aware AutoGluon's core four-year misses have 20%+ transfer-out rates (median 43.7% completion, 32.7% transfer-out), and all 67 clear 50% combined (median 77.3%).
 
 One IPEDS reporting note: exact 0.0% transfer-out in 32.3% of core four-year and 40.7% of private associate-predominant schools (vs. 2.8% of public associate-predominant schools) reflects reporting rules, not true zero transfers.
