@@ -178,7 +178,7 @@ frozen aggregate CSVs with `python -m scorecard_audit.part2_carousel` and
 
 - Part 1 (EDA & data dictionary audit): [LinkedIn post](https://lnkd.in/p/gPkhScnf)
 - Part 2 (AutoML benchmark & paired bootstrap): [LinkedIn post](https://lnkd.in/p/g7ndDh6D)
-- Part 3 (Transfer-out sensitivity & error slices): publishing Wed, Dec 30, 2026
+- Part 3 (Transfer-out sensitivity & error slices): [LinkedIn post](https://lnkd.in/p/gEupt4zK)
 
 ## License
 
